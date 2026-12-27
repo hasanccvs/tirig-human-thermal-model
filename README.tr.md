@@ -82,7 +82,7 @@ Sonuç varsayım olan bir katsayıya dayanıyorsa sağ panel onu adıyla yazar. 
 
 Bedende 25 düğüm vardır: her biri dört katmanlı (çekirdek, kas, yağ, deri) altı bölge ve merkezi kan. Her doku düğümü tek bir ısı dengesine uyar:
 
-$$C\,\frac{dT}{dt} = Q - E - BF\,(T - T_{blood}) + TC_{in}\,(T_{in} - T) - TC_{out}\,(T - T_{out}) - H_{env}$$
+$$C \frac{dT}{dt} = Q - E - BF (T - T_{blood}) + TC_{in} (T_{in} - T) - TC_{out} (T - T_{out}) - H_{env}$$
 
 Q üretilen ısı, E buharlaşma, BF kan akışı, TC komşu katmanlara iletkenlik, H deriden ortama geçen ısıdır. Kontrol sistemi terlemeyi, deri kan akışını ve titremeyi sıcaklıkların set noktalarından ne kadar uzak olduğuna göre yönetir.
 

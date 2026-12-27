@@ -82,7 +82,7 @@ If a result depends on an assumed coefficient, the right panel names it. If a re
 
 The body has 25 nodes: six regions with four layers each (core, muscle, fat, skin) and the central blood. Every tissue node follows one heat balance:
 
-$$C\,\frac{dT}{dt} = Q - E - BF\,(T - T_{blood}) + TC_{in}\,(T_{in} - T) - TC_{out}\,(T - T_{out}) - H_{env}$$
+$$C \frac{dT}{dt} = Q - E - BF (T - T_{blood}) + TC_{in} (T_{in} - T) - TC_{out} (T - T_{out}) - H_{env}$$
 
 Q is the heat produced, E evaporation, BF blood flow, TC conductance to the neighbouring layers and H the heat lost from the skin to the surroundings. The controller drives sweating, skin blood flow and shivering from how far temperatures are from their set points.
 
