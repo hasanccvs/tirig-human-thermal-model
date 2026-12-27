@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tirig"
+version = "0.1.0"
+description = "TIRIG: open-source multi-node human thermal model for men, women and children"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+ui = ["PySide6", "pyqtgraph", "matplotlib"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tirig = ["i18n/*.json", "assets/*.svg", "assets/logo/*"]
+
+[project.gui-scripts]
+tirig = "tirig.ui.app:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

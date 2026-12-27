@@ -1,0 +1,182 @@
+{
+  "app": {"title": "TIRIG", "subtitle": "Human thermal model"},
+  "menu": {
+    "open": "Open study…",
+    "save": "Save study…",
+    "export": "Export…",
+    "file": "File", "quit": "Quit",
+    "run": "Run", "calculate": "Calculate", "cancel": "Cancel", "compare": "Compare…",
+    "help": "Help", "coefficients": "Coefficients", "about": "About", "details": "Details"
+  },
+  "person": {
+    "title": "Person", "male": "Male", "female": "Female", "child": "Child", "boy": "Boy", "girl": "Girl",
+    "age": "Age", "height": "Height (cm)", "weight": "Weight (kg)", "fat": "Body fat (%)"
+  },
+  "clothing": {
+    "title": "Clothing", "nude": "Nude / swimwear", "A": "T-shirt, shorts, sneakers",
+    "C": "Polo shirt, trousers, sneakers", "E": "Short-sleeved shirt, trousers, shoes",
+    "G": "Shirt, jacket, trousers, shoes", "H": "Work jacket, work trousers, safety shoes"
+  },
+  "environment": {
+    "title": "Environment", "minutes": "Time\nmin", "air": "Air\n°C", "radiant": "Radiant\n°C", "humidity": "RH\n%",
+    "velocity": "Speed\nm/s", "add": "Add phase", "remove": "Remove phase",
+    "radiant_hint": "Leave radiant empty to use the air temperature.",
+    "field": {"minutes": "Time", "air": "Air", "radiant": "Radiant", "humidity": "RH", "velocity": "Speed"}
+  },
+  "activity": {
+    "title": "Activity", "sitting": "Sitting, 58 W/m²", "standing": "Standing, 70 W/m²", "manual": "Enter a value",
+    "value": "Metabolic heat (W/m²)"
+  },
+  "error": {
+    "open": "This file could not be opened. It may be damaged or belong to another program.",
+    "save": "The file could not be written. Check the folder and that the file is not open elsewhere.",
+    "number": "Enter a number", "range": "Must be between {low} and {high}", "phase": "Phase {row}, {field}: {message}",
+    "too_young": "There is no model for children under 6. Nothing can be calculated.",
+    "adult_age": "Choose the Child group for people under 18", "child_age": "Choose Male or Female for people aged 18 or over",
+    "calculation": "The calculation could not be completed. Check the inputs and try again."
+  },
+  "status": {
+    "saving": "Writing file…",
+    "saved": "Saved: {name}",
+    "ready": "Ready", "empty": "Enter the conditions and press Calculate", "running": "Calculating…",
+    "cancelled": "Calculation cancelled", "stale": "Inputs changed, calculate again", "invalid": "Some inputs are not valid",
+    "warning": "Warning: {text}", "note": "Note: {text}"
+  },
+  "warning": {
+    "age_unvalidated": "The model is not validated between 12 and 18 years",
+    "girl_unvalidated": "The model is not validated for girls",
+    "age_elderly": "Over 60: the model does not include the effects of ageing",
+    "air_range": "Air temperature is outside the validated range (10-50 °C)",
+    "activity_below_basal": "Activity is below this person's basal heat; the basal value was used",
+    "female_shivering": "Women start to shiver earlier; the model does not include this"
+  },
+  "view": {
+    "skin": "Skin", "core": "Core", "difference": "Difference", "from_set_point": "Skin, from set point",
+    "from_start": "Skin, from start", "values": "Show values", "scale_min": "Lower limit of the scale",
+    "scale_max": "Upper limit of the scale", "body": "Body view", "play": "Play", "pause": "Pause", "time": "Time"
+  },
+  "axis": {
+    "segment": {"head": "Head", "trunk": "Trunk", "arms": "Arms", "hands": "Hands", "legs": "Legs", "feet": "Feet"},
+    "layer": {"core": "Core", "muscle": "Muscle", "fat": "Fat", "skin": "Skin"},
+    "boundary": {"core_muscle": "core-muscle", "muscle_fat": "muscle-fat", "fat_skin": "fat-skin"},
+    "ensemble": {"nude": "Nude", "A": "Ensemble A", "C": "Ensemble C", "E": "Ensemble E", "G": "Ensemble G", "H": "Ensemble H"},
+    "sex": {"male": "male", "female": "female"},
+    "age_band": {"3-10": "age 3-10", "10-18": "age 10-18", "18-30": "age 18-30", "30-60": "age 30-60", "60+": "over 60"},
+    "line": {"a": "a", "b": "b"}, "power_law": {"a": "a", "b": "b", "c": "c"}, "antoine": {"a": "A", "b": "B", "c": "C"},
+    "child_share": {"age": "age", "head_neck": "head and neck share", "legs": "thigh and lower leg share"},
+    "child_age": {"age_1": "7.5 years", "age_2": "12.5 years", "age_3": "15 years", "age_4": "18 years"}
+  },
+  "result": {
+    "region": "Selected region", "whole_body": "Whole body", "mean_skin": "Mean skin temperature", "sweating": "Sweating",
+    "skin_blood_flow": "Skin blood flow", "metabolic_heat": "Metabolic heat", "chart_time": "Time (min)",
+    "chart_temperature": "Temperature (°C)", "section": "Cross-section: four layers, radii to scale"
+  },
+  "confidence": {
+    "title": "Confidence", "published": "Published", "derived": "Derived", "read_from_graph": "Read from graph", "assumed": "Assumed",
+    "intro": "Assumptions that affect this result:", "none": "No assumed coefficient affects this result.",
+    "sources": "Coefficients and sources"
+  },
+  "coefficients": {
+    "title": "Coefficients", "search": "Search", "name": "Coefficient", "value": "Value", "unit": "Unit", "source": "Source",
+    "confidence": "Confidence", "count": "{shown} of {total} values"
+  },
+  "compare": {
+    "title": "Comparison", "left": "First run", "right": "Second run", "need_two": "Calculate at least twice to compare. Every run is kept for this session.",
+    "quantity": "Quantity", "difference": "Difference (second - first)", "trunk_core": "Trunk core",
+    "run_name": "{number}. {group}, age {age}, {clothing}, {air} °C"
+  },
+  "about": {
+    "title": "About", "version": "Version {version}",
+    "purpose": "An open-source, time-dependent human thermal model for men, women and children: 6 regions, 4 layers and central blood.",
+    "medical_title": "Not for medical use",
+    "medical": "This program must not be used for medical or safety decisions. Results are model estimates for an average person.",
+    "limits_title": "Known limits",
+    "limits": "In long cold exposure the real core cools faster than the model. In the cold experiment the model makes a child's forearm and thigh skin 2-3 °C too warm, and in the exercise experiment it gives about half the measured sweat.",
+    "citation_title": "Main source", "citation": "Stolwijk JAJ (1971). A mathematical model of physiological temperature regulation in man. NASA CR-1855.",
+    "license_title": "License", "license": "MIT. Free to use, change and share, without any warranty."
+  },
+  "button": {"close": "Close"},
+  "coefficient": {
+    "mass": "Mass", "heat_capacity": "Heat capacity", "basal_heat": "Basal heat", "basal_evaporation": "Basal evaporation",
+    "basal_blood_flow": "Basal blood flow", "set_point": "Set point", "blood_mass": "Central blood mass",
+    "blood_heat_capacity": "Central blood heat capacity", "blood_set_point": "Central blood set point", "conductance": "Conductance between layers",
+    "segment_area": "Region surface area", "radiation": "Radiation coefficient", "convection": "Convection coefficient",
+    "skin_sensitivity": "Skin sensitivity distribution", "sweat_distribution": "Sweating distribution", "dilation_distribution": "Vasodilation distribution",
+    "constriction_distribution": "Vasoconstriction distribution", "work_distribution": "Work distribution", "shiver_distribution": "Shivering distribution",
+    "sweat_core_gain": "Sweating gain, core", "sweat_skin_gain": "Sweating gain, skin",
+    "dilation_core_gain": "Vasodilation gain, core", "dilation_skin_gain": "Vasodilation gain, skin",
+    "constriction_gain": "Vasoconstriction gain", "shiver_gain": "Shivering gain",
+    "local_sweat_doubling": "Local warming that doubles sweating", "local_blood_flow_doubling": "Local warming that doubles blood flow",
+    "respiration": "Respiratory loss coefficient", "expired_vapour_pressure": "Vapour pressure of expired air", "lewis": "Lewis ratio",
+    "clothing_area_slope": "Clothing area coefficient", "still_air_velocity": "Still air speed", "velocity_exponent": "Air speed exponent",
+    "saturation_pressure": "Saturation vapour pressure equation", "clothing_insulation": "Clothing insulation",
+    "clothing_vapour_resistance": "Clothing vapour resistance", "standard_weight": "Standard man's weight", "dubois": "DuBois surface area equation",
+    "area_share": "Region area share", "male_mass_share": "Region mass share, male", "female_to_male_volume": "Female / male region volume",
+    "child_share": "Child region shares", "child_mass_exponent": "Child mass share exponent", "basal_metabolism": "Basal metabolism equation",
+    "head_target_male": "Head core target, male", "head_target_female": "Head core target, female", "head_target_child": "Head core target, child",
+    "female_sweat_factor": "Sweating factor, female", "child_sweat_factor": "Sweating factor, child",
+    "child_trunk_dilation_factor": "Trunk vasodilation factor, child"
+  },
+  "coefficient_note": {
+    "child_mass_exponent": "A child's region masses follow from area shares, not from measurements.",
+    "child_sweat_factor": "Plausible range 0.5-0.9; the experiment does not narrow it down.",
+    "child_trunk_dilation_factor": "Direction from experiments, size assumed; plausible range 1.2-2.5.",
+    "clothing_insulation": "Measured on an adult male manikin; the same value is assumed for this person.",
+    "clothing_vapour_resistance": "Measured on an adult male manikin; the same value is assumed for this person.",
+    "head_target_child": "Adult value + 0.3 °C; children were 0.2-0.4 °C warmer in four experiments."
+  },
+  "figure": {
+    "skin": "Skin temperature",
+    "core": "Core temperature",
+    "difference_set_point": "Skin temperature, difference from set point",
+    "difference_start": "Skin temperature, difference from start",
+    "moment": "{minute} min",
+    "person": "{group}, age {age}, {height} cm, {weight} kg, body fat {fat}%",
+    "phase": "{minutes} min: {air} °C, RH {humidity}%, {velocity} m/s",
+    "phase_radiant": "{minutes} min: {air} °C, radiant {radiant} °C, RH {humidity}%, {velocity} m/s",
+    "activity": "metabolic heat {value} W/m²",
+    "scale": "Temperature (°C)",
+    "scale_difference": "Difference (°C)",
+    "made_with": "{program} {version}"
+  },
+  "file": {
+    "body": "body",
+    "sequence": "time-series",
+    "animation": "animation",
+    "chart": "chart",
+    "data": "data",
+    "study": "study",
+    "minute": "min"
+  },
+  "export": {
+    "title": "Export",
+    "what": "Output",
+    "body": "Body figure, selected moment",
+    "sequence": "Time series, moments side by side",
+    "animation": "Animation",
+    "chart": "Chart, selected region",
+    "data": "Data table",
+    "format": "Format",
+    "language": "Language in the figure",
+    "count": "Number of moments",
+    "moments": "Moments (min)",
+    "start": "Start (min)",
+    "end": "End (min)",
+    "speed": "Speed (min/s)",
+    "length": "The animation lasts {seconds} seconds.",
+    "too_long": "It can last {limit} seconds at most. Raise the speed or shorten the period.",
+    "order": "The end must come after the start",
+    "moments_order": "Moments must be in increasing order",
+    "save": "Save…",
+    "csv_note": "The table always uses English column names and decimal points.",
+    "view_note": "View and colour scale are the same as in the main window.",
+    "need_run": "Calculate first, then export"
+  },
+  "filter": {
+    "png": "PNG image",
+    "svg": "SVG drawing",
+    "gif": "GIF animation",
+    "csv": "CSV table",
+    "json": "Study file"
+  }
+}

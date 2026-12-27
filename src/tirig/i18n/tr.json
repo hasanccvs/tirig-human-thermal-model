@@ -1,0 +1,182 @@
+{
+  "app": {"title": "TIRIG", "subtitle": "İnsan ısıl modeli"},
+  "menu": {
+    "open": "Çalışma aç…",
+    "save": "Çalışmayı kaydet…",
+    "export": "Dışa aktar…",
+    "file": "Dosya", "quit": "Çıkış",
+    "run": "Çalıştırma", "calculate": "Hesapla", "cancel": "İptal et", "compare": "Karşılaştır…",
+    "help": "Yardım", "coefficients": "Katsayılar", "about": "Hakkında", "details": "Ayrıntılar"
+  },
+  "person": {
+    "title": "Kişi", "male": "Erkek", "female": "Kadın", "child": "Çocuk", "boy": "Erkek", "girl": "Kız",
+    "age": "Yaş", "height": "Boy (cm)", "weight": "Kilo (kg)", "fat": "Yağ oranı (%)"
+  },
+  "clothing": {
+    "title": "Giysi", "nude": "Çıplak / mayo", "A": "Tişört, şort, spor ayakkabı",
+    "C": "Polo yaka, pantolon, spor ayakkabı", "E": "Kısa kollu gömlek, pantolon, ayakkabı",
+    "G": "Gömlek, ceket, pantolon, ayakkabı", "H": "İş ceketi, iş pantolonu, iş ayakkabısı"
+  },
+  "environment": {
+    "title": "Ortam", "minutes": "Süre\ndk", "air": "Hava\n°C", "radiant": "Işınım\n°C", "humidity": "Nem\n%",
+    "velocity": "Hız\nm/s", "add": "Evre ekle", "remove": "Evreyi sil",
+    "radiant_hint": "Işınım boşsa hava sıcaklığı kullanılır.",
+    "field": {"minutes": "Süre", "air": "Hava", "radiant": "Işınım", "humidity": "Nem", "velocity": "Hız"}
+  },
+  "activity": {
+    "title": "Etkinlik", "sitting": "Oturma, 58 W/m²", "standing": "Ayakta, 70 W/m²", "manual": "Elle giriş",
+    "value": "Metabolik ısı (W/m²)"
+  },
+  "error": {
+    "open": "Bu dosya açılamadı. Bozuk veya başka bir programa ait olabilir.",
+    "save": "Dosya yazılamadı. Klasörü ve dosyanın başka programda açık olmadığını denetleyin.",
+    "number": "Sayı girin", "range": "{low} ile {high} arasında olmalı", "phase": "{row}. evre, {field}: {message}",
+    "too_young": "6 yaşından küçükler için model yok. Hesap yapılamaz.",
+    "adult_age": "18 yaşından küçükler için Çocuk grubunu seçin", "child_age": "18 yaş ve üzeri için Erkek veya Kadın seçin",
+    "calculation": "Hesap tamamlanamadı. Girdileri kontrol edip yeniden deneyin."
+  },
+  "status": {
+    "saving": "Dosya yazılıyor…",
+    "saved": "Kaydedildi: {name}",
+    "ready": "Hazır", "empty": "Koşulları girip Hesapla düğmesine basın", "running": "Hesaplanıyor…",
+    "cancelled": "Hesap iptal edildi", "stale": "Girdi değişti, yeniden hesaplayın", "invalid": "Girdilerde hata var",
+    "warning": "Uyarı: {text}", "note": "Not: {text}"
+  },
+  "warning": {
+    "age_unvalidated": "12-18 yaş arası için model doğrulanmadı",
+    "girl_unvalidated": "Kız çocuk için model doğrulanmadı",
+    "age_elderly": "60 yaş üstü: yaşlılık etkisi modelde yok",
+    "air_range": "Hava sıcaklığı doğrulama aralığı dışında (10-50 °C)",
+    "activity_below_basal": "Etkinlik bu kişinin bazal ısısından düşük; bazal değer kullanıldı",
+    "female_shivering": "Kadınlarda titreme daha erken başlar; model bu farkı içermez"
+  },
+  "view": {
+    "skin": "Deri", "core": "Çekirdek", "difference": "Fark", "from_set_point": "Deri, set noktasına göre",
+    "from_start": "Deri, başlangıca göre", "values": "Değerleri göster", "scale_min": "Ölçeğin alt sınırı",
+    "scale_max": "Ölçeğin üst sınırı", "body": "Beden görüntüsü", "play": "Oynat", "pause": "Duraklat", "time": "Süre"
+  },
+  "axis": {
+    "segment": {"head": "Baş", "trunk": "Gövde", "arms": "Kollar", "hands": "Eller", "legs": "Bacaklar", "feet": "Ayaklar"},
+    "layer": {"core": "Çekirdek", "muscle": "Kas", "fat": "Yağ", "skin": "Deri"},
+    "boundary": {"core_muscle": "çekirdek-kas", "muscle_fat": "kas-yağ", "fat_skin": "yağ-deri"},
+    "ensemble": {"nude": "Çıplak", "A": "Takım A", "C": "Takım C", "E": "Takım E", "G": "Takım G", "H": "Takım H"},
+    "sex": {"male": "erkek", "female": "kadın"},
+    "age_band": {"3-10": "3-10 yaş", "10-18": "10-18 yaş", "18-30": "18-30 yaş", "30-60": "30-60 yaş", "60+": "60 yaş üstü"},
+    "line": {"a": "a", "b": "b"}, "power_law": {"a": "a", "b": "b", "c": "c"}, "antoine": {"a": "A", "b": "B", "c": "C"},
+    "child_share": {"age": "yaş", "head_neck": "baş ve boyun payı", "legs": "uyluk ve baldır payı"},
+    "child_age": {"age_1": "7,5 yaş", "age_2": "12,5 yaş", "age_3": "15 yaş", "age_4": "18 yaş"}
+  },
+  "result": {
+    "region": "Seçili bölge", "whole_body": "Tüm vücut", "mean_skin": "Ortalama deri sıcaklığı", "sweating": "Terleme",
+    "skin_blood_flow": "Deri kan akışı", "metabolic_heat": "Metabolik ısı", "chart_time": "Süre (dk)",
+    "chart_temperature": "Sıcaklık (°C)", "section": "Kesit: dört katman, yarıçaplar orantılı"
+  },
+  "confidence": {
+    "title": "Güven", "published": "Yayın", "derived": "Türetilmiş", "read_from_graph": "Grafikten", "assumed": "Varsayım",
+    "intro": "Bu sonucu etkileyen varsayımlar:", "none": "Bu sonucu etkileyen varsayım etiketli katsayı yok.",
+    "sources": "Katsayılar ve kaynaklar"
+  },
+  "coefficients": {
+    "title": "Katsayılar", "search": "Ara", "name": "Katsayı", "value": "Değer", "unit": "Birim", "source": "Kaynak",
+    "confidence": "Güven", "count": "{shown} / {total} değer"
+  },
+  "compare": {
+    "title": "Karşılaştırma", "left": "Birinci çalışma", "right": "İkinci çalışma", "need_two": "Karşılaştırmak için en az iki hesap yapın. Her hesap bu oturumda saklanır.",
+    "quantity": "Büyüklük", "difference": "Fark (ikinci - birinci)", "trunk_core": "Gövde çekirdeği",
+    "run_name": "{number}. {group}, {age} yaş, {clothing}, {air} °C"
+  },
+  "about": {
+    "title": "Hakkında", "version": "Sürüm {version}",
+    "purpose": "Erkek, kadın ve çocuk için açık kaynaklı, zamana bağlı insan ısıl modeli: 6 bölge, 4 katman ve merkezi kan.",
+    "medical_title": "Tıbbi kullanım için değildir",
+    "medical": "Bu program tıbbi karar veya güvenlik kararı vermek için kullanılamaz. Sonuçlar ortalama bir kişi için model tahminidir.",
+    "limits_title": "Bilinen sınırlar",
+    "limits": "Uzun süreli soğukta çekirdek gerçekte modeldekinden hızlı soğur. Soğuk deneyde model, çocuğun önkol ve uyluk derisini 2-3 °C sıcak, egzersiz deneyinde ter miktarını yaklaşık yarısı kadar hesaplar.",
+    "citation_title": "Temel kaynak", "citation": "Stolwijk JAJ (1971). A mathematical model of physiological temperature regulation in man. NASA CR-1855.",
+    "license_title": "Lisans", "license": "MIT. Program özgürce kullanılabilir, değiştirilebilir ve dağıtılabilir; hiçbir garanti verilmez."
+  },
+  "button": {"close": "Kapat"},
+  "coefficient": {
+    "mass": "Kütle", "heat_capacity": "Isı kapasitesi", "basal_heat": "Bazal ısı", "basal_evaporation": "Bazal buharlaşma",
+    "basal_blood_flow": "Bazal kan akışı", "set_point": "Set noktası", "blood_mass": "Merkezi kan kütlesi",
+    "blood_heat_capacity": "Merkezi kan ısı kapasitesi", "blood_set_point": "Merkezi kan set noktası", "conductance": "Katmanlar arası iletkenlik",
+    "segment_area": "Bölge yüzey alanı", "radiation": "Işınım katsayısı", "convection": "Taşınım katsayısı",
+    "skin_sensitivity": "Deri algısı dağılımı", "sweat_distribution": "Terleme dağılımı", "dilation_distribution": "Damar genişlemesi dağılımı",
+    "constriction_distribution": "Damar daralması dağılımı", "work_distribution": "İş dağılımı", "shiver_distribution": "Titreme dağılımı",
+    "sweat_core_gain": "Terleme kazancı, çekirdek", "sweat_skin_gain": "Terleme kazancı, deri",
+    "dilation_core_gain": "Damar genişlemesi kazancı, çekirdek", "dilation_skin_gain": "Damar genişlemesi kazancı, deri",
+    "constriction_gain": "Damar daralması kazancı", "shiver_gain": "Titreme kazancı",
+    "local_sweat_doubling": "Terlemeyi ikiye katlayan yerel ısınma", "local_blood_flow_doubling": "Kan akışını ikiye katlayan yerel ısınma",
+    "respiration": "Solunum kaybı katsayısı", "expired_vapour_pressure": "Verilen soluğun buhar basıncı", "lewis": "Lewis oranı",
+    "clothing_area_slope": "Giysi alan katsayısı", "still_air_velocity": "Durgun hava hızı", "velocity_exponent": "Hava hızı üssü",
+    "saturation_pressure": "Doyma buhar basıncı denklemi", "clothing_insulation": "Giysi ısı yalıtımı",
+    "clothing_vapour_resistance": "Giysi buhar direnci", "standard_weight": "Standart erkek kilosu", "dubois": "DuBois yüzey alanı denklemi",
+    "area_share": "Bölge alan payı", "male_mass_share": "Bölge kütle payı, erkek", "female_to_male_volume": "Kadın / erkek bölge hacmi",
+    "child_share": "Çocuk bölge payları", "child_mass_exponent": "Çocuk kütle payı üssü", "basal_metabolism": "Bazal metabolizma denklemi",
+    "head_target_male": "Baş çekirdeği hedefi, erkek", "head_target_female": "Baş çekirdeği hedefi, kadın", "head_target_child": "Baş çekirdeği hedefi, çocuk",
+    "female_sweat_factor": "Terleme çarpanı, kadın", "child_sweat_factor": "Terleme çarpanı, çocuk",
+    "child_trunk_dilation_factor": "Gövde damar genişlemesi çarpanı, çocuk"
+  },
+  "coefficient_note": {
+    "child_mass_exponent": "Çocuğun bölge kütleleri ölçülmüş veriye değil, alan paylarına dayanır.",
+    "child_sweat_factor": "Olası aralık 0,5-0,9; deney bu değeri dar bir aralığa sıkıştırmıyor.",
+    "child_trunk_dilation_factor": "Yönü deneylerden, büyüklüğü varsayım; olası aralık 1,2-2,5.",
+    "clothing_insulation": "Yetişkin erkek mankeninde ölçüldü; bu kişi için aynı değer varsayıldı.",
+    "clothing_vapour_resistance": "Yetişkin erkek mankeninde ölçüldü; bu kişi için aynı değer varsayıldı.",
+    "head_target_child": "Yetişkin değeri + 0,3 °C; dört deneyde çocuklar 0,2-0,4 °C daha sıcaktı."
+  },
+  "figure": {
+    "skin": "Deri sıcaklığı",
+    "core": "Çekirdek sıcaklığı",
+    "difference_set_point": "Deri sıcaklığının set noktasından farkı",
+    "difference_start": "Deri sıcaklığının başlangıçtan farkı",
+    "moment": "{minute}. dakika",
+    "person": "{group}, {age} yaş, {height} cm, {weight} kg, yağ oranı %{fat}",
+    "phase": "{minutes} dk: {air} °C, nem %{humidity}, {velocity} m/s",
+    "phase_radiant": "{minutes} dk: {air} °C, ışınım {radiant} °C, nem %{humidity}, {velocity} m/s",
+    "activity": "metabolik ısı {value} W/m²",
+    "scale": "Sıcaklık (°C)",
+    "scale_difference": "Fark (°C)",
+    "made_with": "{program} {version}"
+  },
+  "file": {
+    "body": "beden",
+    "sequence": "zaman-dizisi",
+    "animation": "animasyon",
+    "chart": "grafik",
+    "data": "veri",
+    "study": "calisma",
+    "minute": "dk"
+  },
+  "export": {
+    "title": "Dışa aktar",
+    "what": "Çıktı",
+    "body": "Beden görüntüsü, seçili an",
+    "sequence": "Zaman dizisi, yan yana anlar",
+    "animation": "Animasyon",
+    "chart": "Grafik, seçili bölge",
+    "data": "Veri tablosu",
+    "format": "Biçim",
+    "language": "Görüntüdeki dil",
+    "count": "An sayısı",
+    "moments": "Anlar (dk)",
+    "start": "Başlangıç (dk)",
+    "end": "Bitiş (dk)",
+    "speed": "Hız (dk/s)",
+    "length": "Animasyon {seconds} saniye sürer.",
+    "too_long": "En çok {limit} saniye olabilir. Hızı artırın veya süreyi kısaltın.",
+    "order": "Bitiş başlangıçtan sonra olmalı",
+    "moments_order": "Anlar küçükten büyüğe sıralanmalı",
+    "save": "Kaydet…",
+    "csv_note": "Tablo her zaman İngilizce sütun adı ve nokta ondalık kullanır.",
+    "view_note": "Görünüm ve renk ölçeği ana ekrandakiyle aynıdır.",
+    "need_run": "Dışa aktarmak için önce hesap yapın"
+  },
+  "filter": {
+    "png": "PNG görüntüsü",
+    "svg": "SVG çizimi",
+    "gif": "GIF animasyonu",
+    "csv": "CSV tablosu",
+    "json": "Çalışma dosyası"
+  }
+}
