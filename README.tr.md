@@ -13,7 +13,7 @@
 
 <p align="center">Erkek, kadın ve çocuk için insan ısıl modeli, tek bir masaüstü programında.<br>Bütün hesap kendi bilgisayarında yapılır.</p>
 
-<p align="center"><a href="#örnekler">Örnekler</a> · <a href="#neler-yapabilirsin">Neler yapabilirsin</a> · <a href="#model-fiziği">Model fiziği</a> · <a href="#sayılarla-denetim">Sayılarla denetim</a> · <a href="#sırada-ne-var">Sırada ne var</a> · <a href="#çalıştır">Çalıştır</a> · <a href="#bilinen-sınırlar">Bilinen sınırlar</a> · <a href="#kaynaklar">Kaynaklar</a></p>
+<p align="center"><a href="#ne-için-kullanılır">Ne için kullanılır</a> · <a href="#örnekler">Örnekler</a> · <a href="#neler-yapabilirsin">Neler yapabilirsin</a> · <a href="#model-fiziği">Model fiziği</a> · <a href="#sayılarla-denetim">Sayılarla denetim</a> · <a href="#sırada-ne-var">Sırada ne var</a> · <a href="#çalıştır">Çalıştır</a> · <a href="#bilinen-sınırlar">Bilinen sınırlar</a> · <a href="#kaynaklar">Kaynaklar</a></p>
 
 <p align="center"><img src="docs/media/animation_tr.gif" alt="29 °C’den 17 °C’ye, sonra 42 °C’ye geçen bir erkeğin deri sıcaklığı" width="420"></p>
 
@@ -22,6 +22,18 @@
 > **Durum: erken sürüm, 0.1.0. Tıbbi kullanım için değildir.** TIRIG'i tıbbi karar veya güvenlik kararı vermek için kullanmayın. Sonuçlar ortalama bir kişi için model tahminidir.
 
 Ad Eski Türkçeden gelir: *tirig*, "diri, canlı" demektir.
+
+## Ne için kullanılır
+
+TIRIG, bir odanın yalnızca sıcak olup olmadığını değil, vücudun zamanla nasıl tepki verdiğini görmek istediğinde işe yarar.
+
+- **Eğitim:** Ellerin neden çekirdekten önce soğuduğunu veya terlemenin ne işe yaradığını, oynatılabilen bir şekille göster.
+- **Araştırma:** Deneyden önce koşulları dene veya ölçtüğün eğriyi kaynakları açık bir modelle karşılaştır.
+- **Giysi ve ortam:** Aynı kişi için farklı giysileri, hava hızlarını veya ışınım sıcaklıklarını karşılaştır.
+- **Çocuk ve yetişkin:** İkisini aynı odaya koy, farkı gör.
+- **Makale ve sunum şekilleri:** 300 dpi, SVG veya animasyon olarak, Türkçe ya da İngilizce dışa aktar.
+
+Tıbbi karar veya güvenlik kararı için değildir; konfor puanı da vermez.
 
 ## Örnekler
 
@@ -45,7 +57,13 @@ Bunları **Dosya > Çalışma aç** ile açabilirsin; dosyalar [`examples`](exam
 
 Koşullar solda, beden ortada, sayılar sağda. Zaman çubuğu hepsini birlikte hareket ettirir.
 
-<p align="center"><img src="docs/media/main_tr.png" alt="Ana ekran: girdiler, beden görüntüsü, grafik ve sonuçlar" width="860"></p>
+<p align="center"><img src="docs/media/first_run_tr.gif" alt="Soğuk bir evre ekleme, hesaplama, sonucu oynatma ve ayakları seçme" width="860"></p>
+
+<p align="center"><sub>Evre ekle, Hesapla’ya bas, sonucu oynat. Bir bölgeye tıklayınca katmanlarının zamanla değişimi görünür.</sub></p>
+
+| **İki kişiyi karşılaştır.** Bir erkek ve on yaşında bir çocuk aynı odada, önce 29 °C sonra 40 °C. Şekiller ve sayılar birlikte ilerler. | **Bir sayının nereden geldiğine bak.** Katsayıları ada, kaynağa veya güven düzeyine göre ara. "varsayım" yazınca neyin varsayıma dayandığı çıkar. |
+|---|---|
+| <img src="docs/media/compare_tr.gif" alt="Erkek ve erkek çocuğu aynı renk ölçeğinde oynatan karşılaştırma penceresi"> | <img src="docs/media/sources_tr.gif" alt="Katsayı tablosunda arama"> |
 
 | Alan | Ne yapar |
 |---|---|
@@ -59,8 +77,6 @@ Koşullar solda, beden ortada, sayılar sağda. Zaman çubuğu hepsini birlikte 
 | İki dil | Türkçe ve İngilizce, program çalışırken değişir |
 
 Sonuç varsayım olan bir katsayıya dayanıyorsa sağ panel onu adıyla yazar. Sonuç fizyolojik sınırların dışındaysa program bunu söyler, sayıları olduğu gibi bırakır.
-
-<p align="center"><img src="docs/media/coefficients_tr.png" alt="Aramayla süzülmüş katsayı tablosu" width="820"></p>
 
 ## Model fiziği
 
@@ -91,7 +107,7 @@ Q üretilen ısı, E buharlaşma, BF kan akışı, TC komşu katmanlara iletkenl
 
 Egzersiz iyi uyuşuyor. Ter miktarı, dinlenirken ısınma ve soğuma henüz uyuşmuyor. 2009'daki sıcak deneyi çocuk çarpanlarını denetlemek için de kullanıldı; bu yüzden bağımsız doğrulama değildir.
 
-270 otomatik test modeli, çıktıları ve arayüzü denetler.
+271 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 

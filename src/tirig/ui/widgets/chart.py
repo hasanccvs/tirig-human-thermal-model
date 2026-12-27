@@ -60,7 +60,12 @@ class Chart(QWidget):
         self.plot.scene().sigMouseClicked.connect(self._on_click)
         column.addWidget(self.plot, 1)
         self.segment = "trunk"
+        self._show_ticks(False)  # nothing to measure before the first run
         self.retranslate()
+
+    def _show_ticks(self, visible):
+        for axis in self._axes.values():
+            axis.setStyle(showValues=visible)
 
     def _on_click(self, event):
         if self.cursor.isVisible():
@@ -73,6 +78,7 @@ class Chart(QWidget):
             item.setData(minutes, result.tissue[:, index, layer])
         self.cursor.setBounds((0, minutes[-1]))
         self.cursor.show()
+        self._show_ticks(True)
         self.plot.setXRange(0, minutes[-1], padding=0.03)
         self.retranslate()
 

@@ -146,6 +146,13 @@ def test_4_time_moves_figure_numbers_and_chart_together(window):
     assert window.timeline.time == 20 * 60
 
 
+def test_empty_chart_shows_no_numbers(window):
+    axes = window.chart._axes.values()
+    assert not any(axis.style["showValues"] for axis in axes)
+    calculate(window)
+    assert all(axis.style["showValues"] for axis in axes)
+
+
 def test_clicking_a_region_selects_it_everywhere(window):
     calculate(window)
     for segment in SEGMENTS:

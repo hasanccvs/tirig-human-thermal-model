@@ -14,7 +14,6 @@ from tirig.i18n.translator import Translator
 from tirig.run import Run, View
 from tirig.ui import theme
 from tirig.ui.main_window import MainWindow
-from tirig.ui.windows.coefficients import CoefficientsWindow
 from tirig.ui.windows.compare import CompareWindow
 
 from PySide6.QtCore import Qt  # isort: skip
@@ -64,10 +63,6 @@ def main(language):
         window = CompareWindow(t, [runs[p] for p in pair])
         window.resize(1080, 640)
         picture(window, name)
-    table = CoefficientsWindow(t)
-    table.search.setText({"tr": "çocuk", "en": "child"}[language])
-    table.resize(1040, 380)
-    picture(table, "coefficients")
     window = MainWindow(t)
     window.resize(1280, 720)
     window.inputs.load(STUDIES["cold_to_hot"])

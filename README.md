@@ -13,7 +13,7 @@
 
 <p align="center">TIRIG simulates human thermoregulation in men, women and children: how skin and core temperature, sweating, skin blood flow and shivering respond to the surroundings, clothing and activity. These are quantities that thermal comfort research works with, but TIRIG does not calculate a comfort score such as PMV. It is one desktop app, and everything is calculated on your own computer.</p>
 
-<p align="center"><a href="#examples">Examples</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#model-physics">Model physics</a> · <a href="#checked-in-numbers">Checked, in numbers</a> · <a href="#where-it-can-go">Where it can go</a> · <a href="#run-it">Run it</a> · <a href="#known-limits">Known limits</a> · <a href="#references">References</a></p>
+<p align="center"><a href="#what-it-is-for">What it is for</a> · <a href="#examples">Examples</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#model-physics">Model physics</a> · <a href="#checked-in-numbers">Checked, in numbers</a> · <a href="#where-it-can-go">Where it can go</a> · <a href="#run-it">Run it</a> · <a href="#known-limits">Known limits</a> · <a href="#references">References</a></p>
 
 <p align="center"><img src="docs/media/animation_en.gif" alt="Skin temperature of a man moving from 29 °C to 17 °C and then to 42 °C" width="420"></p>
 
@@ -22,6 +22,18 @@
 > **Status: early version, 0.1.0. Not for medical use.** Do not use TIRIG for medical or safety decisions. Results are model estimates for an average person.
 
 The name is Old Turkic: *tirig* means "alive".
+
+## What it is for
+
+TIRIG helps when you want to see how a body responds over time, not only whether a room feels warm.
+
+- **Teaching:** show why hands cool before the core, or what sweating does, with a figure students can play.
+- **Research:** try conditions before an experiment, or compare a measured curve with a model whose sources are visible.
+- **Clothing and environments:** compare outfits, air speeds or radiant heat for the same person.
+- **Children and adults:** put both in the same room and see the difference.
+- **Figures for papers and slides:** export at 300 dpi, as SVG or as an animation, in English or Turkish.
+
+It is not for medical or safety decisions, and it does not rate comfort.
 
 ## Examples
 
@@ -45,7 +57,13 @@ Open these from **File > Open study**; the files are in [`examples`](examples).
 
 Conditions on the left, the body in the middle, numbers on the right. The time slider moves all of them together.
 
-<p align="center"><img src="docs/media/main_en.png" alt="Main window with inputs, body figure, chart and results" width="860"></p>
+<p align="center"><img src="docs/media/first_run_en.gif" alt="Adding a cold phase, calculating, playing the result and selecting the feet" width="860"></p>
+
+<p align="center"><sub>Add a phase, press Calculate, play the result. Clicking a region shows its layers over time.</sub></p>
+
+| **Compare two people.** A man and a ten-year-old boy in the same room, first at 29 °C and then at 40 °C. Figures and numbers move together. | **Check where a number comes from.** Search the coefficients by name, source or confidence. Searching for "assumed" shows what rests on an assumption. |
+|---|---|
+| <img src="docs/media/compare_en.gif" alt="Comparison window playing a man and a boy on one colour scale"> | <img src="docs/media/sources_en.gif" alt="Searching the coefficient table"> |
 
 | Area | What it does |
 |---|---|
@@ -59,8 +77,6 @@ Conditions on the left, the body in the middle, numbers on the right. The time s
 | Two languages | English and Turkish, switched while the program runs |
 
 If a result depends on an assumed coefficient, the right panel names it. If a result is outside physiological limits, the program says so and leaves the numbers as they are.
-
-<p align="center"><img src="docs/media/coefficients_en.png" alt="Coefficient table filtered by a search" width="820"></p>
 
 ## Model physics
 
@@ -91,7 +107,7 @@ Q is the heat produced, E evaporation, BF blood flow, TC conductance to the neig
 
 Exercise agrees well. Sweat, resting heat and cooling do not yet. The 2009 heat experiment was also used to check the child factors, so it is not independent validation.
 
-270 automated tests cover the model, the outputs and the interface.
+271 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 
