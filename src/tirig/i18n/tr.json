@@ -120,6 +120,7 @@
     "female_sweat_factor": "Terleme çarpanı, kadın", "child_sweat_factor": "Terleme çarpanı, çocuk",
     "child_trunk_dilation_factor": "Gövde damar genişlemesi çarpanı, çocuk"
   },
+  "coefficient_unit": {"child_share": "yaş, %", "basal_metabolism": "kcal/(gün·kg), kcal/gün"},
   "coefficient_note": {
     "limit_sweat": "Ölçülmüş çok yüksek bir değer. Kişiye yüzey alanıyla ölçeklenir; bu ölçekleme varsayımdır.",
     "limit_skin_flow": "Şiddetli ısı yükünde yetişkin üst değeri. Kişiye yüzey alanıyla ölçeklenir; bu ölçekleme varsayımdır.",

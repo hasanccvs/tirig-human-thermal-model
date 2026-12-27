@@ -235,6 +235,8 @@ def test_comparison_uses_one_scale(window):
 
 def test_coefficient_search_handles_turkish_letters(window):
     table = CoefficientsWindow(window.t)
+    units = {table.model.data(table.model.index(r, 2)) for r in range(table.model.rowCount())}
+    assert not any("day" in u or "year" in u for u in units)
     table.search.setText("ISI KAPASİTESİ ayak")
     assert table.proxy.rowCount() == 4
     table.search.setText("varsayım")  # three assumed values and two limits with an assumed scaling

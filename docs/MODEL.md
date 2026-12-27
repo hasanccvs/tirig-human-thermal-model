@@ -411,3 +411,5 @@ Test 9-11 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafik
 15. Bynum GD ve ark. (1978). Am J Physiol 235(5):R228-R236. DOI 10.1152/ajpregu.1978.235.5.R228
 16. Armstrong LE ve ark. (1986). Phys Sportsmed 14(3):73-81. DOI 10.1080/00913847.1986.11709011
 17. Charkoudian N (2010). J Appl Physiol 109(4):1221-1228. DOI 10.1152/japplphysiol.00298.2010
+18. Du Bois D, Du Bois EF (1916). Arch Intern Med 17:863-871. Yüzey alanı denklemi.
+19. Bue G ve ark. (2015). ICES 2015, NASA 20150004602. Yalnızca suyun buharlaşma ısısı için.

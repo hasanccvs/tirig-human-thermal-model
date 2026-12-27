@@ -1,0 +1,31 @@
+{
+  "format": "tirig/study",
+  "program_version": "0.1.0",
+  "inputs": {
+    "person": {
+      "sex": "male",
+      "age": 25,
+      "height_cm": 172,
+      "weight_kg": 74.4,
+      "fat_percent": 15
+    },
+    "clothing": "nude",
+    "activity_w_m2": 58.0,
+    "environment": [
+      {
+        "minutes": 60,
+        "air_c": 29,
+        "radiant_c": null,
+        "humidity_percent": 40,
+        "velocity_m_s": 0.1
+      },
+      {
+        "minutes": 60,
+        "air_c": 40,
+        "radiant_c": null,
+        "humidity_percent": 40,
+        "velocity_m_s": 0.1
+      }
+    ]
+  }
+}

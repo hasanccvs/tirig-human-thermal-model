@@ -120,6 +120,7 @@
     "female_sweat_factor": "Sweating factor, female", "child_sweat_factor": "Sweating factor, child",
     "child_trunk_dilation_factor": "Trunk vasodilation factor, child"
   },
+  "coefficient_unit": {"child_share": "years, %", "basal_metabolism": "kcal/(day·kg), kcal/day"},
   "coefficient_note": {
     "limit_sweat": "One of the highest rates measured. Scaled to the person by surface area, which is an assumption.",
     "limit_skin_flow": "Upper value for adults under severe heat stress. Scaled to the person by surface area, which is an assumption.",

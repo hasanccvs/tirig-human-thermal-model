@@ -1,42 +1,121 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="src/tirig/assets/logo/tirig-logo-dark.svg">
-  <img src="src/tirig/assets/logo/tirig-logo.svg" alt="TIRIG" height="90">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/tirig/assets/logo/tirig-logo-dark.svg">
+    <img src="src/tirig/assets/logo/tirig-logo.svg" alt="TIRIG" width="300">
+  </picture>
+</p>
 
-**Human thermal model.** [Türkçe](README.tr.md)
+# TIRIG: Human Body Thermal Model
 
-TIRIG answers one question: which part of a person's body reaches which temperature, and when? Choose a man, woman or child, their clothing and the surroundings. The program calculates body temperatures over time and shows them on a body figure and a chart.
+<p align="center">English · <a href="README.tr.md">Türkçe</a></p>
 
-The name comes from Old Turkic *tirig*, "alive".
+<h3 align="center">Which part of the body gets how warm, and when, with every coefficient traced to its source.</h3>
 
-![Main window](docs/screenshots/main_en.png)
+<p align="center">TIRIG simulates human thermoregulation in men, women and children: how skin and core temperature, sweating, skin blood flow and shivering respond to the surroundings, clothing and activity. These are quantities that thermal comfort research works with, but TIRIG does not calculate a comfort score such as PMV. It is one desktop app, and everything is calculated on your own computer.</p>
 
-> **Not for medical use.** Do not use TIRIG for medical or safety decisions. Results are model estimates for an average person.
+<p align="center"><a href="#examples">Examples</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#model-physics">Model physics</a> · <a href="#checked-in-numbers">Checked, in numbers</a> · <a href="#where-it-can-go">Where it can go</a> · <a href="#run-it">Run it</a> · <a href="#known-limits">Known limits</a> · <a href="#references">References</a></p>
 
-## What it does
+<p align="center"><img src="docs/media/animation_en.gif" alt="Skin temperature of a man moving from 29 °C to 17 °C and then to 42 °C" width="420"></p>
 
-- 25-node model: 6 body regions, 4 layers each (core, muscle, fat, skin) and central blood, solved over time
-- Sweating, skin blood flow and shivering
-- Body built from sex, age, height, weight and body fat, for ages 6 to 90
-- Nude and five measured clothing ensembles, with separate air and radiant temperatures
-- Every coefficient listed with its source and confidence level
-- Two runs side by side on one colour scale
-- Output as PNG, SVG, GIF, CSV and a study file that can be reopened
-- Turkish and English, switched while running
+<p align="center"><sub>Three hours in ten seconds: an hour at 29 °C, one at 17 °C, one at 42 °C. Each region has one colour because the model calculates one value for it.</sub></p>
 
-![Skin temperature over time](docs/examples/time_series_en.png)
+> **Status: early version, 0.1.0. Not for medical use.** Do not use TIRIG for medical or safety decisions. Results are model estimates for an average person.
 
-## Install and run
+The name is Old Turkic: *tirig* means "alive".
 
-You need Python 3.11 or newer. The program is developed and tested on Windows. In the project folder:
+## Examples
+
+Open these from **File > Open study**; the files are in [`examples`](examples).
+
+**A cold room.** What cools first? Hands and feet: after an hour at 17 °C they are at 25.6 and 23.7 °C, while the trunk core has dropped by 0.5 °C.
+
+<p align="center"><img src="docs/media/cold_room_en.png" alt="Six body figures side by side, cooling from 0 to 120 minutes" width="860"></p>
+
+**A child and an adult in the heat.** Same room, same hour at 40 °C: the ten-year-old's mean skin ends 0.6 °C warmer.
+
+<p align="center"><img src="docs/media/child_and_adult_en.png" alt="Comparison window: man and boy on one colour scale with a table of differences" width="820"></p>
+
+**Clothing in a cool room.** What does a shirt, jacket and trousers change after two hours at 20 °C? Mean skin is 3.0 °C warmer, and shivering heat falls from 31 to 5 W/m².
+
+<p align="center"><img src="docs/media/clothing_en.png" alt="Comparison window: the same man nude and dressed at 20 °C" width="820"></p>
+
+<sub>Files: [cold_room](examples/cold_room.json) · [hot_room_man](examples/hot_room_man.json) · [hot_room_boy](examples/hot_room_boy.json) · [cool_room_nude](examples/cool_room_nude.json) · [cool_room_suit](examples/cool_room_suit.json) · [cold_to_hot](examples/cold_to_hot.json). These are model results, not measurements.</sub>
+
+## What you can do
+
+Conditions on the left, the body in the middle, numbers on the right. The time slider moves all of them together.
+
+<p align="center"><img src="docs/media/main_en.png" alt="Main window with inputs, body figure, chart and results" width="860"></p>
+
+| Area | What it does |
+|---|---|
+| Person | Man, woman or child, ages 6 to 90; age, height, weight and body fat change the body itself |
+| Surroundings | Any number of phases with air and radiant temperature, humidity and air speed |
+| Clothing | Nude and five ensembles measured on a thermal manikin |
+| Body figure | Skin, core or difference, on a colour scale that stays fixed while time runs |
+| Comparison | Two runs side by side on one scale |
+| Coefficients | Every value with its unit, source and confidence, searchable |
+| Output | PNG at 300 dpi, SVG, GIF, CSV and a study file; figures in English or Turkish |
+| Two languages | English and Turkish, switched while the program runs |
+
+If a result depends on an assumed coefficient, the right panel names it. If a result is outside physiological limits, the program says so and leaves the numbers as they are.
+
+<p align="center"><img src="docs/media/coefficients_en.png" alt="Coefficient table filtered by a search" width="820"></p>
+
+## Model physics
+
+The body has 25 nodes: six regions with four layers each (core, muscle, fat, skin) and the central blood. Every tissue node follows one heat balance:
+
+$$C\,\frac{dT}{dt} = Q - E - BF\,(T - T_{blood}) + TC_{in}\,(T_{in} - T) - TC_{out}\,(T - T_{out}) - H_{env}$$
+
+Q is the heat produced, E evaporation, BF blood flow, TC conductance to the neighbouring layers and H the heat lost from the skin to the surroundings. The controller drives sweating, skin blood flow and shivering from how far temperatures are from their set points.
+
+[Read all equations and coefficients (Turkish) →](docs/MODEL.md)
+
+## Checked, in numbers
+
+| Test | Quantity | TIRIG | Reference |
+|---|---|---:|---:|
+| Man, exercise, 180 min (Stolwijk 1971) | Trunk core | 38.11 °C | 38.32 °C |
+| Man, two hours at 48 °C (Stolwijk 1971) | Trunk core | 37.42 °C | 37.56 °C |
+| Man, two hours at 17 °C (Stolwijk 1971) | Mean skin | 28.33 °C | 28.78 °C |
+| Boys, exercise at 35 °C (Leites 2016) | Core rise | 0.55 °C | 0.6 °C |
+| Men, same heat per kg (Leites 2016) | Core rise | 0.67 °C | 0.7 °C |
+| Men, same heat in watts (Leites 2016) | Core rise | 0.33 °C | 0.3 °C |
+| Boys, same experiment | Sweat | 282 mL | 500 mL |
+| Boys, cooled to 17 °C (Inoue 2006) | Core | 36.8 °C | 37.5 °C |
+| Men, cooled to 17 °C (Inoue 2006) | Core | 36.6 °C | 37.2 °C |
+| Boys, cooled to 17 °C (Inoue 2006) | Thigh skin | 32.4 °C | 29.7 °C |
+| Boys, heated to 40 °C (Inoue 2009) | Core rise | 0.35 °C | 0.07 °C |
+| Men, heated to 40 °C (Inoue 2009) | Core rise | 0.30 °C | 0.08 °C |
+
+Exercise agrees well. Sweat, resting heat and cooling do not yet. The 2009 heat experiment was also used to check the child factors, so it is not independent validation.
+
+270 automated tests cover the model, the outputs and the interface.
+
+## Where it can go
+
+| Next | What it would add |
+|---|---|
+| Gradual phases | Surroundings that change steadily, for example from 28 to 40 °C in 50 minutes. The model can already do this; the interface cannot |
+| Resting heat | Heat above basal spread for sitting instead of cycling, which now makes the legs too warm |
+| Measured child proportions | Segment masses from measurements instead of an assumption |
+| Women and girls | Comparison with experiments, which is still missing |
+
+## Run it
+
+You need Python 3.11 or newer. The program is developed and tested on Windows.
 
 ```
+git clone https://github.com/hasanccvs/tirig-human-thermal-model.git
+cd tirig-human-thermal-model
 python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[ui]"
 .venv\Scripts\python -m tirig
 ```
 
-The calculation also works without the interface:
+<details>
+<summary>Use the model from Python</summary>
 
 ```python
 from tirig.core.body import Person, Sex
@@ -48,41 +127,82 @@ result = Scenario(person, "nude", (room,), activity=58).run()
 print(result.at(3600).mean_skin)
 ```
 
-## How well does it match experiments?
+</details>
 
-| Comparison | Result |
-|---|---|
-| Adult man, Stolwijk's published tables (exercise, 48 °C, 17 °C) | Trunk core within 0.21 °C, mean skin within 0.45 °C |
-| Children and men exercising at 35 °C (Leites 2016) | Core rise 0.55 °C against 0.6 measured in children, 0.67 against 0.7 and 0.33 against 0.3 in men |
-| The same experiment, sweat | About half of the measured amount |
-| Children and men cooled to 17 °C (Inoue 2006) | Core 36.8 °C against 37.5 measured in children, 36.6 against 37.2 in men. Child's forearm 2.2 °C and thigh 2.7 °C too warm; abdomen 1.5 °C too cold in children and 2.2 °C in men |
-| Children and men heated to 40 °C (Inoue 2009) | Used to check the child factors, so it is not independent validation. Core rise 0.35 °C against 0.07 measured in children, 0.30 against 0.08 in men. Mean skin 0.4 °C too low in both |
-
-Known limits:
-
-- Not validated for girls or for ages 12 to 18. The effects of ageing are not included.
-- The female model has not been compared with an experiment.
-- Clothed results have not been compared with an experiment. Clothing was measured on an adult male manikin.
-- The tests cover air temperatures of 17 to 48 °C; outside that range the program shows a warning. Being inside it does not mean the result is validated.
-- In long cold exposure the real core cools faster.
-- In extreme heat the model can give impossible values, such as a core of 46 °C after an hour at 50 °C and 100% humidity. The program then warns that the result is outside physiological limits, but does not change it.
-- At rest, heat above the basal level is distributed as in cycling, which makes the legs too warm.
-
-The equations, coefficients and tests are in [docs/MODEL.md](docs/MODEL.md) (Turkish).
-
-## Tests
+<details>
+<summary>Tests and validation scripts</summary>
 
 ```
 .venv\Scripts\python -m pip install -e ".[ui,test]"
 .venv\Scripts\python -m pytest
+.venv\Scripts\python validation\adult_male.py
+.venv\Scripts\python validation\child_report.py
 ```
 
-`validation/` holds the scripts that compare the model with the published measurements.
+</details>
 
-## Main source
+## Known limits
 
-Stolwijk JAJ (1971). *A mathematical model of physiological temperature regulation in man.* NASA CR-1855. The full list is in [docs/MODEL.md](docs/MODEL.md).
+- Not validated for girls or for ages 12 to 18. The effects of ageing are not included.
+- The female model and clothed results have not been compared with an experiment. Clothing was measured on an adult male manikin.
+- The tests cover air temperatures of 17 to 48 °C; outside that range the program shows a warning. Being inside it does not mean the result is validated.
+- In the cold, a child's forearm and thigh come out 2 to 3 °C too warm and the abdomen 1.5 °C too cold. In long cold exposure the real core cools faster.
+- Sweat during exercise is about half of the measured amount.
+- In extreme heat the model can give impossible values, such as a core of 46 °C after an hour at 50 °C and 100% humidity. The program warns but does not change the result.
+- Thermal comfort is not predicted.
 
-## License
+## Under the hood
+
+| Folder | Content |
+|---|---|
+| [`src/tirig/core`](src/tirig/core) | Coefficients, body builder, controller, heat exchange and solver (NumPy, SciPy) |
+| [`src/tirig/ui`](src/tirig/ui) | Desktop app (PySide6, pyqtgraph) |
+| [`src/tirig/export.py`](src/tirig/export.py) | Figures and animations (matplotlib) |
+| [`src/tirig/i18n`](src/tirig/i18n) | English and Turkish texts |
+| [`validation`](validation) | Comparisons with published measurements |
+| [`docs/MODEL.md`](docs/MODEL.md) | Equations, tables and tests, in Turkish |
+
+The calculation does not depend on the interface and can be used from Python.
+
+## Keywords
+
+human thermal model · thermoregulation · thermophysiology · bioheat transfer · Stolwijk 25-node model · skin temperature · core temperature · heat stress · cold stress · sweating · shivering · clothing insulation · children · transient simulation · biomedical engineering · Python · PySide6
+
+## References
+
+The equations, coefficients and measurements in the app come from these sources. Each coefficient also names its own source in the app.
+
+**Model**
+
+1. Stolwijk JAJ (1971). *A mathematical model of physiological temperature regulation in man.* NASA CR-1855. The 25-node structure, all tables of the standard man, the controller and the adult test cases.
+2. Stolwijk JAJ, Hardy JD (1966). Temperature regulation in man: a theoretical study. *Pflügers Archiv* 291:129-162. Cylinder geometry behind the conductances.
+3. Gordon RG, Roemer RB, Horvath SM (1976). A mathematical model of the human temperature regulatory system: transient cold exposure response. *IEEE Transactions on Biomedical Engineering* 23(6):434-444. [doi:10.1109/TBME.1976.324601](https://doi.org/10.1109/TBME.1976.324601) Respiratory heat loss coefficient.
+4. Munir A, Takada S, Matsushita T (2009). Re-evaluation of Stolwijk's 25-node human thermal model under thermal-transient conditions: prediction of skin temperature in low-activity conditions. *Building and Environment* 44:1777-1787. [doi:10.1016/j.buildenv.2008.11.016](https://doi.org/10.1016/j.buildenv.2008.11.016) Seated radiation and convection coefficients.
+5. Li B, Yang Y, Yao R, Liu H, Li Y (2017). A simplified thermoregulation model of the human body in warm conditions. *Applied Ergonomics* 59:387-400. [doi:10.1016/j.apergo.2016.09.010](https://doi.org/10.1016/j.apergo.2016.09.010) Female core target and sweating factor.
+
+**Body and clothing**
+
+6. Du Bois D, Du Bois EF (1916). A formula to estimate the approximate surface area if height and weight be known. *Archives of Internal Medicine* 17:863-871. Surface area.
+7. Schofield WN (1985). Predicting basal metabolic rate, new standards and review of previous work. *Human Nutrition: Clinical Nutrition* 39 Suppl 1:5-41. Basal metabolism equations.
+8. FAO/WHO/UNU (2004). *Human energy requirements.* FAO Food and Nutrition Technical Report Series 1. Rome. The form of the Schofield equations used here.
+9. Lund CC, Browder NC (1944). The estimation of areas of burns. *Surgery, Gynecology and Obstetrics* 79:352-358. Body proportions of children.
+10. Nomoto A, Takahashi Y, Yoda S, Ogata M, Tanabe S, Ito S, Aono Y, Yamamoto Y, Mizutani K (2020). Measurement of local evaporative resistance of a typical clothing ensemble using a sweating thermal manikin. *Japan Architectural Review* 3(1). [doi:10.1002/2475-8876.12124](https://doi.org/10.1002/2475-8876.12124) Clothing ensembles, clothing area factor and saturation vapour pressure.
+11. Bue G, Watts C, Rhodes R, Anchondo I, Westheimer D, Campbell C, Vogel M, Vonau W, Conger B, Stein J (2015). Experimentally determined overall heat transfer coefficients for spacesuit liquid cooled garments. *45th International Conference on Environmental Systems.* NASA 20150004602. Latent heat of water, for converting sweat to litres.
+
+**Children, and the experiments used for checking**
+
+12. Inoue Y, Ichinose-Kuwahara T, Nakamura S, Ueda H, Yasumatsu H, Kondo N, Araki T (2009). Cutaneous vasodilation response to a linear increase in air temperature from 28 °C to 40 °C in prepubertal boys and young men. *Journal of Physiological Anthropology* 28(3):137-144. [doi:10.2114/jpa2.28.137](https://doi.org/10.2114/jpa2.28.137) Heat experiment, Test 9.
+13. Inoue Y, Nakamura S, Yonehiro K, Kuwahara T, Ueda H, Araki T (2006). Regional differences in peripheral vasoconstriction of prepubertal boys. *European Journal of Applied Physiology* 96:397-403. [doi:10.1007/s00421-005-0080-x](https://doi.org/10.1007/s00421-005-0080-x) Cold experiment, Test 10.
+14. Leites GT, Cunha GS, Obeid J, Wilk B, Meyer F, Timmons BW (2016). Thermoregulation in boys and men exercising at the same heat production per unit body mass. *European Journal of Applied Physiology* 116(7):1411-1419. [doi:10.1007/s00421-016-3400-4](https://doi.org/10.1007/s00421-016-3400-4) Exercise experiment, Test 11.
+15. Shibasaki M, Inoue Y, Kondo N, Aoki K, Hirata K (1999). Relationship between skin blood flow and sweating rate in prepubertal boys and young men. *Acta Physiologica Scandinavica* 167:105-110. [doi:10.1046/j.1365-201x.1999.00597.x](https://doi.org/10.1046/j.1365-201x.1999.00597.x) Trunk vasodilation in children.
+16. Notley SR, Akerman AP, Meade RD, McGarr GW, Kenny GP (2020). Exercise thermoregulation in prepubertal children: a brief methodological review. *Medicine and Science in Sports and Exercise* 52(11):2412-2422. [doi:10.1249/MSS.0000000000002391](https://doi.org/10.1249/MSS.0000000000002391) Background on children.
+
+**Physiological limits, for the warning only**
+
+17. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Core temperature.
+18. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Sweating.
+19. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Skin blood flow.
+
+## Licence
 
 [MIT](LICENSE)

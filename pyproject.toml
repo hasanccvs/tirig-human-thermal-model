@@ -9,6 +9,10 @@ description = "TIRIG: open-source multi-node human thermal model for men, women 
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+keywords = [
+    "human thermal model", "thermoregulation", "thermal comfort", "skin temperature",
+    "core temperature", "heat stress", "clothing",
+]
 requires-python = ">=3.11"
 dependencies = ["numpy", "scipy"]
 
