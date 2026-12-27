@@ -307,3 +307,15 @@ CHILD_SWEAT_FACTOR = Coefficient(
 CHILD_TRUNK_DILATION_FACTOR = Coefficient(
     "child_trunk_dilation_factor", 1.5, "-", confidence=Confidence.ASSUMED,
     source="Inoue et al. 2009; Shibasaki et al. 1999")
+
+# --- Limits of a believable result (docs/MODEL.md section 7) ------------------
+# They only trigger a warning; the model itself never uses them.
+
+LIMIT_CORE = Coefficient(
+    "limit_core", 42.0, "°C", source="Bynum et al. 1978, Am J Physiol 235:R228-R236")
+LIMIT_SWEAT = Coefficient(
+    "limit_sweat", 3.7, "L/h", source="Armstrong et al. 1986, Phys Sportsmed 14(3):73-81")
+LIMIT_SKIN_FLOW = Coefficient(
+    "limit_skin_flow", 480.0, "L/h", source="Charkoudian 2010, J Appl Physiol 109:1221-1228")
+LATENT_HEAT = Coefficient(  # 1048 Btu/lbm
+    "latent_heat", 1048 * 2.326, "kJ/kg", source="NASA report 20150004602")

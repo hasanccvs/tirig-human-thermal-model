@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from . import palette
+from .core.body import Sex
 from .core.parameters import CORE, SEGMENTS, SKIN
 from .core.results import Result
 from .core.scenario import ADULT_AGE, REMARKS, Scenario
@@ -35,12 +36,19 @@ class Run:
         return "child" if person.age < ADULT_AGE else person.sex.name.lower()
 
     @property
+    def group(self):
+        """Text key of the person's group; children are named girl or boy."""
+        if self.figure == "child":
+            return "person.girl_child" if self.scenario.person.sex is Sex.FEMALE else "person.boy_child"
+        return f"person.{self.figure}"
+
+    @property
     def warnings(self):
         return [n for n in self.notices if n not in REMARKS]
 
     def name(self, t):
         s = self.scenario
-        return t("compare.run_name", number=self.number, group=t(f"person.{self.figure}"),
+        return t("compare.run_name", number=self.number, group=t(self.group),
                  age=t.compact(s.person.age), clothing=t(f"clothing.{s.clothing}"),
                  air=" → ".join(t.compact(p.air) for p in s.surroundings))
 

@@ -55,15 +55,17 @@ print(result.at(3600).mean_skin)
 | Yetişkin erkek, Stolwijk'in yayınladığı tablolar (egzersiz, 48 °C, 17 °C) | Gövde çekirdeği en çok 0,21 °C, ortalama deri en çok 0,45 °C farklı |
 | 35 °C'de egzersiz yapan çocuk ve erkekler (Leites 2016) | Çekirdek artışı çocukta 0,55 °C (ölçüm 0,6), erkeklerde 0,67 (ölçüm 0,7) ve 0,33 (ölçüm 0,3) |
 | Aynı deney, ter miktarı | Ölçümün yaklaşık yarısı |
-| 17 °C'ye soğutulan çocuk ve erkekler (Inoue 2006) | Çocuğun önkolu 2,2 °C, uyluğu 2,7 °C fazla sıcak; karın çocukta 1,5 °C, erkekte 2,2 °C fazla soğuk |
-| 40 °C'ye ısıtılan çocuk ve erkekler (Inoue 2009) | Çocuk çarpanlarını denetlemek için kullanıldı, bağımsız doğrulama değildir. Ortalama deri ikisinde de 0,4 °C düşük |
+| 17 °C'ye soğutulan çocuk ve erkekler (Inoue 2006) | Çekirdek çocukta 36,8 °C (ölçüm 37,5), erkekte 36,6 °C (ölçüm 37,2). Çocuğun önkolu 2,2 °C, uyluğu 2,7 °C fazla sıcak; karın çocukta 1,5 °C, erkekte 2,2 °C fazla soğuk |
+| 40 °C'ye ısıtılan çocuk ve erkekler (Inoue 2009) | Çocuk çarpanlarını denetlemek için kullanıldı, bağımsız doğrulama değildir. Çekirdek artışı çocukta 0,35 °C (ölçüm 0,07), erkekte 0,30 °C (ölçüm 0,08). Ortalama deri ikisinde de 0,4 °C düşük |
 
 Bilinen sınırlar:
 
 - Kız çocuk ve 12-18 yaş için doğrulanmadı. Yaşlılığın etkisi modelde yok.
 - Kadın modeli bir deneyle karşılaştırılmadı.
 - Giyinik sonuçlar bir deneyle karşılaştırılmadı. Giysi değerleri yetişkin erkek mankeninde ölçülmüştür.
-- Hava sıcaklığında doğrulama aralığı 10-50 °C'dir. Uzun süreli soğukta çekirdek gerçekte daha hızlı soğur.
+- Testler 17-48 °C hava sıcaklığını kapsar; bu aralığın dışında program uyarı verir. Aralığın içinde olmak sonucun doğrulandığı anlamına gelmez.
+- Uzun süreli soğukta çekirdek gerçekte daha hızlı soğur.
+- Aşırı sıcakta model olanaksız değerler verebilir; örneğin 50 °C ve %100 nemde bir saat sonra çekirdek 46 °C çıkar. Program bu durumda sonucun fizyolojik sınırların dışında olduğunu yazar, ama sonucu değiştirmez.
 - Dinlenmede bazalın üstündeki ısı, bisiklet sürerken olduğu gibi dağıtılır; bu, bacakları fazla ısıtır.
 
 Denklemler, katsayılar ve testler [docs/MODEL.md](docs/MODEL.md) dosyasındadır.

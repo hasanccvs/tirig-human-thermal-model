@@ -9,6 +9,7 @@
     "help": "Help", "coefficients": "Coefficients", "about": "About", "details": "Details"
   },
   "person": {
+    "boy_child": "Boy", "girl_child": "Girl",
     "title": "Person", "male": "Male", "female": "Female", "child": "Child", "boy": "Boy", "girl": "Girl",
     "age": "Age", "height": "Height (cm)", "weight": "Weight (kg)", "fat": "Body fat (%)"
   },
@@ -43,10 +44,11 @@
     "warning": "Warning: {text}", "note": "Note: {text}"
   },
   "warning": {
+    "beyond_physiology": "The result is outside physiological limits",
     "age_unvalidated": "The model is not validated between 12 and 18 years",
     "girl_unvalidated": "The model is not validated for girls",
     "age_elderly": "Over 60: the model does not include the effects of ageing",
-    "air_range": "Air temperature is outside the validated range (10-50 °C)",
+    "air_range": "Air temperature is outside the tested range (17-48 °C)",
     "activity_below_basal": "Activity is below this person's basal heat; the basal value was used",
     "female_shivering": "Women start to shiver earlier; the model does not include this"
   },
@@ -97,6 +99,7 @@
   },
   "button": {"close": "Close"},
   "coefficient": {
+    "limit_core": "Warning limit, core temperature", "limit_sweat": "Warning limit, sweating", "limit_skin_flow": "Warning limit, skin blood flow", "latent_heat": "Latent heat of water",
     "mass": "Mass", "heat_capacity": "Heat capacity", "basal_heat": "Basal heat", "basal_evaporation": "Basal evaporation",
     "basal_blood_flow": "Basal blood flow", "set_point": "Set point", "blood_mass": "Central blood mass",
     "blood_heat_capacity": "Central blood heat capacity", "blood_set_point": "Central blood set point", "conductance": "Conductance between layers",
@@ -118,6 +121,8 @@
     "child_trunk_dilation_factor": "Trunk vasodilation factor, child"
   },
   "coefficient_note": {
+    "limit_sweat": "One of the highest rates measured. Scaled to the person by surface area, which is an assumption.",
+    "limit_skin_flow": "Upper value for adults under severe heat stress. Scaled to the person by surface area, which is an assumption.",
     "child_mass_exponent": "A child's region masses follow from area shares, not from measurements.",
     "child_sweat_factor": "Plausible range 0.5-0.9; the experiment does not narrow it down.",
     "child_trunk_dilation_factor": "Direction from experiments, size assumed; plausible range 1.2-2.5.",

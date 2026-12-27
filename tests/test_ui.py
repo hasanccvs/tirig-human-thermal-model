@@ -193,9 +193,22 @@ def test_warning_stays_until_the_result_is_replaced(window):
     type_into(window.inputs.phases.rows[0][0][1], "8")
     calculate(window)
     type_into(window.inputs.phases.rows[0][0][1], "25")
-    assert "doğrulama aralığı dışında" in window.status.warnings.text()
+    assert "sınanan aralığın dışında" in window.status.warnings.text()
     calculate(window)
     assert not window.status.warnings.isVisible()
+
+
+@pytest.mark.parametrize("language, text", [
+    ("tr", "Sonuç fizyolojik sınırların dışında"), ("en", "The result is outside physiological limits")])
+def test_impossible_result_is_reported_in_the_status_bar(window, language, text):
+    window.language.choose(language)
+    row = window.inputs.phases.rows[0][0]
+    type_into(row[1], "50")
+    type_into(row[3], "100")
+    calculate(window)
+    assert window.status.warnings.isVisible()
+    assert text in window.status.warnings.text()
+    assert window.run.result.tissue[-1, 1, 0] > 42
 
 
 def test_scale_is_fixed_while_time_runs_and_can_be_changed(window):
@@ -224,8 +237,8 @@ def test_coefficient_search_handles_turkish_letters(window):
     table = CoefficientsWindow(window.t)
     table.search.setText("ISI KAPASİTESİ ayak")
     assert table.proxy.rowCount() == 4
-    table.search.setText("varsayım")
-    assert table.proxy.rowCount() == 3
+    table.search.setText("varsayım")  # three assumed values and two limits with an assumed scaling
+    assert table.proxy.rowCount() == 5
 
 
 @pytest.mark.parametrize("language", ["tr", "en"])

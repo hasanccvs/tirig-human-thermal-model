@@ -58,7 +58,7 @@ def _view_name(t, view):
 def _conditions(run, t, width):
     """Person, clothing, activity and surroundings, wrapped to ``width`` characters."""
     s, person = run.scenario, run.scenario.person
-    lines = [t("figure.person", group=t(f"person.{run.figure}"), age=t.compact(person.age),
+    lines = [t("figure.person", group=t(run.group), age=t.compact(person.age),
                height=t.compact(person.height), weight=t.compact(person.weight),
                fat=t.compact(person.fat))]
     heat = t.number(s.metabolism / s.body.total_area, 0)
@@ -318,7 +318,7 @@ def _plain(text):
 
 def file_name(kind, run, t, time, extension):
     """Suggested name, e.g. body_child_30min.png."""
-    parts = [t(f"file.{kind}"), t(f"person.{run.figure}")]
+    parts = [t(f"file.{kind}"), t(run.group)]
     if kind == "body":
         parts.append(f"{round(time / 60)}{t('file.minute')}")
     return "_".join(_plain(p) for p in parts) + f".{extension}"

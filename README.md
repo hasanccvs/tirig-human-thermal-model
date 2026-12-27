@@ -55,15 +55,17 @@ print(result.at(3600).mean_skin)
 | Adult man, Stolwijk's published tables (exercise, 48 °C, 17 °C) | Trunk core within 0.21 °C, mean skin within 0.45 °C |
 | Children and men exercising at 35 °C (Leites 2016) | Core rise 0.55 °C against 0.6 measured in children, 0.67 against 0.7 and 0.33 against 0.3 in men |
 | The same experiment, sweat | About half of the measured amount |
-| Children and men cooled to 17 °C (Inoue 2006) | Child's forearm 2.2 °C and thigh 2.7 °C too warm; abdomen 1.5 °C too cold in children and 2.2 °C in men |
-| Children and men heated to 40 °C (Inoue 2009) | Used to check the child factors, so it is not independent validation. Mean skin 0.4 °C too low in both |
+| Children and men cooled to 17 °C (Inoue 2006) | Core 36.8 °C against 37.5 measured in children, 36.6 against 37.2 in men. Child's forearm 2.2 °C and thigh 2.7 °C too warm; abdomen 1.5 °C too cold in children and 2.2 °C in men |
+| Children and men heated to 40 °C (Inoue 2009) | Used to check the child factors, so it is not independent validation. Core rise 0.35 °C against 0.07 measured in children, 0.30 against 0.08 in men. Mean skin 0.4 °C too low in both |
 
 Known limits:
 
 - Not validated for girls or for ages 12 to 18. The effects of ageing are not included.
 - The female model has not been compared with an experiment.
 - Clothed results have not been compared with an experiment. Clothing was measured on an adult male manikin.
-- The validated air range is 10 to 50 °C. In long cold exposure the real core cools faster.
+- The tests cover air temperatures of 17 to 48 °C; outside that range the program shows a warning. Being inside it does not mean the result is validated.
+- In long cold exposure the real core cools faster.
+- In extreme heat the model can give impossible values, such as a core of 46 °C after an hour at 50 °C and 100% humidity. The program then warns that the result is outside physiological limits, but does not change it.
 - At rest, heat above the basal level is distributed as in cycling, which makes the legs too warm.
 
 The equations, coefficients and tests are in [docs/MODEL.md](docs/MODEL.md) (Turkish).

@@ -21,7 +21,7 @@
       },
       {
         "minutes": 60,
-        "air_c": 15,
+        "air_c": 17,
         "radiant_c": null,
         "humidity_percent": 40,
         "velocity_m_s": 0.3

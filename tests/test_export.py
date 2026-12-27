@@ -3,6 +3,7 @@ import csv
 import json
 import re
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -14,6 +15,7 @@ from tirig import __version__, export  # noqa: E402
 from tirig.core.body import Person, Sex  # noqa: E402
 from tirig.core.results import write_csv  # noqa: E402
 from tirig.core.scenario import (Scenario, Surroundings, notices, read_study,  # noqa: E402
+                                  result_notices,
                                                write_study)
 from tirig.i18n.translator import Translator  # noqa: E402
 from tirig.run import Run, View  # noqa: E402
@@ -135,6 +137,27 @@ def test_chart_names_axes_and_units(tmp_path, run, t):
     export.chart(tmp_path / "c.png", run, "legs", t)
     with Image.open(tmp_path / "c.png") as image:
         assert image.info["dpi"][0] == pytest.approx(300, abs=0.5)
+
+
+def test_impossible_result_is_marked_on_the_figure(tmp_path, t):
+    s = Scenario(Person(Sex.MALE, 25, 172, 74.4, 15), "nude", (Surroundings(60, 50, 100, 0.1),), 58.0)
+    result = s.run()
+    hot = Run(1, s, result, (*result_notices(result), *notices(s)))
+    export.body_image(tmp_path / "x.svg", hot, 3600, View(), t)
+    assert t("warning.beyond_physiology") in svg_text(tmp_path / "x.svg")
+
+
+@pytest.mark.parametrize("sex, tr, en", [(Sex.FEMALE, "Kız çocuk", "Girl"), (Sex.MALE, "Erkek çocuk", "Boy")])
+def test_child_runs_say_girl_or_boy(tmp_path, run, sex, tr, en):
+    s = replace(GIRL, person=replace(GIRL.person, sex=sex))
+    child = Run(1, s, run.result, ())
+    for code, word, plain in (("tr", tr, {"Kız çocuk": "kiz-cocuk", "Erkek çocuk": "erkek-cocuk"}[tr]),
+                              ("en", en, en.lower())):
+        t = Translator(code)
+        assert word in child.name(t)
+        assert f"_{plain}_" in export.file_name("body", child, t, 1800, "png")
+        export.body_image(tmp_path / f"{code}.svg", child, 1800, View(), t)
+        assert word in svg_text(tmp_path / f"{code}.svg")
 
 
 def test_file_names_follow_the_language(run):

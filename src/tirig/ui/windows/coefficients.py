@@ -8,6 +8,8 @@ from ...core import parameters as p
 from .. import theme
 from ..widgets.basics import label
 
+# Coefficients with a remark although they are not assumed
+NOTED = {"head_target_child", "limit_sweat", "limit_skin_flow"}
 COLUMNS = ("name", "value", "unit", "confidence", "source")
 
 
@@ -33,7 +35,7 @@ class _Model(QAbstractTableModel):
             self._numbers.append(value)
             self._rows.append((", ".join([t(f"coefficient.{c.key}"), *parts]), t.compact(round(value, 6)),
                                c.unit, t(f"confidence.{c.confidence_of(index).value}"), c.source))
-            noted = c.confidence is p.Confidence.ASSUMED or c.key == "head_target_child"
+            noted = c.confidence is p.Confidence.ASSUMED or c.key in NOTED
             self._notes.append(t(f"coefficient_note.{c.key}") if noted else None)
         self.endResetModel()
 

@@ -5,11 +5,12 @@ from functools import cached_property
 
 from .. import __version__
 from . import environment as env
+from . import parameters as p
 from .body import CHILD_TO_ADULT, Person, Sex, build_body
 from .solver import Phase, simulate
 
 ADULT_AGE = CHILD_TO_ADULT[1]
-VALID_AIR = (10.0, 50.0)  # °C, docs/MODEL.md section 7
+VALID_AIR = (17.0, 48.0)  # °C, the range the tests cover; docs/MODEL.md section 7
 ELDERLY_AGE = 60
 STUDY_FORMAT = "tirig/study"
 # Notices that inform; all others are warnings about validity.
@@ -69,6 +70,17 @@ def notices(scenario):
     if person.sex is Sex.FEMALE and person.age >= ADULT_AGE:
         found.append("female_shivering")
     return found
+
+
+def result_notices(result):
+    """Warnings that depend on the outcome. The result itself is never changed."""
+    size = result.body.total_area / p.SEGMENT_AREA.values.sum()  # limits are for the standard man
+    core = result.tissue[:, [p.HEAD, p.TRUNK], p.CORE].max()
+    sweat = result.sweat.max() * 3.6 / float(p.LATENT_HEAT)  # W to L/h, 1 kg = 1 L
+    beyond = (core > float(p.LIMIT_CORE)
+              or sweat > float(p.LIMIT_SWEAT) * size
+              or result.skin_blood_flow.max() > float(p.LIMIT_SKIN_FLOW) * size)
+    return ["beyond_physiology"] if beyond else []
 
 
 def assumptions(scenario):

@@ -280,8 +280,21 @@ Standart erkek (Tablo 3.1) bu denklemle değil, kendi 74,45 kcal/h değeriyle ç
 | 6-12 yaş | Çocuk modeli |
 | 13-17 yaş | Hesapla, "doğrulanmadı" uyarısı. Çarpanlar 12 yaş ile 18 yaş değerleri arasında doğrusal (`varsayim`) |
 | 60 yaş üstü | Hesapla, "yaşlılık etkisi modelde yok" uyarısı |
-| Hava 10 °C altı veya 50 °C üstü | "Doğrulama aralığı dışında" uyarısı |
+| Hava 17 °C altı veya 48 °C üstü | "Sınanan aralığın dışında (17-48 °C)" uyarısı. Bölüm 9'daki testler bu aralıktadır; aralık içinde olmak sonucun doğrulandığı anlamına gelmez |
+| Sonuç fizyolojik sınırı aşarsa | "Sonuç fizyolojik sınırların dışında" uyarısı; sonuç kırpılmaz. Sınırlar aşağıda |
 | Uzun süreli soğuk | Bilinen hata: çekirdek gerçekten hızlı soğur |
+
+### Sonuç sınırları
+
+Yalnızca uyarı içindir, hesaba girmez. Kullanıcı onayı: 27.12.2026.
+
+| Büyüklük | Sınır | Kaynak |
+|---|---|---|
+| Baş veya gövde çekirdeği | 42,0 °C | Bynum 1978: insanda kritik üst sıcaklık tahmini 41,6-42,0 °C |
+| Terleme | 3,7 L/sa | Armstrong 1986: Olimpiyat maratoncusunda ölçülen değer |
+| Deri kan akışı | 8 L/dk (480 L/sa) | Charkoudian 2010: şiddetli ısı yükünde üst değer |
+
+Terleme ve kan akışı sınırları `alan / 1,8877` ile kişiye ölçeklenir (`varsayim`). Terleme W'tan L/sa'e 2438 kJ/kg ile çevrilir (1048 Btu/lbm, NASA raporu 20150004602).
 
 ## 8. Çözüm yöntemi
 
@@ -395,3 +408,6 @@ Test 9-11 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafik
 12. Schofield (1985), FAO/WHO/UNU (2004) raporundaki biçimiyle: bazal metabolizma denklemleri.
 13. Lund CC, Browder NC (1944). Surg Gynecol Obstet 79:352-358.
 14. Jensen RK (1986). J Biomech 19(5):359-368. *Henüz elimizde yok; çocuk segment kütleleri için.*
+15. Bynum GD ve ark. (1978). Am J Physiol 235(5):R228-R236. DOI 10.1152/ajpregu.1978.235.5.R228
+16. Armstrong LE ve ark. (1986). Phys Sportsmed 14(3):73-81. DOI 10.1080/00913847.1986.11709011
+17. Charkoudian N (2010). J Appl Physiol 109(4):1221-1228. DOI 10.1152/japplphysiol.00298.2010

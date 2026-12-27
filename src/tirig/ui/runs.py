@@ -4,7 +4,7 @@ import threading
 
 from PySide6.QtCore import QThread, Signal
 
-from ..core.scenario import notices
+from ..core.scenario import notices, result_notices
 from ..core.solver import Cancelled
 
 _log = logging.getLogger(__name__)
@@ -27,7 +27,7 @@ class Worker(QThread):
     def run(self):
         try:
             result = self._scenario.run(should_stop=self._stop.is_set)
-            self.done.emit(result, tuple(notices(self._scenario)))
+            self.done.emit(result, (*result_notices(result), *notices(self._scenario)))
         except Cancelled:
             self.cancelled.emit()
         except Exception:
