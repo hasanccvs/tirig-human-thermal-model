@@ -50,10 +50,11 @@ Ckan * dTkan/dt = toplam( BF * (T - Tkan) )
 | Etkinlik türü | DAG | Güven |
 |---|---|---|
 | `exercise` (bisiklet) | WORKM, Tablo 3.3 | `yayin` |
-| `rest` (oturma/dinlenme) | bölgenin dört katmanındaki QB toplamı / vücudun QB toplamı | `varsayim` |
+| `rest` (oturma/dinlenme) | baş 0; diğerlerinde bölgenin dört katmanındaki QB toplamı / baş dışındaki QB toplamı | `varsayim` |
 
 - Her iki türde de ısı ve ona bağlı kan akışı kas katmanına verilir.
-- `rest` payları kişinin kendi bedeninden hesaplanır. Standart erkekte: baş 0,176; gövde 0,711; kollar 0,026; eller 0,005; bacaklar 0,078; ayaklar 0,003.
+- `rest` payları kişinin kendi bedeninden hesaplanır. Standart erkekte: baş 0; gövde 0,863; kollar 0,032; eller 0,006; bacaklar 0,095; ayaklar 0,004.
+- Başa pay verilmez, çünkü bazal ısısı beyinden gelir; otururken bazalın üstündeki ısı orada üretilmez.
 - Çekirdekte varsayılan tür `exercise`, arayüzde yeni çalışmada `rest`'tir. Türü yazmayan eski çalışma dosyaları `exercise` olarak açılır, sonuçları değişmez.
 
 ### Solunum kaybı (gövde çekirdeğinden)
@@ -372,7 +373,7 @@ Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar gen
 
 > **Ayar sonucu (27.12.2026):** Çarpanlar 0,7 ve 1,5'te bırakıldı. Çocuk ile yetişkin arasındaki deri farkı esas alınınca bu değerler zaten en iyi bölgededir, ama en iyi bölge geniştir (0,7/1,2 ile 0,9/2,5 arası neredeyse aynı). Yalnızca çocuğun mutlak deri sıcaklığı esas alınsaydı sonuç 0,5 / 2,5 olurdu; bu seçilmedi, çünkü yetişkin modelindeki yaklaşık 0,4 °C'lik ortak sapmayı çocuk katsayılarına yüklerdi. Güven etiketi `varsayim` olarak kalır.
 >
-> Bu tarama `exercise` dağılımıyla yapılmıştı. `rest` ile yinelenince (01.01.2027) 0,7 / 1,5 yine en iyi bölgededir: çocuk-yetişkin farkının RMSE değeri 0,347 °C, taramanın en iyisi 0,340 °C. Çarpanlar değiştirilmedi.
+> Bu tarama `exercise` dağılımıyla yapılmıştı. `rest` ile yinelenince (01.01.2027) 0,7 / 1,5 yine en iyi bölgededir: çocuk-yetişkin farkının RMSE değeri 0,315 °C, taramanın en iyisi 0,310 °C. Çarpanlar değiştirilmedi.
 
 **Test 10. Inoue 2006, soğuk: dağılıma yön veren deney.** Etkinlik türü `rest`. Aynı denekler, mayo, oturarak. 60 dk 28 °C, 10 dk 30 °C, sonra 60 dakikada doğrusal 17 °C. Nem %40.
 
@@ -399,20 +400,30 @@ Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar gen
 
 | Büyüklük | Yetişkin önce | Yetişkin sonra | Yetişkin ölçüm | Çocuk önce | Çocuk sonra | Çocuk ölçüm |
 |---|---|---|---|---|---|---|
-| Sıcak: gövde çekirdeği artışı, °C | 0,29 | 0,14 | 0,08 | 0,35 | 0,22 | 0,07 |
-| Sıcak: gövde çekirdeği başta / sonda, °C | 36,74 / 37,04 | 36,88 / 37,02 | 37,11 / 37,19 | 37,06 / 37,41 | 37,18 / 37,40 | 37,54 / 37,61 |
-| Sıcak: ortalama deri RMSE, °C | 0,38 | **0,46** | - | 0,25 | **0,35** | - |
-| Soğuk: gövde çekirdeği, °C | 36,57 | 36,71 | 37,2 | 36,84 | 36,99 | 37,5 |
-| Soğuk: metabolik ısı, W/m² | 76 | 66 | 63 | 85 | 75 | 76 |
-| Soğuk: önkol, °C | 30,6 | 30,1 | 29,9 | 31,2 | 30,4 | 29,0 |
-| Soğuk: karın, °C | 29,7 | 29,8 | 31,9 | 30,2 | 30,4 | 31,7 |
-| Soğuk: ayak, °C | 28,0 | **27,9** | 28,0 | 28,2 | **27,8** | 28,3 |
-| Soğuk: uyluk, °C | 31,5 | 30,9 | 31,0 | 32,4 | 31,3 | 29,7 |
+| Sıcak: gövde çekirdeği artışı, °C | 0,29 | 0,14 | 0,08 | 0,35 | 0,19 | 0,07 |
+| Sıcak: gövde çekirdeği başta / sonda, °C | 36,74 / 37,04 | 36,90 / 37,04 | 37,11 / 37,19 | 37,06 / 37,41 | 37,22 / 37,42 | 37,54 / 37,61 |
+| Sıcak: ortalama deri RMSE, °C | 0,38 | **0,48** | - | 0,25 | **0,34** | - |
+| Soğuk: gövde çekirdeği, °C | 36,57 | 36,78 | 37,2 | 36,84 | 37,12 | 37,5 |
+| Soğuk: metabolik ısı, W/m² | 76 | 66 | 63 | 85 | 72 | 76 |
+| Soğuk: önkol, °C | 30,6 | 30,2 | 29,9 | 31,2 | 30,6 | 29,0 |
+| Soğuk: karın, °C | 29,7 | 29,8 | 31,9 | 30,2 | 30,5 | 31,7 |
+| Soğuk: ayak, °C | 28,0 | **27,9** | 28,0 | 28,2 | **27,9** | 28,3 |
+| Soğuk: uyluk, °C | 31,5 | 30,9 | 31,0 | 32,4 | 31,4 | 29,7 |
 
 Kalın yazılanlar kötüleşmiştir.
 
 - Inoue 2009 ve 2006 bu değişikliğe yön verdi; yukarıdaki iyileşme bağımsız doğrulama değildir (kural: ayar ile doğrulama verisi ayrıdır). Dağılım bu deneylere göre sayısal olarak ayarlanmadı, hiçbir katsayı değiştirilmedi.
-- **Yan etki, sınanmadı:** başın payı %18'dir (bisiklette %0) ve neredeyse tamamı beynin bazal ısısından gelir. Standart erkek ölçülerinde, 29 °C ve 58 W/m²'de bir saat sonra baş derisi 34,4 yerine 35,4 °C olur. Eldeki deneylerde baş derisi ölçülmemiştir.
+- **Başın payı:** ilk sürümde başa da bazal payı (%18) veriliyordu ve baş derisi yaklaşık 1 °C ısınıyordu. Bu pay fizyolojik gerekçeyle 0 yapıldı, kalanlar orantılı büyütüldü. Test 9'un başında (28 °C, 60. dk) yetişkinin baş derisi 34,1 °C'dir. Eldeki deneylerde baş derisi ölçülmediğinden bu seçim de sınanmamıştır.
+
+Başın payının etkisi (Test 9 ve 10):
+
+| Büyüklük | Yetişkin %18 | Yetişkin 0 | Çocuk %18 | Çocuk 0 |
+|---|---|---|---|---|
+| Sıcak: gövde çekirdeği artışı, °C | 0,14 | 0,14 | 0,22 | 0,19 |
+| Sıcak: ortalama deri RMSE, °C | 0,46 | **0,48** | 0,35 | 0,34 |
+| Soğuk: gövde çekirdeği, °C | 36,71 | 36,78 | 36,99 | 37,12 |
+| Soğuk: metabolik ısı, W/m² | 66 | 66 | 75 | **72** |
+| Soğuk: önkol / uyluk derisi, °C | 30,1 / 30,9 | 30,2 / 30,9 | 30,4 / 31,3 | **30,6** / **31,4** |
 
 ### Model karşılaştırması: JOS-3
 
@@ -424,10 +435,10 @@ Kalın yazılanlar kötüleşmiştir.
 
 | Yetişkin erkek | Hız m/s | Ölçüm | TIRIG | JOS-3 |
 |---|---|---|---|---|
-| Sıcak: ortalama deri 0, 20, 40, 60. dk, °C | 0,1 | 33,9 / 34,8 / 35,8 / 36,2 | 33,5 / 34,4 / 35,3 / 35,7 | 34,1 / 35,1 / 36,0 / 36,2 |
+| Sıcak: ortalama deri 0, 20, 40, 60. dk, °C | 0,1 | 33,9 / 34,8 / 35,8 / 36,2 | 33,4 / 34,4 / 35,3 / 35,7 | 34,1 / 35,1 / 36,0 / 36,2 |
 | Sıcak: çekirdek artışı, °C | 0,1 | 0,08 | 0,14 | 0,28 |
-| Soğuk: önkol / karın / ayak / uyluk, °C | 0,1 | 29,9 / 31,9 / 28,0 / 31,0 | 30,1 / 29,8 / 27,9 / 30,9 | 29,4 / 34,5 / 27,0 / 29,6 |
-| Soğuk: çekirdek, °C | 0,1 | 37,2 | 36,7 | 36,9 |
+| Soğuk: önkol / karın / ayak / uyluk, °C | 0,1 | 29,9 / 31,9 / 28,0 / 31,0 | 30,2 / 29,8 / 27,9 / 30,9 | 29,4 / 34,5 / 27,0 / 29,6 |
+| Soğuk: çekirdek, °C | 0,1 | 37,2 | 36,8 | 36,9 |
 | Soğuk: metabolik ısı, W/m² | 0,1 | 63 | 66 | 81 |
 | Egzersiz, kiloya eşit: çekirdek artışı, °C | 0,5 / 1 / 2,5 | 0,7 | 0,68 / 0,68 / 0,67 | 0,69 / 0,66 / 0,60 |
 | Egzersiz, watta eşit: çekirdek artışı, °C | 0,5 / 1 / 2,5 | 0,3 | 0,34 / 0,34 / 0,33 | 0,31 / 0,28 / 0,23 |

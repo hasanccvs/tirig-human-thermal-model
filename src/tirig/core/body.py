@@ -80,8 +80,8 @@ class Body:
 
     @property
     def rest_distribution(self):
-        """Where heat above basal goes at rest: the regions' shares of basal heat."""
-        return self.basal_heat.sum(axis=1) / self.total_basal_heat
+        """Where heat above basal goes at rest, see parameters.rest_shares."""
+        return p.rest_shares(self.basal_heat)
 
     def extra_heat_distribution(self, activity_type):
         return self.rest_distribution if activity_type == "rest" else self.work_distribution

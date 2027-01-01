@@ -39,7 +39,7 @@ It is not for medical or safety decisions, and it does not rate comfort.
 
 Open these from **File > Open study**; the files are in [`examples`](examples).
 
-**A cold room.** What cools first? Hands and feet: after an hour at 17 °C they are at 25.1 and 23.1 °C, while the trunk core has dropped by 0.5 °C.
+**A cold room.** What cools first? Hands and feet: after an hour at 17 °C they are at 25.3 and 23.2 °C, while the trunk core has dropped by 0.4 °C.
 
 <p align="center"><img src="docs/media/cold_room_en.png" alt="Six body figures side by side, cooling from 0 to 120 minutes" width="860"></p>
 
@@ -47,7 +47,7 @@ Open these from **File > Open study**; the files are in [`examples`](examples).
 
 <p align="center"><img src="docs/media/child_and_adult_en.png" alt="Comparison window: man and boy on one colour scale with a table of differences" width="820"></p>
 
-**Clothing in a cool room.** What does a shirt, jacket and trousers change after two hours at 20 °C? Mean skin is 3.2 °C warmer, and shivering heat falls from 27 to 1.5 W/m².
+**Clothing in a cool room.** What does a shirt, jacket and trousers change after two hours at 20 °C? Mean skin is 3.2 °C warmer, and shivering heat falls from 26 to 1.3 W/m².
 
 <p align="center"><img src="docs/media/clothing_en.png" alt="Comparison window: the same man nude and dressed at 20 °C" width="820"></p>
 
@@ -87,7 +87,7 @@ $$C \frac{dT}{dt} = Q - E - BF (T - T_{blood}) + TC_{in} (T_{in} - T) - TC_{out}
 
 Q is the heat produced, E evaporation, BF blood flow, TC conductance to the neighbouring layers and H the heat lost from the skin to the surroundings. The controller drives sweating, skin blood flow and shivering from how far temperatures are from their set points.
 
-Heat above basal goes to the muscles. In exercise it follows Stolwijk's cycling pattern, 60% in the legs. At rest it follows each region's share of basal heat, which is an assumption.
+Heat above basal goes to the muscles. In exercise it follows Stolwijk's cycling pattern, 60% in the legs. At rest it follows each region's share of basal heat, without the head: the head's basal heat comes from the brain, which does not produce the extra heat of sitting. This is an assumption.
 
 [Read all equations and coefficients (Turkish) →](docs/MODEL.md)
 
@@ -111,15 +111,15 @@ Heat above basal goes to the muscles. In exercise it follows Stolwijk's cycling 
 | | Sweat | 564 mL | 1122 mL |
 | Men, same heat in watts (Leites 2016) | Core rise | 0.33 °C | 0.3 °C |
 | | Sweat | 305 mL | 710 mL |
-| Boys, sitting, cooled to 17 °C (Inoue 2006) \* | Core | 37.0 °C | 37.5 °C |
-| | Thigh skin | 31.3 °C | 29.7 °C |
-| | Abdomen skin | 30.4 °C | 31.7 °C |
-| | Metabolic heat | 75 W/m² | 76 W/m² |
-| Men, sitting, cooled to 17 °C (Inoue 2006) \* | Core | 36.7 °C | 37.2 °C |
+| Boys, sitting, cooled to 17 °C (Inoue 2006) \* | Core | 37.1 °C | 37.5 °C |
+| | Thigh skin | 31.4 °C | 29.7 °C |
+| | Abdomen skin | 30.5 °C | 31.7 °C |
+| | Metabolic heat | 72 W/m² | 76 W/m² |
+| Men, sitting, cooled to 17 °C (Inoue 2006) \* | Core | 36.8 °C | 37.2 °C |
 | | Thigh skin | 30.9 °C | 31.0 °C |
 | | Abdomen skin | 29.8 °C | 31.9 °C |
 | | Metabolic heat | 66 W/m² | 63 W/m² |
-| Boys, sitting, heated to 40 °C (Inoue 2009) \* | Core rise | 0.22 °C | 0.07 °C |
+| Boys, sitting, heated to 40 °C (Inoue 2009) \* | Core rise | 0.19 °C | 0.07 °C |
 | | Mean skin, end | 36.3 °C | 36.8 °C |
 | Men, sitting, heated to 40 °C (Inoue 2009) \* | Core rise | 0.14 °C | 0.08 °C |
 | | Mean skin, end | 35.7 °C | 36.2 °C |
@@ -128,7 +128,7 @@ Heat above basal goes to the muscles. In exercise it follows Stolwijk's cycling 
 
 Core temperature during exercise agrees well. Sweat is about half of what was measured.
 
-Spreading resting heat by each region's share of basal heat, instead of the cycling pattern, brought core temperature, shivering and a child's arms and legs closer to the measurements. Some results got worse: mean skin temperature in the heat is now further off (RMS error 0.46 instead of 0.38 °C in men, 0.35 instead of 0.25 °C in boys), and a boy's feet in the cold are 0.5 °C too cool instead of 0.1 °C. [Before and after, in full (Turkish) →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
+Spreading resting heat by the basal heat of the regions below the head, instead of the cycling pattern, brought core temperature, shivering and a child's arms and legs closer to the measurements. Some results got worse: mean skin temperature in the heat is now further off (RMS error 0.48 instead of 0.38 °C in men, 0.34 instead of 0.25 °C in boys), and a boy's feet in the cold are 0.4 °C too cool instead of 0.1 °C. [Before and after, in full (Turkish) →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
 
 ### Model comparison with JOS-3
 
@@ -136,10 +136,10 @@ The same adult male experiments, calculated by TIRIG and by [JOS-3](https://gith
 
 | Quantity | Points | TIRIG | JOS-3 |
 |---|---:|---:|---:|
-| Mean skin, heat (°C) | 4 | 0.46 / 0.46 / −0.46 | 0.20 / 0.17 / +0.16 |
-| Core, heat and cold (°C) | 3 | 0.32 / 0.29 / −0.29 | 0.19 / 0.16 / −0.15 |
+| Mean skin, heat (°C) | 4 | 0.48 / 0.48 / −0.48 | 0.20 / 0.17 / +0.16 |
+| Core, heat and cold (°C) | 3 | 0.28 / 0.26 / −0.26 | 0.19 / 0.16 / −0.15 |
 | Core rise, heat (°C) | 1 | 0.06 / 0.06 / +0.06 | 0.20 / 0.20 / +0.20 |
-| Skin of four regions, cold (°C) | 4 | 1.06 / 0.63 / −0.52 | 1.58 / 1.37 / −0.07 |
+| Skin of four regions, cold (°C) | 4 | 1.04 / 0.63 / −0.48 | 1.58 / 1.37 / −0.07 |
 | Metabolic heat, cold (W/m²) | 1 | 3 / 3 / +3 | 18 / 18 / +18 |
 | Core rise, exercise at 1 m/s (°C) | 2 | 0.03 / 0.03 / +0.01 | 0.03 / 0.03 / −0.03 |
 | Sweat, exercise at 1 m/s (mL) | 2 | 481 / 475 / −475 | 534 / 529 / −529 (Esweat)<br>323 / 317 / −317 (Wle) |
@@ -206,9 +206,9 @@ print(result.at(3600).mean_skin)
 - Not validated for girls or for ages 12 to 18. The effects of ageing are not included.
 - The female model and clothed results have not been compared with an experiment. Clothing was measured on an adult male manikin.
 - The tests cover air temperatures of 17 to 48 °C; outside that range the program shows a warning. Being inside it does not mean the result is validated.
-- How resting heat is spread is an assumption. It makes head skin about 1 °C warmer than the cycling pattern does at 29 °C, and no experiment used here measured head skin.
+- How resting heat is spread is an assumption, including that the head gets none of it. No experiment used here measured head skin.
 - At rest in the heat, mean skin comes out about 0.5 °C too cool.
-- In the cold, a child's forearm and thigh come out about 1.5 °C too warm and the abdomen 1.3 °C too cold; a man's abdomen is 2.1 °C too cold. Core is about 0.5 °C too low in both. In long cold exposure the real core cools faster.
+- In the cold, a child's forearm and thigh come out about 1.6 °C too warm and the abdomen 1.2 °C too cold; a man's abdomen is 2 °C too cold. Core is about 0.4 °C too low in both. In long cold exposure the real core cools faster.
 - Sweat during exercise is about half of the measured amount.
 - In extreme heat the model can give impossible values, such as a core of 46 °C after an hour at 50 °C and 100% humidity. The program warns but does not change the result.
 - Thermal comfort is not predicted.

@@ -13,9 +13,17 @@ WOMAN = Person(Sex.FEMALE, 25, 163, 60, 25)
 BOY = Person(Sex.MALE, 10, 138, 32, 15)
 
 
-def test_the_shares_are_the_basal_heat_of_each_region():
-    table = p.BASAL_HEAT.values
-    assert p.REST_DISTRIBUTION.values == pytest.approx(table.sum(axis=1) / table.sum())
+def expected_shares(basal_heat):
+    """Basal heat of each region, without the head, as fractions of their sum."""
+    regions = basal_heat.sum(axis=1)
+    regions[p.HEAD] = 0
+    return regions / regions.sum()
+
+
+def test_the_shares_are_the_basal_heat_of_each_region_below_the_head():
+    assert p.REST_DISTRIBUTION.values == pytest.approx(expected_shares(p.BASAL_HEAT.values))
+    assert p.REST_DISTRIBUTION.values[p.HEAD] == 0
+    assert p.REST_DISTRIBUTION.values.sum() == pytest.approx(1)
     assert p.REST_DISTRIBUTION.confidence is p.Confidence.ASSUMED
     assert standard_male().rest_distribution == pytest.approx(p.REST_DISTRIBUTION.values)
 
@@ -23,7 +31,8 @@ def test_the_shares_are_the_basal_heat_of_each_region():
 @pytest.mark.parametrize("person", [MAN, WOMAN, BOY])
 def test_each_person_uses_the_shares_of_their_own_body(person):
     body = build_body(person)
-    assert body.rest_distribution == pytest.approx(body.basal_heat.sum(axis=1) / body.total_basal_heat)
+    assert body.rest_distribution == pytest.approx(expected_shares(body.basal_heat))
+    assert body.rest_distribution[p.HEAD] == 0
     assert body.rest_distribution.sum() == pytest.approx(1)
 
 

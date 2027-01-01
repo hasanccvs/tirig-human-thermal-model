@@ -95,7 +95,7 @@
     "medical_title": "Tıbbi kullanım için değildir",
     "medical": "Bu program tıbbi karar veya güvenlik kararı vermek için kullanılamaz. Sonuçlar ortalama bir kişi için model tahminidir.",
     "limits_title": "Bilinen sınırlar",
-    "limits": "Uzun süreli soğukta çekirdek gerçekte modeldekinden hızlı soğur. Soğuk deneyde model, çocuğun önkol ve uyluk derisini yaklaşık 1,5 °C sıcak, erkeğin karın derisini 2 °C soğuk, egzersiz deneyinde ter miktarını yaklaşık yarısı kadar hesaplar.",
+    "limits": "Uzun süreli soğukta çekirdek gerçekte modeldekinden hızlı soğur. Soğuk deneyde model, çocuğun önkol ve uyluk derisini yaklaşık 1,6 °C sıcak, erkeğin karın derisini 2 °C soğuk, egzersiz deneyinde ter miktarını yaklaşık yarısı kadar hesaplar.",
     "citation_title": "Temel kaynak", "citation": "Stolwijk JAJ (1971). A mathematical model of physiological temperature regulation in man. NASA CR-1855.",
     "license_title": "Lisans", "license": "MIT. Program özgürce kullanılabilir, değiştirilebilir ve dağıtılabilir; hiçbir garanti verilmez."
   },
@@ -124,7 +124,7 @@
   },
   "coefficient_unit": {"child_share": "yaş, %", "basal_metabolism": "kcal/(gün·kg), kcal/gün"},
   "coefficient_note": {
-    "rest_distribution": "Oturan kişide bazalın üstündeki ısı, bölgelere bazal ısı paylarıyla dağıtılır. Tablo standart erkeği gösterir; hesap kişinin kendi paylarını kullanır.",
+    "rest_distribution": "Oturan kişide bazalın üstündeki ısı, baş dışındaki bölgelere bazal ısı paylarıyla dağıtılır; başın bazal ısısı beyinden geldiği için başa pay verilmez. Tablo standart erkeği gösterir; hesap kişinin kendi paylarını kullanır.",
     "limit_sweat": "Ölçülmüş çok yüksek bir değer. Kişiye yüzey alanıyla ölçeklenir; bu ölçekleme varsayımdır.",
     "limit_skin_flow": "Şiddetli ısı yükünde yetişkin üst değeri. Kişiye yüzey alanıyla ölçeklenir; bu ölçekleme varsayımdır.",
     "child_mass_exponent": "Çocuğun bölge kütleleri ölçülmüş veriye değil, alan paylarına dayanır.",

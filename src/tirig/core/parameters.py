@@ -191,10 +191,20 @@ CONSTRICTION_DISTRIBUTION = Coefficient(
 WORK_DISTRIBUTION = Coefficient(
     "work_distribution", [0.00, 0.30, 0.08, 0.01, 0.60, 0.01], "-",
     axes=("segment",))
-# Heat above basal at rest: each region's share of the basal heat, all four layers.
+def rest_shares(basal_heat):
+    """Where heat above basal goes at rest, from basal heat by (segment, layer).
+
+    Proportional to the basal heat of each region except the head: its basal heat
+    comes from the brain, which does not produce the extra heat of sitting.
+    """
+    regions = np.array(basal_heat).sum(axis=1)
+    regions[HEAD] = 0
+    return regions / regions.sum()
+
+
 # Shown for the standard man; the model takes the shares of the person's own body.
 REST_DISTRIBUTION = Coefficient(
-    "rest_distribution", BASAL_HEAT.values.sum(axis=1) / BASAL_HEAT.values.sum(), "-",
+    "rest_distribution", rest_shares(BASAL_HEAT.values), "-",
     source="-", confidence=Confidence.ASSUMED,
     axes=("segment",))
 SHIVER_DISTRIBUTION = Coefficient(  # sums to 0.99 in the source; keep as is
