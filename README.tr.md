@@ -130,7 +130,25 @@ Egzersizde çekirdek sıcaklığı iyi uyuşuyor. Ter, ölçülenin yaklaşık y
 
 Dinlenme ısısını bisiklet dağılımı yerine bölgelerin bazal ısı paylarıyla dağıtmak çekirdek sıcaklığını, titremeyi ve çocuğun kol ve bacaklarını ölçüme yaklaştırdı. Kötüleşen sonuçlar da var: sıcakta ortalama deri sıcaklığı ölçümden daha çok sapıyor (RMSE erkekte 0,38 yerine 0,46 °C, erkek çocukta 0,25 yerine 0,35 °C) ve soğukta çocuğun ayağı 0,1 yerine 0,5 °C fazla soğuk çıkıyor. [Önce ve sonra, bütün sayılar →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
 
-297 otomatik test modeli, çıktıları ve arayüzü denetler.
+### JOS-3 ile model karşılaştırması
+
+Aynı yetişkin erkek deneyleri TIRIG ve daha yeni, 17 bölgeli bir model olan [JOS-3](https://github.com/TanabeLab/JOS-3) ile hesaplandı. Bu iki modelin karşılaştırmasıdır, doğrulama değildir; çünkü iki Inoue deneyi TIRIG'in dinlenme ısısına yön verdi. Hücrelerde ölçüme göre RMSE / ortalama mutlak hata / ortalama sapma yazar.
+
+| Büyüklük | Nokta | TIRIG | JOS-3 |
+|---|---:|---:|---:|
+| Ortalama deri, sıcak (°C) | 4 | 0,46 / 0,46 / −0,46 | 0,20 / 0,17 / +0,16 |
+| Çekirdek, sıcak ve soğuk (°C) | 3 | 0,32 / 0,29 / −0,29 | 0,19 / 0,16 / −0,15 |
+| Çekirdek artışı, sıcak (°C) | 1 | 0,06 / 0,06 / +0,06 | 0,20 / 0,20 / +0,20 |
+| Dört bölgenin derisi, soğuk (°C) | 4 | 1,06 / 0,63 / −0,52 | 1,58 / 1,37 / −0,07 |
+| Metabolik ısı, soğuk (W/m²) | 1 | 3 / 3 / +3 | 18 / 18 / +18 |
+| Çekirdek artışı, 1 m/s'de egzersiz (°C) | 2 | 0,03 / 0,03 / +0,01 | 0,03 / 0,03 / −0,03 |
+| Ter, 1 m/s'de egzersiz (mL) | 2 | 481 / 475 / −475 | 534 / 529 / −529 (Esweat)<br>323 / 317 / −317 (Wle) |
+
+Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, titremede ve sıcakta çekirdek artışında TIRIG ölçüme daha yakındır. İkisi de teri az hesaplar. Üç ter değeri aynı büyüklük değildir: TIRIG salgılanan teri, Esweat yalnızca buharlaşan teri, Wle solunum dahil bütün ağırlık kaybını verir. Satır başına bir ile dört nokta olduğundan bu farklar bir sıralama değil, yalnızca işarettir. Bir hesap TIRIG'de 0,2-0,6 s, JOS-3'te yaklaşık 0,2 s sürer.
+
+Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
+
+303 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 
@@ -177,6 +195,8 @@ print(result.at(3600).mean_skin)
 .venv\Scripts\python -m pytest
 .venv\Scripts\python validation\adult_male.py
 .venv\Scripts\python validation\child_report.py
+.venv\Scripts\python -m pip install -e ".[benchmark]"
+.venv\Scripts\python validation\jos3_comparison.py
 ```
 
 </details>
@@ -244,6 +264,10 @@ Programdaki denklemler, katsayılar ve ölçümler bu kaynaklardan gelir. Her ka
 17. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Çekirdek sıcaklığı.
 18. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Terleme.
 19. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Deri kan akışı.
+
+**Yalnızca model karşılaştırması**
+
+20. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) TIRIG'de JOS-3 kodu veya katsayısı kullanılmaz.
 
 ## Lisans
 

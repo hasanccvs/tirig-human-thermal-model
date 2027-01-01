@@ -414,6 +414,28 @@ Kalın yazılanlar kötüleşmiştir.
 - Inoue 2009 ve 2006 bu değişikliğe yön verdi; yukarıdaki iyileşme bağımsız doğrulama değildir (kural: ayar ile doğrulama verisi ayrıdır). Dağılım bu deneylere göre sayısal olarak ayarlanmadı, hiçbir katsayı değiştirilmedi.
 - **Yan etki, sınanmadı:** başın payı %18'dir (bisiklette %0) ve neredeyse tamamı beynin bazal ısısından gelir. Standart erkek ölçülerinde, 29 °C ve 58 W/m²'de bir saat sonra baş derisi 34,4 yerine 35,4 °C olur. Eldeki deneylerde baş derisi ölçülmemiştir.
 
+### Model karşılaştırması: JOS-3
+
+`validation/jos3_comparison.py`, Test 9-11'in yetişkin erkek bölümlerini TIRIG ve JOS-3 (Takahashi 2021) ile hesaplar. Bu bir model karşılaştırmasıdır, doğrulama değildir. Program JOS-3'e bağımlı değildir; paket yalnızca isteğe bağlı `benchmark` grubundadır ve kodundan parça alınmamıştır.
+
+- JOS-3 ayarı: oturur, çıplak, PAR = ısı üretimi / JOS-3'ün kendi bazal ısısı; egzersiz aralarında 1. Her model kendi nötr durumundan başlar. Doğrusal evrede JOS-3'e her dakikanın ortasındaki sıcaklık verilir.
+- Eşleme: gövde çekirdeği ve derisi = Pelvis, kollar = LArm, bacaklar = LThigh, ayaklar = LFoot.
+- Ter: TIRIG salgılanan teri verir. JOS-3 `Esweat` (W, 17 bölgenin toplamı) yalnızca buharlaşan terdir, `Wle` (g/s) deriden difüzyon ve solunum dahil bütün ağırlık kaybıdır.
+
+| Yetişkin erkek | Hız m/s | Ölçüm | TIRIG | JOS-3 |
+|---|---|---|---|---|
+| Sıcak: ortalama deri 0, 20, 40, 60. dk, °C | 0,1 | 33,9 / 34,8 / 35,8 / 36,2 | 33,5 / 34,4 / 35,3 / 35,7 | 34,1 / 35,1 / 36,0 / 36,2 |
+| Sıcak: çekirdek artışı, °C | 0,1 | 0,08 | 0,14 | 0,28 |
+| Soğuk: önkol / karın / ayak / uyluk, °C | 0,1 | 29,9 / 31,9 / 28,0 / 31,0 | 30,1 / 29,8 / 27,9 / 30,9 | 29,4 / 34,5 / 27,0 / 29,6 |
+| Soğuk: çekirdek, °C | 0,1 | 37,2 | 36,7 | 36,9 |
+| Soğuk: metabolik ısı, W/m² | 0,1 | 63 | 66 | 81 |
+| Egzersiz, kiloya eşit: çekirdek artışı, °C | 0,5 / 1 / 2,5 | 0,7 | 0,68 / 0,68 / 0,67 | 0,69 / 0,66 / 0,60 |
+| Egzersiz, watta eşit: çekirdek artışı, °C | 0,5 / 1 / 2,5 | 0,3 | 0,34 / 0,34 / 0,33 | 0,31 / 0,28 / 0,23 |
+| Egzersiz, kiloya eşit: ter, mL | 0,5 / 1 / 2,5 | 1122 | 574 / 570 / 564 | Esweat 566 / 521 / 443; Wle 742 / 746 / 763 |
+| Egzersiz, watta eşit: ter, mL | 0,5 / 1 / 2,5 | 710 | 314 / 311 / 305 | Esweat 294 / 252 / 180; Wle 446 / 451 / 474 |
+
+RMSE, ortalama mutlak hata ve ortalama sapma betiğin çıktısında ve README'dedir; ham veri `validation/results/` klasöründedir.
+
 **Ek doğrulama (yetişkin): Munir 2009.** 15 erkek, ortalama 170 cm, 66,6 kg; şort 0,06 clo, 60 W/m². Sıcaklık ölçümleri makalede yalnızca grafik olarak var; sayısallaştırma kullanıcıyla birlikte yapılacak.
 
 | Evre | Süre (dk) | Hava °C | Nem % | Hız m/s |
@@ -447,3 +469,4 @@ Test 9-11 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafik
 17. Charkoudian N (2010). J Appl Physiol 109(4):1221-1228. DOI 10.1152/japplphysiol.00298.2010
 18. Du Bois D, Du Bois EF (1916). Arch Intern Med 17:863-871. Yüzey alanı denklemi.
 19. Bue G ve ark. (2015). ICES 2015, NASA 20150004602. Yalnızca suyun buharlaşma ısısı için.
+20. Takahashi Y ve ark. (2021). Energy Build 231:110575. DOI 10.1016/j.enbuild.2020.110575. Yalnızca model karşılaştırması için.

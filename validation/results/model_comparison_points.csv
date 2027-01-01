@@ -1,0 +1,32 @@
+experiment,case,air_speed_m_s,quantity,detail,unit,measured,tirig,jos3
+"Inoue 2009, heat",man,0.1,mean skin,0 min of heating,°C,33.9,33.4698,34.0815
+"Inoue 2009, heat",man,0.1,mean skin,20 min of heating,°C,34.8,34.4013,35.0660
+"Inoue 2009, heat",man,0.1,mean skin,40 min of heating,°C,35.8,35.2990,36.0260
+"Inoue 2009, heat",man,0.1,mean skin,60 min of heating,°C,36.2,35.6860,36.1822
+"Inoue 2009, heat",man,0.1,core,start of heating,°C,37.11,36.8848,36.9381
+"Inoue 2009, heat",man,0.1,core,end of heating,°C,37.19,37.0217,37.2133
+"Inoue 2009, heat",man,0.1,core rise,during heating,°C,0.08,0.1369,0.2752
+"Inoue 2006, cold",man,0.1,local skin,"arms, end of cooling",°C,29.9,30.1297,29.4040
+"Inoue 2006, cold",man,0.1,local skin,"trunk, end of cooling",°C,31.9,29.8073,34.5020
+"Inoue 2006, cold",man,0.1,local skin,"feet, end of cooling",°C,28.0,27.9142,27.0394
+"Inoue 2006, cold",man,0.1,local skin,"legs, end of cooling",°C,31.0,30.8847,29.5670
+"Inoue 2006, cold",man,0.1,core,end of cooling,°C,37.2,36.7135,36.9105
+"Inoue 2006, cold",man,0.1,metabolic heat,end of cooling,W/m²,63,65.5171,80.6228
+"Leites 2016, exercise","man, per kg",0.5,core rise,whole session,°C,0.7,0.6801,0.6904
+"Leites 2016, exercise","man, per kg",0.5,sweat,secreted / JOS-3 Esweat,mL,1122,573.9614,566.0173
+"Leites 2016, exercise","man, per kg",0.5,sweat,secreted / JOS-3 Wle,mL,1122,573.9614,741.8275
+"Leites 2016, exercise","man, per kg",1.0,core rise,whole session,°C,0.7,0.6764,0.6583
+"Leites 2016, exercise","man, per kg",1.0,sweat,secreted / JOS-3 Esweat,mL,1122,570.4161,521.4689
+"Leites 2016, exercise","man, per kg",1.0,sweat,secreted / JOS-3 Wle,mL,1122,570.4161,745.6953
+"Leites 2016, exercise","man, per kg",2.5,core rise,whole session,°C,0.7,0.6696,0.6031
+"Leites 2016, exercise","man, per kg",2.5,sweat,secreted / JOS-3 Esweat,mL,1122,563.8929,443.4736
+"Leites 2016, exercise","man, per kg",2.5,sweat,secreted / JOS-3 Wle,mL,1122,563.8929,763.1367
+"Leites 2016, exercise","man, same W",0.5,core rise,whole session,°C,0.3,0.3428,0.3133
+"Leites 2016, exercise","man, same W",0.5,sweat,secreted / JOS-3 Esweat,mL,710,314.4031,294.1702
+"Leites 2016, exercise","man, same W",0.5,sweat,secreted / JOS-3 Wle,mL,710,314.4031,445.7320
+"Leites 2016, exercise","man, same W",1.0,core rise,whole session,°C,0.3,0.3393,0.2826
+"Leites 2016, exercise","man, same W",1.0,sweat,secreted / JOS-3 Esweat,mL,710,310.9029,251.6405
+"Leites 2016, exercise","man, same W",1.0,sweat,secreted / JOS-3 Wle,mL,710,310.9029,451.3204
+"Leites 2016, exercise","man, same W",2.5,core rise,whole session,°C,0.3,0.3332,0.2325
+"Leites 2016, exercise","man, same W",2.5,sweat,secreted / JOS-3 Esweat,mL,710,304.5593,179.9088
+"Leites 2016, exercise","man, same W",2.5,sweat,secreted / JOS-3 Wle,mL,710,304.5593,473.9677
