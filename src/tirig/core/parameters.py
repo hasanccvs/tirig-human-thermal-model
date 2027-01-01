@@ -18,6 +18,7 @@ LAYERS = ("core", "muscle", "fat", "skin")
 CORE, MUSCLE, FAT, SKIN = range(4)
 HEAD, TRUNK, LEGS = 0, 1, 4
 ENSEMBLES = ("nude", "A", "C", "E", "G", "H")
+ACTIVITY_TYPES = ("rest", "exercise")  # exercise is cycling
 BASAL_METABOLISM_BANDS = ("3-10", "10-18", "18-30", "30-60", "60+")
 
 # Names of table rows and columns, in order.
@@ -189,6 +190,12 @@ CONSTRICTION_DISTRIBUTION = Coefficient(
     axes=("segment",))
 WORK_DISTRIBUTION = Coefficient(
     "work_distribution", [0.00, 0.30, 0.08, 0.01, 0.60, 0.01], "-",
+    axes=("segment",))
+# Heat above basal at rest: each region's share of the basal heat, all four layers.
+# Shown for the standard man; the model takes the shares of the person's own body.
+REST_DISTRIBUTION = Coefficient(
+    "rest_distribution", BASAL_HEAT.values.sum(axis=1) / BASAL_HEAT.values.sum(), "-",
+    source="-", confidence=Confidence.ASSUMED,
     axes=("segment",))
 SHIVER_DISTRIBUTION = Coefficient(  # sums to 0.99 in the source; keep as is
     "shiver_distribution", [0.02, 0.85, 0.05, 0.00, 0.07, 0.00], "-",

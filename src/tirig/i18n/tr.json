@@ -25,7 +25,9 @@
     "field": {"minutes": "Süre", "air": "Hava", "radiant": "Işınım", "humidity": "Nem", "velocity": "Hız"}
   },
   "activity": {
-    "title": "Etkinlik", "sitting": "Oturma, 58 W/m²", "standing": "Ayakta, 70 W/m²", "manual": "Elle giriş",
+    "title": "Etkinlik", "rest": "Oturma/dinlenme", "exercise": "Egzersiz (bisiklet)",
+    "type_hint": "Bazalın üstündeki ısının hangi bölgelerde oluştuğunu belirler.",
+    "sitting": "Oturma, 58 W/m²", "standing": "Ayakta, 70 W/m²", "manual": "Elle giriş",
     "value": "Metabolik ısı (W/m²)"
   },
   "error": {
@@ -93,7 +95,7 @@
     "medical_title": "Tıbbi kullanım için değildir",
     "medical": "Bu program tıbbi karar veya güvenlik kararı vermek için kullanılamaz. Sonuçlar ortalama bir kişi için model tahminidir.",
     "limits_title": "Bilinen sınırlar",
-    "limits": "Uzun süreli soğukta çekirdek gerçekte modeldekinden hızlı soğur. Soğuk deneyde model, çocuğun önkol ve uyluk derisini 2-3 °C sıcak, egzersiz deneyinde ter miktarını yaklaşık yarısı kadar hesaplar.",
+    "limits": "Uzun süreli soğukta çekirdek gerçekte modeldekinden hızlı soğur. Soğuk deneyde model, çocuğun önkol ve uyluk derisini yaklaşık 1,5 °C sıcak, erkeğin karın derisini 2 °C soğuk, egzersiz deneyinde ter miktarını yaklaşık yarısı kadar hesaplar.",
     "citation_title": "Temel kaynak", "citation": "Stolwijk JAJ (1971). A mathematical model of physiological temperature regulation in man. NASA CR-1855.",
     "license_title": "Lisans", "license": "MIT. Program özgürce kullanılabilir, değiştirilebilir ve dağıtılabilir; hiçbir garanti verilmez."
   },
@@ -105,7 +107,7 @@
     "blood_heat_capacity": "Merkezi kan ısı kapasitesi", "blood_set_point": "Merkezi kan set noktası", "conductance": "Katmanlar arası iletkenlik",
     "segment_area": "Bölge yüzey alanı", "radiation": "Işınım katsayısı", "convection": "Taşınım katsayısı",
     "skin_sensitivity": "Deri algısı dağılımı", "sweat_distribution": "Terleme dağılımı", "dilation_distribution": "Damar genişlemesi dağılımı",
-    "constriction_distribution": "Damar daralması dağılımı", "work_distribution": "İş dağılımı", "shiver_distribution": "Titreme dağılımı",
+    "constriction_distribution": "Damar daralması dağılımı", "work_distribution": "İş dağılımı", "rest_distribution": "Dinlenme ısısı dağılımı", "shiver_distribution": "Titreme dağılımı",
     "sweat_core_gain": "Terleme kazancı, çekirdek", "sweat_skin_gain": "Terleme kazancı, deri",
     "dilation_core_gain": "Damar genişlemesi kazancı, çekirdek", "dilation_skin_gain": "Damar genişlemesi kazancı, deri",
     "constriction_gain": "Damar daralması kazancı", "shiver_gain": "Titreme kazancı",
@@ -122,6 +124,7 @@
   },
   "coefficient_unit": {"child_share": "yaş, %", "basal_metabolism": "kcal/(gün·kg), kcal/gün"},
   "coefficient_note": {
+    "rest_distribution": "Oturan kişide bazalın üstündeki ısı, bölgelere bazal ısı paylarıyla dağıtılır. Tablo standart erkeği gösterir; hesap kişinin kendi paylarını kullanır.",
     "limit_sweat": "Ölçülmüş çok yüksek bir değer. Kişiye yüzey alanıyla ölçeklenir; bu ölçekleme varsayımdır.",
     "limit_skin_flow": "Şiddetli ısı yükünde yetişkin üst değeri. Kişiye yüzey alanıyla ölçeklenir; bu ölçekleme varsayımdır.",
     "child_mass_exponent": "Çocuğun bölge kütleleri ölçülmüş veriye değil, alan paylarına dayanır.",
@@ -140,7 +143,8 @@
     "person": "{group}, {age} yaş, {height} cm, {weight} kg, yağ oranı %{fat}",
     "phase": "{minutes} dk: {air} °C, nem %{humidity}, {velocity} m/s",
     "phase_radiant": "{minutes} dk: {air} °C, ışınım {radiant} °C, nem %{humidity}, {velocity} m/s",
-    "activity": "metabolik ısı {value} W/m²",
+    "activity_rest": "oturma/dinlenme, metabolik ısı {value} W/m²",
+    "activity_exercise": "egzersiz (bisiklet), metabolik ısı {value} W/m²",
     "scale": "Sıcaklık (°C)",
     "scale_difference": "Fark (°C)",
     "made_with": "{program} {version}"

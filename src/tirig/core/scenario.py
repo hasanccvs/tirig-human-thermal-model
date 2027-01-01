@@ -34,6 +34,7 @@ class Scenario:
     clothing: str
     surroundings: tuple[Surroundings, ...]
     activity: float  # metabolic heat, W/m²
+    activity_type: str = "exercise"  # one of ACTIVITY_TYPES: where heat above basal goes
 
     @cached_property
     def body(self):
@@ -47,7 +48,7 @@ class Scenario:
     def run(self, should_stop=None):
         phases = [
             Phase(s.minutes * 60, env.Environment(s.air, s.humidity, s.velocity, s.radiant),
-                  metabolism=self.metabolism)
+                  metabolism=self.metabolism, activity=self.activity_type)
             for s in self.surroundings
         ]
         return simulate(self.body, phases, clothing=env.ensemble(self.clothing),
@@ -86,6 +87,8 @@ def result_notices(result):
 def assumptions(scenario):
     """Keys of the assumed coefficients that affect this scenario."""
     found = []
+    if scenario.activity_type == "rest" and scenario.metabolism > scenario.body.total_basal_heat:
+        found.append("rest_distribution")
     child = scenario.person.age < ADULT_AGE
     if child:
         found += ["child_mass_exponent", "child_sweat_factor", "child_trunk_dilation_factor"]
@@ -106,6 +109,7 @@ def write_study(path, scenario):
                        "weight_kg": person.weight, "fat_percent": person.fat},
             "clothing": scenario.clothing,
             "activity_w_m2": scenario.activity,
+            "activity_type": scenario.activity_type,
             "environment": [
                 {"minutes": s.minutes, "air_c": s.air, "radiant_c": s.radiant,
                  "humidity_percent": s.humidity, "velocity_m_s": s.velocity}
@@ -142,7 +146,10 @@ def read_study(path):
                                _number(s["humidity_percent"]), _number(s["velocity_m_s"]),
                                _number(s["radiant_c"], optional=True)) for s in inputs["environment"]),
             _number(inputs["activity_w_m2"]),
+            inputs.get("activity_type", "exercise"),  # absent from studies saved before it existed
         )
+        if scenario.activity_type not in p.ACTIVITY_TYPES:
+            raise ValueError(f"unknown activity type: {scenario.activity_type!r}")
         env.ensemble(scenario.clothing)
         if not scenario.surroundings or any(s.minutes <= 0 for s in scenario.surroundings):
             raise ValueError("no usable environment")

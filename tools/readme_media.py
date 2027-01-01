@@ -24,13 +24,13 @@ MEDIA, EXAMPLES = ROOT / "docs" / "media", ROOT / "examples"
 MAN, BOY = Person(Sex.MALE, 25, 172, 74.4, 15), Person(Sex.MALE, 10, 138, 32, 15)
 NEUTRAL = Surroundings(60, 29, 40, 0.1)
 STUDIES = {
-    "cold_room": Scenario(MAN, "nude", (NEUTRAL, Surroundings(60, 17, 40, 0.3)), 58.0),
-    "hot_room_man": Scenario(MAN, "nude", (NEUTRAL, Surroundings(60, 40, 40, 0.1)), 58.0),
-    "hot_room_boy": Scenario(BOY, "nude", (NEUTRAL, Surroundings(60, 40, 40, 0.1)), 58.0),
-    "cool_room_nude": Scenario(MAN, "nude", (Surroundings(120, 20, 40, 0.1),), 58.0),
-    "cool_room_suit": Scenario(MAN, "G", (Surroundings(120, 20, 40, 0.1),), 58.0),
+    "cold_room": Scenario(MAN, "nude", (NEUTRAL, Surroundings(60, 17, 40, 0.3)), 58.0, "rest"),
+    "hot_room_man": Scenario(MAN, "nude", (NEUTRAL, Surroundings(60, 40, 40, 0.1)), 58.0, "rest"),
+    "hot_room_boy": Scenario(BOY, "nude", (NEUTRAL, Surroundings(60, 40, 40, 0.1)), 58.0, "rest"),
+    "cool_room_nude": Scenario(MAN, "nude", (Surroundings(120, 20, 40, 0.1),), 58.0, "rest"),
+    "cool_room_suit": Scenario(MAN, "G", (Surroundings(120, 20, 40, 0.1),), 58.0, "rest"),
     "cold_to_hot": Scenario(MAN, "nude", (NEUTRAL, Surroundings(60, 17, 40, 0.3),
-                                          Surroundings(60, 42, 40, 0.1)), 58.0),
+                                          Surroundings(60, 42, 40, 0.1)), 58.0, "rest"),
 }
 
 

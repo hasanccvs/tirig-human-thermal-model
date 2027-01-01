@@ -19,8 +19,8 @@ GIRL = Person(Sex.FEMALE, 10, 138, 32, 15)
 ROOM = (Surroundings(60, 29, 40, 0.1),)
 
 
-def scenario(person=MAN, clothing="nude", phases=ROOM, activity=58.0):
-    return Scenario(person, clothing, phases, activity)
+def scenario(person=MAN, clothing="nude", phases=ROOM, activity=58.0, **more):
+    return Scenario(person, clothing, phases, activity, **more)
 
 
 def test_run_uses_all_phases_and_the_activity():
@@ -107,6 +107,27 @@ def test_assumptions_that_affect_the_result():
     assert assumptions(scenario(WOMAN, "E")) == ["clothing_insulation", "clothing_vapour_resistance"]
     assert assumptions(scenario(BOY)) == [
         "child_mass_exponent", "child_sweat_factor", "child_trunk_dilation_factor"]
+
+
+def test_the_rest_distribution_is_listed_when_it_matters():
+    assert assumptions(scenario(activity_type="rest")) == ["rest_distribution"]
+    assert assumptions(scenario(activity=40.0, activity_type="rest")) == []  # nothing above basal
+    assert assumptions(scenario(BOY, activity_type="rest"))[0] == "rest_distribution"
+
+
+def test_the_activity_type_reaches_every_phase():
+    phases = (Surroundings(30, 29, 40, 0.1), Surroundings(30, 20, 40, 0.1))
+    heat = 120.0
+    rest, exercise, plain = (scenario(phases=phases, activity=heat, **kind).run().tissue for kind in (
+        dict(activity_type="rest"), dict(activity_type="exercise"), {}))
+    assert (plain == exercise).all()
+    for minute in (30, 60):
+        assert exercise[minute, 4, 1] - rest[minute, 4, 1] > 0.3
+
+
+def test_unknown_activity_type_is_rejected():
+    with pytest.raises(ValueError):
+        scenario(activity_type="swimming").run()
 
 
 def test_a_run_can_be_cancelled():

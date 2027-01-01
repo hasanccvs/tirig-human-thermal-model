@@ -246,8 +246,8 @@ def test_coefficient_search_handles_turkish_letters(window):
     assert not any("day" in u or "year" in u for u in units)
     table.search.setText("ISI KAPASİTESİ ayak")
     assert table.proxy.rowCount() == 4
-    table.search.setText("varsayım")  # three assumed values and two limits with an assumed scaling
-    assert table.proxy.rowCount() == 5
+    table.search.setText("varsayım")  # three assumed values, six shares, two limits with an assumed scaling
+    assert table.proxy.rowCount() == 11
 
 
 @pytest.mark.parametrize("language", ["tr", "en"])
@@ -331,6 +331,7 @@ def test_6_saved_study_opens_with_the_same_result(window, app, tmp_path):
     inputs.phases.add.click()
     type_into(inputs.phases.rows[1][0][1], "38,5")
     type_into(inputs.phases.rows[1][0][2], "50")
+    inputs.activity_type.choose("exercise")
     inputs.activity.setCurrentIndex(2)
     type_into(inputs.manual.edit, "91,5")
     calculate(window)
@@ -344,6 +345,30 @@ def test_6_saved_study_opens_with_the_same_result(window, app, tmp_path):
     assert (other.run.result.tissue == window.run.result.tissue).all()
     assert other.inputs.fields["weight"].edit.text() == "33.7"
     other.close()
+
+
+def test_a_new_study_is_at_rest_and_says_what_it_assumes(window):
+    assert window.inputs.scenario().activity_type == "rest"
+    calculate(window)
+    name = window.t("coefficient.rest_distribution")
+    assert name in window.results.confidence.text()
+    window.inputs.activity_type.choose("exercise")
+    assert window.inputs.stale.isVisible()
+    calculate(window)
+    assert window.run.scenario.activity_type == "exercise"
+    assert name not in window.results.confidence.text()
+
+
+def test_an_old_study_opens_as_exercise(window, tmp_path):
+    path = tmp_path / "old.json"
+    calculate(window)
+    window.save_study(str(path))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["inputs"]["activity_type"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    window.load_study(str(path))
+    wait(window)
+    assert window.inputs.activity_type.value == window.run.scenario.activity_type == "exercise"
 
 
 def test_a_damaged_study_leaves_everything_as_it_was(window, tmp_path):

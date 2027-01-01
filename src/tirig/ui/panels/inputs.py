@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (QComboBox, QGridLayout, QHBoxLayout, QScrollArea,
                                QVBoxLayout, QWidget)
 
 from ...core.body import Person, Sex
-from ...core.parameters import ENSEMBLES
+from ...core.parameters import ACTIVITY_TYPES, ENSEMBLES
 from ...core.scenario import ADULT_AGE, Scenario, Surroundings
 from .. import theme
 from ..widgets.basics import Field, NumberEdit, Segmented, button, label, line
@@ -210,12 +210,16 @@ class InputPanel(QWidget):
         column.addWidget(line())
 
         self._section(column, "activity.title")
+        self.activity_type = Segmented(t, {a: f"activity.{a}" for a in ACTIVITY_TYPES}, "rest")
+        self.activity_hint = label("muted", "small", wrap=True)
         self.activity = QComboBox()
         for code in ACTIVITIES:
             self.activity.addItem("", code)
         self.manual = Field(t, "activity.value", *ACTIVITY_LIMITS)
         self.manual.edit.set_value(ACTIVITIES["sitting"])
         self.manual.hide()
+        column.addWidget(self.activity_type)
+        column.addWidget(self.activity_hint)
         column.addWidget(self.activity)
         column.addWidget(self.manual)
         column.addStretch(1)
@@ -236,6 +240,7 @@ class InputPanel(QWidget):
         self.group.changed.connect(self._on_group)
         self.child_sex.changed.connect(lambda _: self.edited.emit())
         self.clothing.currentIndexChanged.connect(lambda _: self.edited.emit())
+        self.activity_type.changed.connect(lambda _: self.edited.emit())
         self.activity.currentIndexChanged.connect(self._on_activity)
         self.manual.edited.connect(self.edited)
         self.phases.edited.connect(self.edited)
@@ -287,7 +292,8 @@ class InputPanel(QWidget):
             return None
         female = group == "female" or (group == "child" and self.child_sex.value == "girl")
         person = Person(Sex.FEMALE if female else Sex.MALE, **values)
-        return Scenario(person, self.clothing.currentData(), phases, activity)
+        return Scenario(person, self.clothing.currentData(), phases, activity,
+                        self.activity_type.value)
 
     def load(self, scenario):
         """Put a saved scenario on screen."""
@@ -303,6 +309,7 @@ class InputPanel(QWidget):
             field.edit.set_value(getattr(person, name))
         self.clothing.setCurrentIndex(ENSEMBLES.index(scenario.clothing))
         self.phases.load(scenario.surroundings)
+        self.activity_type.choose(scenario.activity_type)
         known = {heat: code for code, heat in ACTIVITIES.items() if heat is not None}
         code = known.get(scenario.activity, "manual")
         self.activity.setCurrentIndex(list(ACTIVITIES).index(code))
@@ -332,7 +339,9 @@ class InputPanel(QWidget):
             self.activity.setItemText(i, self._t(f"activity.{code}"))
         self.clothing.setAccessibleName(self._t("clothing.title"))
         self.activity.setAccessibleName(self._t("activity.title"))
+        self.activity_hint.setText(self._t("activity.type_hint"))
         self.stale.setText(self._t("status.stale"))
         self.retranslate_button()
-        for widget in (self.group, self.child_sex, *self.fields.values(), self.phases, self.manual):
+        for widget in (self.group, self.child_sex, *self.fields.values(), self.phases,
+                       self.activity_type, self.manual):
             widget.retranslate()

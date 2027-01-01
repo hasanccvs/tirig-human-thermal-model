@@ -39,23 +39,24 @@ def person_of(name):
     return BOY if name == "boy" else MAN
 
 
-def heat_run(name, controls=None):
-    """Test 9; the ramp starts at 60 min."""
+def heat_run(name, controls=None, activity="rest"):
+    """Test 9, sitting; the ramp starts at 60 min."""
     body = build_body(person_of(name), controls)
     watts = RESTING[name] * body.total_area
     a, b = Environment(28, 40, 0.1), Environment(40, 40, 0.1)
-    return simulate(body, [Phase(60 * MIN, a, watts),
-                           Phase(50 * MIN, a, watts, end_environment=b),
-                           Phase(10 * MIN, b, watts)])
+    return simulate(body, [Phase(60 * MIN, a, watts, activity=activity),
+                           Phase(50 * MIN, a, watts, end_environment=b, activity=activity),
+                           Phase(10 * MIN, b, watts, activity=activity)])
 
 
-def cold_run(name, controls=None):
-    """Test 10; the cooling starts at 70 min."""
+def cold_run(name, controls=None, activity="rest"):
+    """Test 10, sitting; the cooling starts at 70 min."""
     body = build_body(person_of(name), controls)
     watts = RESTING[name] * body.total_area
     a, b, c = (Environment(t, 40, 0.1) for t in (28, 30, 17))
-    return simulate(body, [Phase(60 * MIN, a, watts), Phase(10 * MIN, b, watts),
-                           Phase(60 * MIN, b, watts, end_environment=c)])
+    return simulate(body, [Phase(60 * MIN, a, watts, activity=activity),
+                           Phase(10 * MIN, b, watts, activity=activity),
+                           Phase(60 * MIN, b, watts, end_environment=c, activity=activity)])
 
 
 def exercise_run(person, watts, velocity, controls=None, clothing=NUDE):
@@ -66,5 +67,5 @@ def exercise_run(person, watts, velocity, controls=None, clothing=NUDE):
     for bout in range(4):
         if bout:
             phases.append(Phase(10 * MIN, env))
-        phases.append(Phase(20 * MIN, env, watts))
+        phases.append(Phase(20 * MIN, env, watts, activity="exercise"))
     return simulate(body, phases, clothing=clothing)

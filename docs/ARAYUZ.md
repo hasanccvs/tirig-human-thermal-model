@@ -28,6 +28,7 @@ Hedef kullanıcı: mühendis, araştırmacı, öğrenci.
 | + evre ekle        |  > |----------o--------------|   |  Metabolik ısı  58 W/m²  |
 |                    |  00:42 / 02:00                   |--------------------------|
 | ETKİNLİK           +----------------------------------+ GÜVEN                    |
+| (Dinlenme|Egzersiz)|                                  |                          |
 | [Oturma        v]  | Grafik: sıcaklık - zaman         |  Çocuk terleme katsayısı |
 |                    | (bölge seçilebilir)              |  varsayım  [kaynaklar]   |
 | [ Hesapla ]        |                                  |                          |
@@ -53,7 +54,8 @@ Hedef kullanıcı: mühendis, araştırmacı, öğrenci.
 | Kilo | 74,4 kg (kadın 60, çocuk 32) | 15-150 |
 | Yağ oranı | %15 (kadın 25, çocuk 15) | 5-50 |
 | Ortam evresi | 60 dk, 29 °C, %40, 0,1 m/s | En az 1 evre; ışınım sıcaklığı varsayılan olarak havayla aynı |
-| Etkinlik | Oturma 58 W/m² | Oturma, ayakta 70, elle giriş |
+| Etkinlik türü | Oturma/dinlenme | Oturma/dinlenme, egzersiz (bisiklet); bazal üstü ısının bölgelere dağılımını seçer |
+| Metabolik ısı | Oturma 58 W/m² | Oturma, ayakta 70, elle giriş |
 
 Hatalı değerin açıklaması alanın hemen altında yazar. Grup değişince elle değiştirilmemiş alanlar yeni varsayılanı alır, elle girilenler korunur.
 

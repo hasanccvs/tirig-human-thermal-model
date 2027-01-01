@@ -39,15 +39,15 @@ Tıbbi karar veya güvenlik kararı için değildir; konfor puanı da vermez.
 
 Bunları **Dosya > Çalışma aç** ile açabilirsin; dosyalar [`examples`](examples) klasöründe.
 
-**Soğuk bir oda.** Önce neresi soğur? Eller ve ayaklar: 17 °C'de bir saat sonra 25,6 ve 23,7 °C'ye inerler, gövde çekirdeği ise yalnızca 0,5 °C düşer.
+**Soğuk bir oda.** Önce neresi soğur? Eller ve ayaklar: 17 °C'de bir saat sonra 25,1 ve 23,1 °C'ye inerler, gövde çekirdeği ise yalnızca 0,5 °C düşer.
 
 <p align="center"><img src="docs/media/cold_room_tr.png" alt="Yan yana altı beden, 0-120 dakika arasında soğuma" width="860"></p>
 
-**Sıcakta çocuk ve yetişkin.** Aynı oda, 40 °C'de aynı bir saat: on yaşındaki çocuğun ortalama derisi 0,6 °C daha sıcak.
+**Sıcakta çocuk ve yetişkin.** Aynı oda, 40 °C'de aynı bir saat: on yaşındaki çocuğun ortalama derisi 0,7 °C daha sıcak.
 
 <p align="center"><img src="docs/media/child_and_adult_tr.png" alt="Karşılaştırma penceresi: erkek ve erkek çocuk aynı renk ölçeğinde, altında fark tablosu" width="820"></p>
 
-**Serin odada giysi.** 20 °C'de iki saat sonra gömlek, ceket ve pantolon neyi değiştirir? Ortalama deri 3,0 °C daha sıcaktır, titreme ısısı 31'den 5 W/m²'ye iner.
+**Serin odada giysi.** 20 °C'de iki saat sonra gömlek, ceket ve pantolon neyi değiştirir? Ortalama deri 3,2 °C daha sıcaktır, titreme ısısı 27'den 1,5 W/m²'ye iner.
 
 <p align="center"><img src="docs/media/clothing_tr.png" alt="Karşılaştırma penceresi: aynı erkek 20 °C’de çıplak ve giyinik" width="820"></p>
 
@@ -69,6 +69,7 @@ Koşullar solda, beden ortada, sayılar sağda. Zaman çubuğu hepsini birlikte 
 |---|---|
 | Kişi | Erkek, kadın veya çocuk, 6-90 yaş; yaş, boy, kilo ve yağ oranı bedenin kendisini değiştirir |
 | Ortam | İstenen sayıda evre; hava ve ışınım sıcaklığı, nem ve hava hızı |
+| Etkinlik | Oturma/dinlenme veya egzersiz (bisiklet): fazla ısının nerede oluştuğunu belirler; ısı miktarı ayrıca seçilir |
 | Giysi | Çıplak hal ve ısıl mankende ölçülmüş beş takım |
 | Beden görüntüsü | Deri, çekirdek veya fark; zaman ilerlerken sabit kalan renk ölçeği |
 | Karşılaştırma | İki çalışma yan yana, aynı ölçekte |
@@ -86,35 +87,58 @@ $$C \frac{dT}{dt} = Q - E - BF (T - T_{blood}) + TC_{in} (T_{in} - T) - TC_{out}
 
 Q üretilen ısı, E buharlaşma, BF kan akışı, TC komşu katmanlara iletkenlik, H deriden ortama geçen ısıdır. Kontrol sistemi terlemeyi, deri kan akışını ve titremeyi sıcaklıkların set noktalarından ne kadar uzak olduğuna göre yönetir.
 
+Bazalın üstündeki ısı kaslara verilir. Egzersizde Stolwijk'in bisiklet dağılımı kullanılır, ısının %60'ı bacaklardadır. Dinlenirken bölgelerin bazal ısı payları kullanılır; bu bir varsayımdır.
+
 [Bütün denklemler ve katsayılar →](docs/MODEL.md)
 
 ## Sayılarla denetim
 
-| Test | Büyüklük | TIRIG | Referans |
+**Stolwijk'in yayınladığı sonuçlara göre.** TIRIG'in denklemleri Stolwijk'ten gelir. Bu tablo denklemlerin doğru kurulduğunu gösterir, bağımsız doğrulama değildir.
+
+| Durum | Büyüklük | TIRIG | Stolwijk 1971 |
 |---|---|---:|---:|
-| Erkek, egzersiz, 180. dk (Stolwijk 1971) | Gövde çekirdeği | 38,11 °C | 38,32 °C |
-| Erkek, 48 °C'de iki saat (Stolwijk 1971) | Gövde çekirdeği | 37,42 °C | 37,56 °C |
-| Erkek, 17 °C'de iki saat (Stolwijk 1971) | Ortalama deri | 28,33 °C | 28,78 °C |
+| Erkek, egzersiz, 180. dk | Gövde çekirdeği | 38,11 °C | 38,32 °C |
+| Erkek, 48 °C'de iki saat | Gövde çekirdeği | 37,42 °C | 37,56 °C |
+| Erkek, 17 °C'de iki saat | Ortalama deri | 28,33 °C | 28,78 °C |
+
+**İnsanlarda yapılan ölçümlere göre.**
+
+| Deney | Büyüklük | TIRIG | Ölçüm |
+|---|---|---:|---:|
 | Erkek çocuk, 35 °C'de egzersiz (Leites 2016) | Çekirdek artışı | 0,55 °C | 0,6 °C |
+| | Ter | 282 mL | 500 mL |
 | Erkek, kiloya eşit ısı (Leites 2016) | Çekirdek artışı | 0,67 °C | 0,7 °C |
+| | Ter | 564 mL | 1122 mL |
 | Erkek, watta eşit ısı (Leites 2016) | Çekirdek artışı | 0,33 °C | 0,3 °C |
-| Erkek çocuk, aynı deney | Ter | 282 mL | 500 mL |
-| Erkek çocuk, 17 °C'ye soğutma (Inoue 2006) | Çekirdek | 36,8 °C | 37,5 °C |
-| Erkek, 17 °C'ye soğutma (Inoue 2006) | Çekirdek | 36,6 °C | 37,2 °C |
-| Erkek çocuk, 17 °C'ye soğutma (Inoue 2006) | Uyluk derisi | 32,4 °C | 29,7 °C |
-| Erkek çocuk, 40 °C'ye ısıtma (Inoue 2009) | Çekirdek artışı | 0,35 °C | 0,07 °C |
-| Erkek, 40 °C'ye ısıtma (Inoue 2009) | Çekirdek artışı | 0,30 °C | 0,08 °C |
+| | Ter | 305 mL | 710 mL |
+| Erkek çocuk, oturarak, 17 °C'ye soğutma (Inoue 2006) \* | Çekirdek | 37,0 °C | 37,5 °C |
+| | Uyluk derisi | 31,3 °C | 29,7 °C |
+| | Karın derisi | 30,4 °C | 31,7 °C |
+| | Metabolik ısı | 75 W/m² | 76 W/m² |
+| Erkek, oturarak, 17 °C'ye soğutma (Inoue 2006) \* | Çekirdek | 36,7 °C | 37,2 °C |
+| | Uyluk derisi | 30,9 °C | 31,0 °C |
+| | Karın derisi | 29,8 °C | 31,9 °C |
+| | Metabolik ısı | 66 W/m² | 63 W/m² |
+| Erkek çocuk, oturarak, 40 °C'ye ısıtma (Inoue 2009) \* | Çekirdek artışı | 0,22 °C | 0,07 °C |
+| | Ortalama deri, sonda | 36,3 °C | 36,8 °C |
+| Erkek, oturarak, 40 °C'ye ısıtma (Inoue 2009) \* | Çekirdek artışı | 0,14 °C | 0,08 °C |
+| | Ortalama deri, sonda | 35,7 °C | 36,2 °C |
 
-Egzersiz iyi uyuşuyor. Ter miktarı, dinlenirken ısınma ve soğuma henüz uyuşmuyor. 2009'daki sıcak deneyi çocuk çarpanlarını denetlemek için de kullanıldı; bu yüzden bağımsız doğrulama değildir.
+\* Bağımsız değildir: bu iki deney, dinlenme ısısının bedene nasıl dağıtılacağına yön verdi; 2009 deneyi ayrıca çocuk çarpanlarını denetlemek için kullanıldı. Leites satırlarında hava hızı makalede yazmaz; aynı deneyin ısı kaybından hesaplandı.
 
-271 otomatik test modeli, çıktıları ve arayüzü denetler.
+Egzersizde çekirdek sıcaklığı iyi uyuşuyor. Ter, ölçülenin yaklaşık yarısı.
+
+Dinlenme ısısını bisiklet dağılımı yerine bölgelerin bazal ısı paylarıyla dağıtmak çekirdek sıcaklığını, titremeyi ve çocuğun kol ve bacaklarını ölçüme yaklaştırdı. Kötüleşen sonuçlar da var: sıcakta ortalama deri sıcaklığı ölçümden daha çok sapıyor (RMSE erkekte 0,38 yerine 0,46 °C, erkek çocukta 0,25 yerine 0,35 °C) ve soğukta çocuğun ayağı 0,1 yerine 0,5 °C fazla soğuk çıkıyor. [Önce ve sonra, bütün sayılar →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
+
+297 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 
 | Sırada | Ne kazandırır |
 |---|---|
 | Doğrusal evreler | Yavaş yavaş değişen ortam, örneğin 50 dakikada 28 °C'den 40 °C'ye. Model bunu yapıyor, arayüzde henüz yok |
-| Dinlenme ısısı | Bazalın üstündeki ısının bisiklet yerine oturmaya göre dağılması; şimdiki hali bacakları fazla ısıtıyor |
+| Bağımsız dinlenme ölçümü | Dinlenme ısısı dağılımının, ona yön vermemiş bir deneyle sınanması; baş derisi dahil |
+| Ter | Ölçülenin yaklaşık yarısı çıkan ter miktarının nedeni |
 | Ölçülmüş çocuk oranları | Bölge kütlelerinin varsayım yerine ölçümden gelmesi |
 | Kadın ve kız çocuk | Henüz yapılmamış olan deneylerle karşılaştırma |
 
@@ -139,7 +163,7 @@ from tirig.core.scenario import Scenario, Surroundings
 
 person = Person(Sex.MALE, age=25, height=172, weight=74.4, fat=15)
 room = Surroundings(minutes=60, air=40, humidity=40, velocity=0.1)
-result = Scenario(person, "nude", (room,), activity=58).run()
+result = Scenario(person, "nude", (room,), activity=58, activity_type="rest").run()
 print(result.at(3600).mean_skin)
 ```
 
@@ -162,7 +186,9 @@ print(result.at(3600).mean_skin)
 - Kız çocuk ve 12-18 yaş için doğrulanmadı. Yaşlılığın etkisi modelde yok.
 - Kadın modeli ve giyinik sonuçlar bir deneyle karşılaştırılmadı. Giysi değerleri yetişkin erkek mankeninde ölçülmüştür.
 - Testler 17-48 °C hava sıcaklığını kapsar; bu aralığın dışında program uyarı verir. Aralığın içinde olmak sonucun doğrulandığı anlamına gelmez.
-- Soğukta çocuğun önkolu ve uyluğu 2-3 °C fazla sıcak, karnı 1,5 °C fazla soğuk çıkar. Uzun süreli soğukta çekirdek gerçekte daha hızlı soğur.
+- Dinlenme ısısının dağılımı varsayımdır. 29 °C'de baş derisini bisiklet dağılımına göre yaklaşık 1 °C daha sıcak yapar; burada kullanılan hiçbir deneyde baş derisi ölçülmemiştir.
+- Sıcakta dinlenirken ortalama deri yaklaşık 0,5 °C fazla serin çıkar.
+- Soğukta çocuğun önkolu ve uyluğu yaklaşık 1,5 °C fazla sıcak, karnı 1,3 °C fazla soğuk; erkeğin karnı 2,1 °C fazla soğuk çıkar. Çekirdek ikisinde de yaklaşık 0,5 °C düşüktür. Uzun süreli soğukta çekirdek gerçekte daha hızlı soğur.
 - Egzersizde ter miktarı ölçümün yaklaşık yarısıdır.
 - Aşırı sıcakta model olanaksız değerler verebilir; örneğin 50 °C ve %100 nemde bir saat sonra çekirdek 46 °C çıkar. Program uyarır, ama sonucu değiştirmez.
 - Isıl konfor tahmini yoktur.

@@ -21,7 +21,7 @@ from tirig.i18n.translator import Translator  # noqa: E402
 from tirig.run import Run, View  # noqa: E402
 
 GIRL = Scenario(Person(Sex.FEMALE, 10, 138, 32.5, 15), "E",
-                (Surroundings(20, 29, 40, 0.1), Surroundings(30.5, 45, 40, 0.1, radiant=55)), 58.0)
+                (Surroundings(20, 29, 40, 0.1), Surroundings(30.5, 45, 40, 0.1, radiant=55)), 58.0, "rest")
 
 
 @pytest.fixture(scope="module")
@@ -46,6 +46,26 @@ def test_study_round_trip_gives_the_same_result(tmp_path, run):
     assert json.loads((tmp_path / "s.json").read_text(encoding="utf-8"))["program_version"] == __version__
 
 
+def test_a_study_from_before_the_activity_type_keeps_its_result(tmp_path):
+    path = tmp_path / "s.json"
+    write_study(path, GIRL)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["inputs"].pop("activity_type") == "rest"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    old = read_study(path)
+    assert old.activity_type == "exercise"
+    assert old == replace(GIRL, activity_type="exercise")
+
+
+@pytest.mark.parametrize("kind, tr, en", [
+    ("rest", "oturma/dinlenme", "sitting/rest"), ("exercise", "egzersiz (bisiklet)", "exercise (cycling)")])
+def test_figures_name_the_activity(tmp_path, run, kind, tr, en):
+    shown = replace(run, scenario=replace(GIRL, activity_type=kind))
+    for language, text in (("tr", tr), ("en", en)):
+        export.body_image(tmp_path / "b.svg", shown, 600, View(), Translator(language))
+        assert text in svg_text(tmp_path / "b.svg")
+
+
 @pytest.mark.parametrize("text", [
     "", "[]", "{}", '{"format": "other"}',
     lambda d: d["inputs"]["person"].update(age=3),
@@ -53,6 +73,8 @@ def test_study_round_trip_gives_the_same_result(tmp_path, run):
     lambda d: d["inputs"].update(clothing="Z"),
     lambda d: d["inputs"].update(environment=[]),
     lambda d: d["inputs"].update(activity_w_m2="58"),
+    lambda d: d["inputs"].update(activity_type="swimming"),
+    lambda d: d["inputs"].update(activity_type=None),
     lambda d: d["inputs"]["environment"][0].pop("air_c"),
     lambda d: d["inputs"]["environment"][0].update(humidity_percent=140),
 ])

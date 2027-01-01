@@ -151,7 +151,7 @@ def comparison(app, t):
     runs = []
     for number, person in enumerate((Person(Sex.MALE, 25, 172, 74.4, 15),
                                      Person(Sex.MALE, 10, 138, 32, 15)), start=1):
-        scenario = Scenario(person, "nude", rooms, 58.0)
+        scenario = Scenario(person, "nude", rooms, 58.0, "rest")
         runs.append(Run(number, scenario, scenario.run(), ()))
     window = CompareWindow(t, runs)
     window.resize(1080, 640)

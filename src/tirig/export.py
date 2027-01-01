@@ -62,7 +62,7 @@ def _conditions(run, t, width):
                height=t.compact(person.height), weight=t.compact(person.weight),
                fat=t.compact(person.fat))]
     heat = t.number(s.metabolism / s.body.total_area, 0)
-    lines.append(f"{t(f'clothing.{s.clothing}')}; {t('figure.activity', value=heat)}")
+    lines.append(f"{t(f'clothing.{s.clothing}')}; {t(f'figure.activity_{s.activity_type}', value=heat)}")
     lines.append("; ".join(
         t("figure.phase" if p.radiant is None else "figure.phase_radiant", minutes=t.compact(p.minutes),
           air=t.compact(p.air), humidity=t.compact(p.humidity), velocity=t.compact(p.velocity),

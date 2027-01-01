@@ -25,7 +25,9 @@
     "field": {"minutes": "Time", "air": "Air", "radiant": "Radiant", "humidity": "RH", "velocity": "Speed"}
   },
   "activity": {
-    "title": "Activity", "sitting": "Sitting, 58 W/m²", "standing": "Standing, 70 W/m²", "manual": "Enter a value",
+    "title": "Activity", "rest": "Sitting/rest", "exercise": "Exercise (cycling)",
+    "type_hint": "Sets which regions produce the heat above basal.",
+    "sitting": "Sitting, 58 W/m²", "standing": "Standing, 70 W/m²", "manual": "Enter a value",
     "value": "Metabolic heat (W/m²)"
   },
   "error": {
@@ -93,7 +95,7 @@
     "medical_title": "Not for medical use",
     "medical": "This program must not be used for medical or safety decisions. Results are model estimates for an average person.",
     "limits_title": "Known limits",
-    "limits": "In long cold exposure the real core cools faster than the model. In the cold experiment the model makes a child's forearm and thigh skin 2-3 °C too warm, and in the exercise experiment it gives about half the measured sweat.",
+    "limits": "In long cold exposure the real core cools faster than the model. In the cold experiment the model makes a child's forearm and thigh skin about 1.5 °C too warm and a man's abdomen skin 2 °C too cold, and in the exercise experiment it gives about half the measured sweat.",
     "citation_title": "Main source", "citation": "Stolwijk JAJ (1971). A mathematical model of physiological temperature regulation in man. NASA CR-1855.",
     "license_title": "License", "license": "MIT. Free to use, change and share, without any warranty."
   },
@@ -105,7 +107,7 @@
     "blood_heat_capacity": "Central blood heat capacity", "blood_set_point": "Central blood set point", "conductance": "Conductance between layers",
     "segment_area": "Region surface area", "radiation": "Radiation coefficient", "convection": "Convection coefficient",
     "skin_sensitivity": "Skin sensitivity distribution", "sweat_distribution": "Sweating distribution", "dilation_distribution": "Vasodilation distribution",
-    "constriction_distribution": "Vasoconstriction distribution", "work_distribution": "Work distribution", "shiver_distribution": "Shivering distribution",
+    "constriction_distribution": "Vasoconstriction distribution", "work_distribution": "Work distribution", "rest_distribution": "Resting heat distribution", "shiver_distribution": "Shivering distribution",
     "sweat_core_gain": "Sweating gain, core", "sweat_skin_gain": "Sweating gain, skin",
     "dilation_core_gain": "Vasodilation gain, core", "dilation_skin_gain": "Vasodilation gain, skin",
     "constriction_gain": "Vasoconstriction gain", "shiver_gain": "Shivering gain",
@@ -122,6 +124,7 @@
   },
   "coefficient_unit": {"child_share": "years, %", "basal_metabolism": "kcal/(day·kg), kcal/day"},
   "coefficient_note": {
+    "rest_distribution": "For a sitting person, heat above basal is spread by each region's share of basal heat. The table shows the standard man; the calculation uses the person's own shares.",
     "limit_sweat": "One of the highest rates measured. Scaled to the person by surface area, which is an assumption.",
     "limit_skin_flow": "Upper value for adults under severe heat stress. Scaled to the person by surface area, which is an assumption.",
     "child_mass_exponent": "A child's region masses follow from area shares, not from measurements.",
@@ -140,7 +143,8 @@
     "person": "{group}, age {age}, {height} cm, {weight} kg, body fat {fat}%",
     "phase": "{minutes} min: {air} °C, RH {humidity}%, {velocity} m/s",
     "phase_radiant": "{minutes} min: {air} °C, radiant {radiant} °C, RH {humidity}%, {velocity} m/s",
-    "activity": "metabolic heat {value} W/m²",
+    "activity_rest": "sitting/rest, metabolic heat {value} W/m²",
+    "activity_exercise": "exercise (cycling), metabolic heat {value} W/m²",
     "scale": "Temperature (°C)",
     "scale_difference": "Difference (°C)",
     "made_with": "{program} {version}"

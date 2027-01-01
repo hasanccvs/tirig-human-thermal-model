@@ -1,4 +1,6 @@
-"""Tables for Tests 9-11: tuning scan (Test 9) and validation (Tests 10-11).
+"""Tables for Tests 9-11: tuning scan (Test 9), cold (Test 10), exercise (Test 11).
+
+Tests 9 and 10 guided the resting heat distribution, so only Test 11 is validation.
 
 Run from the project root: .venv/Scripts/python validation/child_report.py
 """
@@ -60,7 +62,7 @@ def main():
         difference = np.sqrt(np.mean((r[:4] - man - (target_boy - target_man)) ** 2))
         print(f"  {g[0]:5.1f} {g[1]:8.1f} {absolute:6.3f} {difference:6.3f} {r[5] - r[4]:6.2f}")
 
-    print("\nTEST 10, cold at 60 min (validation): model / measured (difference)")
+    print("\nTEST 10, cold at 60 min (guided the resting heat distribution): model / measured (difference)")
     for name, run in cold.items():
         end = run.at(130 * MIN)
         values = {s: end.tissue[SEGMENTS.index(s), SKIN] for s in ("arms", "trunk", "feet", "legs")}

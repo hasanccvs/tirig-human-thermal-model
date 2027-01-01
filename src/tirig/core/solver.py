@@ -29,6 +29,7 @@ class Phase:
     metabolism: float | None = None  # W, whole body; basal when omitted
     external_work: float = 0.0       # W, mechanical work leaving the body
     end_environment: Environment | None = None  # reached linearly at the end
+    activity: str = "exercise"       # one of ACTIVITY_TYPES: where heat above basal goes
 
     def environment_at(self, time):
         if self.end_environment is None:
@@ -75,7 +76,7 @@ def _heat_flows(body, phase, time, clothing, tissue, blood, control):
         evaporation, env_.max_evaporation(body, env, skin_temp, clothing))
 
     # Muscle gets one litre of blood per extra kcal, i.e. 1 W/K per W.
-    extra = body.work_distribution * work + body.shiver_distribution * signals.shivering
+    extra = body.extra_heat_distribution(phase.activity) * work + body.shiver_distribution * signals.shivering
     heat = body.basal_heat.copy()
     heat[:, p.MUSCLE] += extra
     flow = body.basal_blood_flow.copy()
@@ -113,6 +114,8 @@ def _validate(body, phases):
     for phase in phases:
         if phase.duration <= 0:
             raise ValueError("phase duration must be positive")
+        if phase.activity not in p.ACTIVITY_TYPES:
+            raise ValueError(f"unknown activity: {phase.activity!r}")
         if phase.metabolism is not None:
             if phase.metabolism - phase.external_work < body.total_basal_heat - 1e-9:
                 raise ValueError("metabolic heat is below the basal value of this body")

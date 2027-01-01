@@ -40,10 +40,21 @@ Ckan * dTkan/dt = toplam( BF * (T - Tkan) )
 ```
 
 - Komşu katmanlar arası iletim: `TC * (T_iç - T_dış)`
-- Kas: `Q = QB + WORKM*İş + CHILM*Titreme`, `BF = BFB + (Q - QB)` (kcal/h ve L/h cinsinden)
+- Kas: `Q = QB + DAG*İş + CHILM*Titreme`, `BF = BFB + (Q - QB)` (kcal/h ve L/h cinsinden)
 - Çekirdek ve yağ: `Q` ve `BF` bazal değerde sabit
 
 `İş` = toplam metabolik ısı - bazal ısı - dışa yapılan mekanik iş.
+
+`DAG`, bazalın üstündeki ısının bölgelere dağılımıdır ve etkinlik türüne bağlıdır:
+
+| Etkinlik türü | DAG | Güven |
+|---|---|---|
+| `exercise` (bisiklet) | WORKM, Tablo 3.3 | `yayin` |
+| `rest` (oturma/dinlenme) | bölgenin dört katmanındaki QB toplamı / vücudun QB toplamı | `varsayim` |
+
+- Her iki türde de ısı ve ona bağlı kan akışı kas katmanına verilir.
+- `rest` payları kişinin kendi bedeninden hesaplanır. Standart erkekte: baş 0,176; gövde 0,711; kollar 0,026; eller 0,005; bacaklar 0,078; ayaklar 0,003.
+- Çekirdekte varsayılan tür `exercise`, arayüzde yeni çalışmada `rest`'tir. Türü yazmayan eski çalışma dosyaları `exercise` olarak açılır, sonuçları değişmez.
 
 ### Solunum kaybı (gövde çekirdeğinden)
 
@@ -119,7 +130,7 @@ TC kcal/h°C; alan m²; hr ve hc kcal/m²h°C (çıplak, 0,1 m/s).
 | bacaklar | 0.1505 | 0.218 | 0.230 | 0.05 | 0.60 | 0.07 |
 | ayaklar | 0.0334 | 0.035 | 0.100 | 0.35 | 0.01 | 0.00 |
 
-SKINR: deri algısı, SKINS: terleme, SKINV: damar genişlemesi, SKINC: damar daralması, WORKM: iş (bisiklet), CHILM: titreme. CHILM toplamı kaynakta 0,99'dur; olduğu gibi bırak.
+SKINR: deri algısı, SKINS: terleme, SKINV: damar genişlemesi, SKINC: damar daralması, WORKM: iş (bisiklet; yalnızca `exercise` türünde, bölüm 2), CHILM: titreme. CHILM toplamı kaynakta 0,99'dur; olduğu gibi bırak.
 
 ## 4. Kontrol sistemi
 
@@ -350,18 +361,20 @@ Kabul: sıcakta 0,2 °C, soğukta 0,5 °C. Deri ortalaması testlerde ısı kapa
 | Kadın 25 y, 163 cm, 60 kg, %25 | 1,644 | 57,3 | 30,12 |
 | Erkek çocuk 9,6 y, 135 cm, 30,4 kg, %14,9 | 1,074 | 49,8 | 28,65 |
 
-**Test 9. Inoue 2009, sıcak: ayar deneyi.** Çıplak (mayo), oturarak. 60 dk 28 °C, sonra 50 dakikada doğrusal 40 °C, 10 dk 40 °C'de bekleme. Nem %40. Hız yazılmamış, 0,1 m/s al. Metabolik ısı ölçülmemiş; aynı deneklerin Inoue 2006 değerlerini kullan: çocuk 65, yetişkin 54 W/m².
+**Test 9. Inoue 2009, sıcak: ayar deneyi.** Etkinlik türü `rest`. Çıplak (mayo), oturarak. 60 dk 28 °C, sonra 50 dakikada doğrusal 40 °C, 10 dk 40 °C'de bekleme. Nem %40. Hız yazılmamış, 0,1 m/s al. Metabolik ısı ölçülmemiş; aynı deneklerin Inoue 2006 değerlerini kullan: çocuk 65, yetişkin 54 W/m².
 
 | Ölçüm | Çocuk (9,6 y, 135 cm, 30,4 kg, %14,9) | Yetişkin (22,1 y, 173 cm, 66,7 kg, %13,9) |
 |---|---|---|
 | Rektal, başlangıç / son | 37,54 / 37,61 | 37,11 / 37,19 |
 | Deri ortalaması 0, 20, 40, 60. dk (`grafik`) | 33,95 / 35,05 / 36,3 / 36,8 | 33,9 / 34,8 / 35,8 / 36,2 |
 
-Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar genişlemesi çarpanıdır. Deneme kodunun bölüm 7'deki başlangıç katsayılarıyla (ayar yapılmadan) verdiği sonuç, başlangıç / 60. dakika: çocuk rektal 37,07 / 37,42, deri 34,04 / 36,40; yetişkin rektal 36,74 / 37,04, deri 33,46 / 35,79. Deri ortalaması burada alan ağırlıklıdır.
+Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar genişlemesi çarpanıdır. Deneme kodunun bölüm 7'deki başlangıç katsayılarıyla (ayar yapılmadan) verdiği sonuç, başlangıç / 60. dakika: çocuk rektal 37,07 / 37,42, deri 34,04 / 36,40; yetişkin rektal 36,74 / 37,04, deri 33,46 / 35,79. Bu referans değerleri `exercise` dağılımıyla hesaplanmıştır; testte de öyle denetlenir. Deri ortalaması burada alan ağırlıklıdır.
 
 > **Ayar sonucu (27.12.2026):** Çarpanlar 0,7 ve 1,5'te bırakıldı. Çocuk ile yetişkin arasındaki deri farkı esas alınınca bu değerler zaten en iyi bölgededir, ama en iyi bölge geniştir (0,7/1,2 ile 0,9/2,5 arası neredeyse aynı). Yalnızca çocuğun mutlak deri sıcaklığı esas alınsaydı sonuç 0,5 / 2,5 olurdu; bu seçilmedi, çünkü yetişkin modelindeki yaklaşık 0,4 °C'lik ortak sapmayı çocuk katsayılarına yüklerdi. Güven etiketi `varsayim` olarak kalır.
+>
+> Bu tarama `exercise` dağılımıyla yapılmıştı. `rest` ile yinelenince (01.01.2027) 0,7 / 1,5 yine en iyi bölgededir: çocuk-yetişkin farkının RMSE değeri 0,347 °C, taramanın en iyisi 0,340 °C. Çarpanlar değiştirilmedi.
 
-**Test 10. Inoue 2006, soğuk: doğrulama.** Aynı denekler, mayo, oturarak. 60 dk 28 °C, 10 dk 30 °C, sonra 60 dakikada doğrusal 17 °C. Nem %40.
+**Test 10. Inoue 2006, soğuk: dağılıma yön veren deney.** Etkinlik türü `rest`. Aynı denekler, mayo, oturarak. 60 dk 28 °C, 10 dk 30 °C, sonra 60 dakikada doğrusal 17 °C. Nem %40.
 
 | 60. dakika | Çocuk | Yetişkin |
 |---|---|---|
@@ -372,13 +385,34 @@ Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar gen
 | Rektal (`grafik`) | 37,5 | 37,2 |
 | Metabolik ısı W/m², başta / sonda (`grafik`) | 65 / 76 | 54 / 63 |
 
-**Test 11. Leites 2016, egzersiz: doğrulama.** Şort ve ayakkabı, 35 °C, %35 nem, 4 × 20 dk bisiklet, aralarda 10 dk dinlenme (toplam 110 dk). Hız yazılmamış; ısı kaybından yaklaşık 2,5 m/s hesaplandı (`turetilmis`), 0,5-2,5 aralığında duyarlılığa bak.
+**Test 11. Leites 2016, egzersiz: doğrulama.** Etkinlik türü `exercise`. Şort ve ayakkabı, 35 °C, %35 nem, 4 × 20 dk bisiklet, aralarda 10 dk dinlenme (toplam 110 dk). Hız yazılmamış; ısı kaybından yaklaşık 2,5 m/s hesaplandı (`turetilmis`), 0,5-2,5 aralığında duyarlılığa bak.
 
 | Grup | Kişi | Isı üretimi | Rektal artış | Ter |
 |---|---|---|---|---|
 | Çocuk | 11,5 y, 152,1 cm, 42,3 kg, %17,4 | 233,6 W | 0,6 ± 0,2 °C | 500 mL |
 | Yetişkin, kiloya eşit | 22,9 y, 174,5 cm, 71,1 kg, %16,7 | 396,5 W | 0,7 ± 0,2 °C | 1122 mL |
 | Yetişkin, watta eşit | aynı | 233,6 W | 0,3 ± 0,2 °C | 710 mL |
+
+### Dinlenme ısısı değişikliği
+
+01.01.2027'ye kadar bazalın üstündeki ısı, kişi otururken de bisiklet dağılımıyla (%60 bacak) veriliyordu. Test 9 ve 10'da önce (`exercise`) ve sonra (`rest`):
+
+| Büyüklük | Yetişkin önce | Yetişkin sonra | Yetişkin ölçüm | Çocuk önce | Çocuk sonra | Çocuk ölçüm |
+|---|---|---|---|---|---|---|
+| Sıcak: gövde çekirdeği artışı, °C | 0,29 | 0,14 | 0,08 | 0,35 | 0,22 | 0,07 |
+| Sıcak: gövde çekirdeği başta / sonda, °C | 36,74 / 37,04 | 36,88 / 37,02 | 37,11 / 37,19 | 37,06 / 37,41 | 37,18 / 37,40 | 37,54 / 37,61 |
+| Sıcak: ortalama deri RMSE, °C | 0,38 | **0,46** | - | 0,25 | **0,35** | - |
+| Soğuk: gövde çekirdeği, °C | 36,57 | 36,71 | 37,2 | 36,84 | 36,99 | 37,5 |
+| Soğuk: metabolik ısı, W/m² | 76 | 66 | 63 | 85 | 75 | 76 |
+| Soğuk: önkol, °C | 30,6 | 30,1 | 29,9 | 31,2 | 30,4 | 29,0 |
+| Soğuk: karın, °C | 29,7 | 29,8 | 31,9 | 30,2 | 30,4 | 31,7 |
+| Soğuk: ayak, °C | 28,0 | **27,9** | 28,0 | 28,2 | **27,8** | 28,3 |
+| Soğuk: uyluk, °C | 31,5 | 30,9 | 31,0 | 32,4 | 31,3 | 29,7 |
+
+Kalın yazılanlar kötüleşmiştir.
+
+- Inoue 2009 ve 2006 bu değişikliğe yön verdi; yukarıdaki iyileşme bağımsız doğrulama değildir (kural: ayar ile doğrulama verisi ayrıdır). Dağılım bu deneylere göre sayısal olarak ayarlanmadı, hiçbir katsayı değiştirilmedi.
+- **Yan etki, sınanmadı:** başın payı %18'dir (bisiklette %0) ve neredeyse tamamı beynin bazal ısısından gelir. Standart erkek ölçülerinde, 29 °C ve 58 W/m²'de bir saat sonra baş derisi 34,4 yerine 35,4 °C olur. Eldeki deneylerde baş derisi ölçülmemiştir.
 
 **Ek doğrulama (yetişkin): Munir 2009.** 15 erkek, ortalama 170 cm, 66,6 kg; şort 0,06 clo, 60 W/m². Sıcaklık ölçümleri makalede yalnızca grafik olarak var; sayısallaştırma kullanıcıyla birlikte yapılacak.
 

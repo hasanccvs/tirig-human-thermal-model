@@ -79,6 +79,14 @@ class Body:
         return float(self.basal_heat.sum())
 
     @property
+    def rest_distribution(self):
+        """Where heat above basal goes at rest: the regions' shares of basal heat."""
+        return self.basal_heat.sum(axis=1) / self.total_basal_heat
+
+    def extra_heat_distribution(self, activity_type):
+        return self.rest_distribution if activity_type == "rest" else self.work_distribution
+
+    @property
     def layer_radii(self):
         """Outer radius of each layer (segment, layer) in m."""
         return np.sqrt(_cylinders(_with_blood(self.mass, self.blood_mass), self.area)[1])
