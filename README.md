@@ -15,7 +15,7 @@
 
 <p align="center">TIRIG simulates human thermoregulation in men, women and children: how skin and core temperature, sweating, skin blood flow and shivering respond to the surroundings, clothing and activity. These are quantities that thermal comfort research works with, but TIRIG does not calculate a comfort score such as PMV. It is one desktop app, and everything is calculated on your own computer.</p>
 
-<p align="center"><a href="#what-it-is-for">What it is for</a> · <a href="#examples">Examples</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#model-physics">Model physics</a> · <a href="#checked-in-numbers">Checked, in numbers</a> · <a href="#where-it-can-go">Where it can go</a> · <a href="#run-it">Run it</a> · <a href="#known-limits">Known limits</a> · <a href="#references">References</a></p>
+<p align="center"><a href="#what-it-is-for">What it is for</a> · <a href="#examples">Examples</a> · <a href="#what-you-can-do">What you can do</a> · <a href="#model-physics">Model physics</a> · <a href="#checked-in-numbers">Checked, in numbers</a> · <a href="#where-it-can-go">Where it can go</a> · <a href="#run-it">Run it</a> · <a href="#use-it-from-python">Python</a> · <a href="#known-limits">Known limits</a> · <a href="#references">References</a></p>
 
 <p align="center"><img src="docs/media/animation_en.gif" alt="Skin temperature of a man moving from 29 °C to 17 °C and then to 42 °C" width="420"></p>
 
@@ -196,21 +196,6 @@ python -m venv .venv
 ```
 
 <details>
-<summary>Use the model from Python</summary>
-
-```python
-from tirig.core.body import Person, Sex
-from tirig.core.scenario import Scenario, Surroundings
-
-person = Person(Sex.MALE, age=25, height=172, weight=74.4, fat=15)
-room = Surroundings(minutes=60, air=40, humidity=40, velocity=0.1)
-result = Scenario(person, "nude", (room,), activity=58, activity_type="rest").run()
-print(result.at(3600).mean_skin)
-```
-
-</details>
-
-<details>
 <summary>Tests and validation scripts</summary>
 
 ```
@@ -224,6 +209,42 @@ print(result.at(3600).mean_skin)
 ```
 
 </details>
+
+## Use it from Python
+
+The calculation needs only NumPy and SciPy: `python -m pip install .` in the project folder installs it without the interface.
+
+```python
+from tirig.core.body import Person, Sex
+from tirig.core.scenario import Scenario, Surroundings
+
+person = Person(Sex.MALE, age=25, height=172, weight=74.4, fat=15)
+room = Surroundings(minutes=60, air=40, humidity=40, velocity=0.1)
+result = Scenario(person, "nude", (room,), activity=58, activity_type="rest").run()
+print(result.at(3600).mean_skin)
+```
+
+| Input | Fields and units |
+|---|---|
+| `Person` | `sex` (`Sex.MALE`, `Sex.FEMALE`), `age` 6 to 90 years, `height` 100 to 210 cm, `weight` 15 to 150 kg, `fat` 5 to 50 % of body mass |
+| `Surroundings` | One phase: `minutes`, `air` °C, `humidity` %, `velocity` m/s, and optionally `radiant` °C, which equals `air` when left out |
+| `Scenario` | `person`; `clothing` (`"nude"`, `"A"`, `"C"`, `"E"`, `"G"` or `"H"`, see [Table 5.1](docs/MODEL.en.md#table-51-clothing-ensembles)); `surroundings`, a tuple of phases that follow each other; `activity`, heat production in W/m², raised to basal if lower; `activity_type`, `"rest"` or `"exercise"` (the default) |
+
+`Scenario.run()` starts at the set points and returns a `Result`. Its arrays have one row per minute, plus the end of every phase.
+
+| Result | Content | Unit |
+|---|---|---|
+| `time` | Time from the start | s |
+| `tissue` | Temperatures, indexed `[time, region, layer]`; regions are head, trunk, arms, hands, legs, feet and layers are core, muscle, fat, skin | °C |
+| `blood` | Central blood temperature | °C |
+| `metabolism` | Heat production including shivering | W |
+| `sweat` | Sweat secreted, as latent heat | W |
+| `skin_evaporation` | Evaporation from the skin | W |
+| `skin_blood_flow` | Skin blood flow | L/h |
+| `energy_balance_error` | Unexplained share of the heat produced; above 0.005 the run fails | - |
+| `at(seconds)` | State at one moment: `tissue`, `blood` and the area-weighted `mean_skin` | °C |
+
+`metabolism`, `sweat` and the other flows are for the whole body; divide by `result.body.total_area` (m²) for W/m². `tirig.core.scenario.notices(scenario)` and `result_notices(result)` return the codes of the warnings that the app would show, and `tirig.core.results.write_csv(path, result)` saves everything.
 
 ## Known limits
 

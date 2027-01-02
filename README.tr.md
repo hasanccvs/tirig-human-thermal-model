@@ -15,7 +15,7 @@
 
 <p align="center">Erkek, kadın ve çocuk için insan ısıl modeli, tek bir masaüstü programında.<br>Bütün hesap kendi bilgisayarında yapılır.</p>
 
-<p align="center"><a href="#ne-için-kullanılır">Ne için kullanılır</a> · <a href="#örnekler">Örnekler</a> · <a href="#neler-yapabilirsin">Neler yapabilirsin</a> · <a href="#model-fiziği">Model fiziği</a> · <a href="#sayılarla-denetim">Sayılarla denetim</a> · <a href="#sırada-ne-var">Sırada ne var</a> · <a href="#çalıştır">Çalıştır</a> · <a href="#bilinen-sınırlar">Bilinen sınırlar</a> · <a href="#kaynaklar">Kaynaklar</a></p>
+<p align="center"><a href="#ne-için-kullanılır">Ne için kullanılır</a> · <a href="#örnekler">Örnekler</a> · <a href="#neler-yapabilirsin">Neler yapabilirsin</a> · <a href="#model-fiziği">Model fiziği</a> · <a href="#sayılarla-denetim">Sayılarla denetim</a> · <a href="#sırada-ne-var">Sırada ne var</a> · <a href="#çalıştır">Çalıştır</a> · <a href="#pythondan-kullan">Python</a> · <a href="#bilinen-sınırlar">Bilinen sınırlar</a> · <a href="#kaynaklar">Kaynaklar</a></p>
 
 <p align="center"><img src="docs/media/animation_tr.gif" alt="29 °C’den 17 °C’ye, sonra 42 °C’ye geçen bir erkeğin deri sıcaklığı" width="420"></p>
 
@@ -196,21 +196,6 @@ python -m venv .venv
 ```
 
 <details>
-<summary>Modeli Python'dan kullan</summary>
-
-```python
-from tirig.core.body import Person, Sex
-from tirig.core.scenario import Scenario, Surroundings
-
-person = Person(Sex.MALE, age=25, height=172, weight=74.4, fat=15)
-room = Surroundings(minutes=60, air=40, humidity=40, velocity=0.1)
-result = Scenario(person, "nude", (room,), activity=58, activity_type="rest").run()
-print(result.at(3600).mean_skin)
-```
-
-</details>
-
-<details>
 <summary>Testler ve doğrulama betikleri</summary>
 
 ```
@@ -224,6 +209,42 @@ print(result.at(3600).mean_skin)
 ```
 
 </details>
+
+## Python'dan kullan
+
+Hesap yalnızca NumPy ve SciPy ister: proje klasöründe `python -m pip install .` komutu arayüz olmadan kurar.
+
+```python
+from tirig.core.body import Person, Sex
+from tirig.core.scenario import Scenario, Surroundings
+
+person = Person(Sex.MALE, age=25, height=172, weight=74.4, fat=15)
+room = Surroundings(minutes=60, air=40, humidity=40, velocity=0.1)
+result = Scenario(person, "nude", (room,), activity=58, activity_type="rest").run()
+print(result.at(3600).mean_skin)
+```
+
+| Girdi | Alanlar ve birimleri |
+|---|---|
+| `Person` | `sex` (`Sex.MALE` erkek, `Sex.FEMALE` kadın), `age` 6-90 yaş, `height` boy 100-210 cm, `weight` kilo 15-150 kg, `fat` yağ, vücut kütlesinin %5-50'si |
+| `Surroundings` | Bir evre: `minutes` süre dk, `air` hava °C, `humidity` nem %, `velocity` hava hızı m/s, isteğe bağlı `radiant` ışınım sıcaklığı °C; yazılmazsa `air` ile aynıdır |
+| `Scenario` | `person`; `clothing` giysi (`"nude"`, `"A"`, `"C"`, `"E"`, `"G"` veya `"H"`, bkz. [Tablo 5.1](docs/MODEL.md#tablo-51-giysi-takımları)); `surroundings`, art arda gelen evreler (tuple); `activity`, ısı üretimi W/m², bazalın altındaysa bazala yükseltilir; `activity_type`, `"rest"` dinlenme veya `"exercise"` egzersiz (varsayılan) |
+
+`Scenario.run()` set noktalarından başlar ve bir `Result` verir. Dizilerde her dakika ve her evrenin sonu için bir satır vardır.
+
+| Sonuç | İçerik | Birim |
+|---|---|---|
+| `time` | Baştan geçen süre | s |
+| `tissue` | Sıcaklıklar, `[zaman, bölge, katman]` sırasıyla; bölgeler baş, gövde, kollar, eller, bacaklar, ayaklar, katmanlar çekirdek, kas, yağ, deri | °C |
+| `blood` | Merkezi kan sıcaklığı | °C |
+| `metabolism` | Titreme dahil ısı üretimi | W |
+| `sweat` | Salgılanan ter, buharlaşma ısısı olarak | W |
+| `skin_evaporation` | Deriden buharlaşma | W |
+| `skin_blood_flow` | Deri kan akışı | L/sa |
+| `energy_balance_error` | Üretilen ısının açıklanamayan payı; 0,005'i aşarsa hesap hata verir | - |
+| `at(saniye)` | Bir andaki durum: `tissue`, `blood` ve alan ağırlıklı ortalama deri `mean_skin` | °C |
+
+`metabolism`, `sweat` ve diğer akışlar bütün vücut içindir; W/m² için `result.body.total_area` (m²) değerine bölün. `tirig.core.scenario.notices(scenario)` ve `result_notices(result)` programın göstereceği uyarıların kodlarını verir, `tirig.core.results.write_csv(path, result)` bütün sonucu kaydeder.
 
 ## Bilinen sınırlar
 
