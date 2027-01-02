@@ -171,7 +171,7 @@ JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regi
 
 Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs with LThigh, feet with LFoot. Results at 0.5 and 2.5 m/s and the raw data are in [`validation/results`](validation/results).
 
-324 automated tests cover the model, the outputs and the interface.
+327 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 
@@ -245,6 +245,8 @@ print(result.at(3600).mean_skin)
 | `at(seconds)` | State at one moment: `tissue`, `blood` and the area-weighted `mean_skin` | °C |
 
 `metabolism`, `sweat` and the other flows are for the whole body; divide by `result.body.total_area` (m²) for W/m². `tirig.core.scenario.notices(scenario)` and `result_notices(result)` return the codes of the warnings that the app would show, and `tirig.core.results.write_csv(path, result)` saves everything.
+
+Two notebooks show complete examples, with their results stored: [a man and a boy at 40 °C](examples/notebooks/man_and_boy_at_40C.ipynb), and [measured and modelled evaporation in the Gagnon 2013 experiment](examples/notebooks/gagnon_2013.ipynb). To run them, install `python -m pip install -e ".[notebook]"` and open them with `python -m jupyter lab`.
 
 ## Known limits
 

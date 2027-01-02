@@ -19,6 +19,7 @@ dependencies = ["numpy", "scipy"]
 [project.optional-dependencies]
 ui = ["PySide6", "pyqtgraph", "matplotlib"]
 test = ["pytest", "pytest-cov"]
+notebook = ["jupyterlab", "matplotlib"]  # only for examples/notebooks
 benchmark = ["jos3"]  # only for validation/jos3_comparison.py
 
 [tool.setuptools.packages.find]

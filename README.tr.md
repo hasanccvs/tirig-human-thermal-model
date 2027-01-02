@@ -171,7 +171,7 @@ Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, 
 
 Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
 
-324 otomatik test modeli, çıktıları ve arayüzü denetler.
+327 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 
@@ -245,6 +245,8 @@ print(result.at(3600).mean_skin)
 | `at(saniye)` | Bir andaki durum: `tissue`, `blood` ve alan ağırlıklı ortalama deri `mean_skin` | °C |
 
 `metabolism`, `sweat` ve diğer akışlar bütün vücut içindir; W/m² için `result.body.total_area` (m²) değerine bölün. `tirig.core.scenario.notices(scenario)` ve `result_notices(result)` programın göstereceği uyarıların kodlarını verir, `tirig.core.results.write_csv(path, result)` bütün sonucu kaydeder.
+
+Sonuçları kayıtlı iki örnek defter vardır, ikisi de İngilizcedir: [40 °C'de bir erkek ve bir çocuk](examples/notebooks/man_and_boy_at_40C.ipynb) ve [Gagnon 2013 deneyinde ölçülen ve hesaplanan buharlaşma](examples/notebooks/gagnon_2013.ipynb). Çalıştırmak için `python -m pip install -e ".[notebook]"` ile kurup `python -m jupyter lab` ile açın.
 
 ## Bilinen sınırlar
 
