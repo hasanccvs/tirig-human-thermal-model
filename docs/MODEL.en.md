@@ -495,7 +495,7 @@ Effect of the head's share (Tests 9 and 10):
 | Exercise, same heat per kg: sweat, mL | 0.5 / 1 / 2.5 | 1122 | 574 / 570 / 564 | Esweat 566 / 521 / 443; Wle 742 / 746 / 763 |
 | Exercise, same watts: sweat, mL | 0.5 / 1 / 2.5 | 710 | 314 / 311 / 305 | Esweat 294 / 252 / 180; Wle 446 / 451 / 474 |
 
-RMSE, mean absolute error and mean deviation are in the output of the script and in the README; the raw data are in the folder `validation/results/`.
+RMSE, mean absolute error, mean deviation and largest absolute error are in the output of the script and in the README; the raw data are in the folder `validation/results/`.
 
 **Additional validation (adult): Munir 2009.** 15 men, on average 170 cm, 66.6 kg; shorts 0.06 clo, 60 W/m². The temperature measurements are only in a graph in the paper; they will be digitised together with the project owner.
 

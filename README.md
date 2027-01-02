@@ -155,23 +155,23 @@ Spreading resting heat by the basal heat of the regions below the head, instead 
 
 ### Model comparison with JOS-3
 
-The same adult male experiments, calculated by TIRIG and by [JOS-3](https://github.com/TanabeLab/JOS-3), a newer 17-segment model. This compares two models; it is not a validation, because the two Inoue experiments guided TIRIG's resting heat. Each cell is RMSE / mean absolute error / mean deviation from the measurement.
+The same adult male experiments, calculated by TIRIG and by [JOS-3](https://github.com/TanabeLab/JOS-3), a newer 17-segment model. This compares two models; it is not a validation, because the two Inoue experiments guided TIRIG's resting heat. Each cell is RMSE / mean absolute error / mean deviation from the measurement / largest absolute error of a single point.
 
 | Quantity | Points | TIRIG | JOS-3 |
 |---|---:|---:|---:|
-| Mean skin, heat (°C) | 4 | 0.48 / 0.48 / −0.48 | 0.20 / 0.17 / +0.16 |
-| Core, heat and cold (°C) | 3 | 0.28 / 0.26 / −0.26 | 0.19 / 0.16 / −0.15 |
-| Core rise, heat (°C) | 1 | 0.06 / 0.06 / +0.06 | 0.20 / 0.20 / +0.20 |
-| Skin of four regions, cold (°C) | 4 | 1.04 / 0.63 / −0.48 | 1.58 / 1.37 / −0.07 |
-| Metabolic heat, cold (W/m²) | 1 | 3 / 3 / +3 | 18 / 18 / +18 |
-| Core rise, exercise at 1 m/s (°C) | 2 | 0.03 / 0.03 / +0.01 | 0.03 / 0.03 / −0.03 |
-| Sweat, exercise at 1 m/s (mL) | 2 | 481 / 475 / −475 | 534 / 529 / −529 (Esweat)<br>323 / 317 / −317 (Wle) |
+| Mean skin, heat (°C) | 4 | 0.48 / 0.48 / −0.48 / 0.51 | 0.20 / 0.17 / +0.16 / 0.27 |
+| Core, heat and cold (°C) | 3 | 0.28 / 0.26 / −0.26 / 0.42 | 0.19 / 0.16 / −0.15 / 0.29 |
+| Core rise, heat (°C) | 1 | 0.06 / 0.06 / +0.06 / 0.06 | 0.20 / 0.20 / +0.20 / 0.20 |
+| Skin of four regions, cold (°C) | 4 | 1.04 / 0.63 / −0.48 / 2.05 | 1.58 / 1.37 / −0.07 / 2.60 |
+| Metabolic heat, cold (W/m²) | 1 | 3 / 3 / +3 / 3 | 18 / 18 / +18 / 18 |
+| Core rise, exercise at 1 m/s (°C) | 2 | 0.03 / 0.03 / +0.01 / 0.04 | 0.03 / 0.03 / −0.03 / 0.04 |
+| Sweat, exercise at 1 m/s (mL) | 2 | 481 / 475 / −475 / 552 | 534 / 529 / −529 / 601 (Esweat)<br>323 / 317 / −317 / 376 (Wle) |
 
 JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regions, shivering and core rise in the heat. Both give too little sweat in the Leites experiment. The three sweat values are different quantities: TIRIG counts secreted sweat, Esweat only what evaporates, and Wle the whole weight loss including breathing. With one to four points per row these differences are indications, not a ranking. One run takes 0.2 to 0.6 s in TIRIG and about 0.2 s in JOS-3.
 
 Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs with LThigh, feet with LFoot. Results at 0.5 and 2.5 m/s and the raw data are in [`validation/results`](validation/results).
 
-327 automated tests cover the model, the outputs and the interface.
+329 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 

@@ -155,23 +155,23 @@ Dinlenme ısısını bisiklet dağılımı yerine baş dışındaki bölgelerin 
 
 ### JOS-3 ile model karşılaştırması
 
-Aynı yetişkin erkek deneyleri TIRIG ve daha yeni, 17 bölgeli bir model olan [JOS-3](https://github.com/TanabeLab/JOS-3) ile hesaplandı. Bu iki modelin karşılaştırmasıdır, doğrulama değildir; çünkü iki Inoue deneyi TIRIG'in dinlenme ısısına yön verdi. Hücrelerde ölçüme göre RMSE / ortalama mutlak hata / ortalama sapma yazar.
+Aynı yetişkin erkek deneyleri TIRIG ve daha yeni, 17 bölgeli bir model olan [JOS-3](https://github.com/TanabeLab/JOS-3) ile hesaplandı. Bu iki modelin karşılaştırmasıdır, doğrulama değildir; çünkü iki Inoue deneyi TIRIG'in dinlenme ısısına yön verdi. Hücrelerde ölçüme göre RMSE / ortalama mutlak hata / ortalama sapma / tek bir noktadaki en büyük mutlak hata yazar.
 
 | Büyüklük | Nokta | TIRIG | JOS-3 |
 |---|---:|---:|---:|
-| Ortalama deri, sıcak (°C) | 4 | 0,48 / 0,48 / −0,48 | 0,20 / 0,17 / +0,16 |
-| Çekirdek, sıcak ve soğuk (°C) | 3 | 0,28 / 0,26 / −0,26 | 0,19 / 0,16 / −0,15 |
-| Çekirdek artışı, sıcak (°C) | 1 | 0,06 / 0,06 / +0,06 | 0,20 / 0,20 / +0,20 |
-| Dört bölgenin derisi, soğuk (°C) | 4 | 1,04 / 0,63 / −0,48 | 1,58 / 1,37 / −0,07 |
-| Metabolik ısı, soğuk (W/m²) | 1 | 3 / 3 / +3 | 18 / 18 / +18 |
-| Çekirdek artışı, 1 m/s'de egzersiz (°C) | 2 | 0,03 / 0,03 / +0,01 | 0,03 / 0,03 / −0,03 |
-| Ter, 1 m/s'de egzersiz (mL) | 2 | 481 / 475 / −475 | 534 / 529 / −529 (Esweat)<br>323 / 317 / −317 (Wle) |
+| Ortalama deri, sıcak (°C) | 4 | 0,48 / 0,48 / −0,48 / 0,51 | 0,20 / 0,17 / +0,16 / 0,27 |
+| Çekirdek, sıcak ve soğuk (°C) | 3 | 0,28 / 0,26 / −0,26 / 0,42 | 0,19 / 0,16 / −0,15 / 0,29 |
+| Çekirdek artışı, sıcak (°C) | 1 | 0,06 / 0,06 / +0,06 / 0,06 | 0,20 / 0,20 / +0,20 / 0,20 |
+| Dört bölgenin derisi, soğuk (°C) | 4 | 1,04 / 0,63 / −0,48 / 2,05 | 1,58 / 1,37 / −0,07 / 2,60 |
+| Metabolik ısı, soğuk (W/m²) | 1 | 3 / 3 / +3 / 3 | 18 / 18 / +18 / 18 |
+| Çekirdek artışı, 1 m/s'de egzersiz (°C) | 2 | 0,03 / 0,03 / +0,01 / 0,04 | 0,03 / 0,03 / −0,03 / 0,04 |
+| Ter, 1 m/s'de egzersiz (mL) | 2 | 481 / 475 / −475 / 552 | 534 / 529 / −529 / 601 (Esweat)<br>323 / 317 / −317 / 376 (Wle) |
 
 Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, titremede ve sıcakta çekirdek artışında TIRIG ölçüme daha yakındır. Leites deneyinde ikisi de teri az hesaplar. Üç ter değeri aynı büyüklük değildir: TIRIG salgılanan teri, Esweat yalnızca buharlaşan teri, Wle solunum dahil bütün ağırlık kaybını verir. Satır başına bir ile dört nokta olduğundan bu farklar bir sıralama değil, yalnızca işarettir. Bir hesap TIRIG'de 0,2-0,6 s, JOS-3'te yaklaşık 0,2 s sürer.
 
 Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
 
-327 otomatik test modeli, çıktıları ve arayüzü denetler.
+329 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 

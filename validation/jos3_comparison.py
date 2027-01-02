@@ -94,6 +94,11 @@ def errors(model, measured):
             float(difference.mean()))
 
 
+def largest_error(model, measured):
+    """Largest absolute error of the single points."""
+    return float(np.abs(np.subtract(model, measured)).max())
+
+
 def fastest(run):
     """Result and shortest wall-clock time of a few repeats, s."""
     times = []
@@ -213,7 +218,14 @@ def points_of(runs):
 
 
 def summary(points):
-    """Rows (quantity, unit, condition, n, TIRIG errors, JOS-3 errors)."""
+    """Rows (quantity, unit, condition, n, TIRIG errors, JOS-3 errors).
+
+    Errors are RMSE, mean absolute error, mean deviation and largest absolute error.
+    """
+    def all_errors(group, model):
+        values, measured = [getattr(p, model) for p in group], [p.measured for p in group]
+        return (*errors(values, measured), largest_error(values, measured))
+
     groups = {}
     for p in points:
         name = p.quantity
@@ -223,8 +235,8 @@ def summary(points):
             name += ", JOS-3 as " + p.detail.split()[-1]
         condition = f"{p.velocity} m/s" if "exercise" in p.experiment else ""
         groups.setdefault((name, p.unit, condition), []).append(p)
-    return [(*key, len(g), errors([p.tirig for p in g], [p.measured for p in g]),
-             errors([p.jos3 for p in g], [p.measured for p in g])) for key, g in groups.items()]
+    return [(*key, len(g), all_errors(g, "tirig"), all_errors(g, "jos3"))
+            for key, g in groups.items()]
 
 
 def mapping_text():
@@ -276,13 +288,14 @@ def main():
         print(f"{p.experiment:<22}{p.case:<13}{p.velocity:>4}  {p.quantity:<15}{p.detail:<25}"
               + "".join(f"{x:>9.{digits}f}" for x in (p.measured, p.tirig, p.jos3)) + f" {p.unit}")
 
-    print(f"\n{'':<43}{'TIRIG':^24}{'JOS-3':^24}")
-    print(f"{'quantity':<24}{'':<8}{'unit':<7}{'n':>2}  " + f"{'RMSE':>8}{'MAE':>8}{'bias':>8}" * 2)
+    print(f"\n{'':<43}{'TIRIG':^32}{'JOS-3':^32}")
+    print(f"{'quantity':<24}{'':<8}{'unit':<7}{'n':>2}  " + f"{'RMSE':>8}{'MAE':>8}{'bias':>8}{'max':>8}" * 2)
     for name, unit, condition, n, *both in summary(points):
         digits = 2 if unit == "°C" else 0
         print(f"{name:<24}{condition:<8}{unit:<7}{n:>2}  " + "".join(
-            f"{r:>8.{digits}f}{a:>8.{digits}f}{b:>+8.{digits}f}" for r, a, b in both))
-    print("bias = mean of model minus measured")
+            f"{r:>8.{digits}f}{a:>8.{digits}f}{b:>+8.{digits}f}{m:>8.{digits}f}"
+            for r, a, b, m in both))
+    print("bias = mean of model minus measured, max = largest absolute error of one point")
 
     print(f"\nComputing time, s, fastest of {REPEATS}, including building the person")
     for (experiment, case, v), pair in runs.items():

@@ -25,6 +25,18 @@ def test_errors_are_model_minus_measured():
     assert (rmse, mae, bias) == pytest.approx((np.sqrt(17 / 3), 5 / 3, 1.0))
 
 
+def test_largest_error_ignores_the_direction():
+    assert comparison.largest_error([1, 2, 6], [2, 7, 4]) == 5
+
+
+def test_summary_gives_the_largest_error_of_both_models():
+    def point(measured, tirig, jos3):
+        return comparison.Point("cold", "man", 0.1, "local skin", "", "°C", measured, tirig, jos3)
+
+    (*_, n, tirig, jos3), = comparison.summary([point(30, 31, 30), point(30, 28, 33)])
+    assert n == 2 and (tirig[3], jos3[3]) == (2, 3)
+
+
 def test_a_ramp_is_followed_minute_by_minute():
     plan = comparison.minute_plan([comparison.Stage(2, 28, 28, 90), comparison.Stage(50, 28, 40)])
     assert len(plan) == 52

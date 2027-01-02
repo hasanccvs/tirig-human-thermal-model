@@ -495,7 +495,7 @@ Başın payının etkisi (Test 9 ve 10):
 | Egzersiz, kiloya eşit: ter, mL | 0,5 / 1 / 2,5 | 1122 | 574 / 570 / 564 | Esweat 566 / 521 / 443; Wle 742 / 746 / 763 |
 | Egzersiz, watta eşit: ter, mL | 0,5 / 1 / 2,5 | 710 | 314 / 311 / 305 | Esweat 294 / 252 / 180; Wle 446 / 451 / 474 |
 
-RMSE, ortalama mutlak hata ve ortalama sapma betiğin çıktısında ve README'dedir; ham veri `validation/results/` klasöründedir.
+RMSE, ortalama mutlak hata, ortalama sapma ve en büyük mutlak hata betiğin çıktısında ve README'dedir; ham veri `validation/results/` klasöründedir.
 
 **Ek doğrulama (yetişkin): Munir 2009.** 15 erkek, ortalama 170 cm, 66,6 kg; şort 0,06 clo, 60 W/m². Sıcaklık ölçümleri makalede yalnızca grafik olarak var; sayısallaştırma kullanıcıyla birlikte yapılacak.
 
