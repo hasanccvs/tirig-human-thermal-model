@@ -21,7 +21,6 @@
 
 > **Durum: erken sürüm, 0.1.0. Tıbbi kullanım için değildir.** TIRIG'i tıbbi karar veya güvenlik kararı vermek için kullanmayın. Sonuçlar ortalama bir kişi için model tahminidir.
 
-Ad Eski Türkçeden gelir: *tirig*, "diri, canlı" demektir.
 
 ## Ne için kullanılır
 
