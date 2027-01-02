@@ -27,6 +27,7 @@ jobs:
         python: ["3.11", "3.13"]
     env:
       QT_QPA_PLATFORM: offscreen
+      QT_QPA_FONTDIR: ${{ startsWith(matrix.os, 'windows') && 'C:/Windows/Fonts' || '' }}  # offscreen finds no fonts there by itself
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v7
@@ -49,7 +50,7 @@ jobs:
       - name: Show failures as annotations
         if: failure()
         run: |
-          grep -hE "^(FAILED|ERROR|E  |.*Required test coverage)" pytest.log | head -n 9 | sed "s/^/::error::/"
+          { grep -hE "^(FAILED|ERROR|.*Required test coverage)" pytest.log | head -n 6; grep -hE "^E  " pytest.log | head -n 3; } | sed "s/^/::error::/"
 
   package:
     name: Build and install the package

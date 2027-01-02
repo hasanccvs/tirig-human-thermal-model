@@ -59,7 +59,7 @@ class PhaseTable(QWidget):
         remove = QToolButton()
         remove.setText("×")
         remove.setAutoRaise(True)
-        remove.setFixedWidth(26)
+        remove.setFixedWidth(max(26, remove.sizeHint().width()))
         row = (edits, remove)
         remove.clicked.connect(lambda: self._remove(row))
         for edit in edits:
