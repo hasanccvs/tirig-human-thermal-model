@@ -9,6 +9,8 @@
 
 <p align="center"><a href="README.md">English</a> · Türkçe</p>
 
+<p align="center"><a href="https://github.com/hasanccvs/tirig-human-thermal-model/actions/workflows/tests.yml"><img src="https://github.com/hasanccvs/tirig-human-thermal-model/actions/workflows/tests.yml/badge.svg?branch=main" alt="Test durumu"></a></p>
+
 <h3 align="center">Vücudun neresi, ne zaman, kaç derece olur? Her katsayının kaynağı belli.</h3>
 
 <p align="center">Erkek, kadın ve çocuk için insan ısıl modeli, tek bir masaüstü programında.<br>Bütün hesap kendi bilgisayarında yapılır.</p>

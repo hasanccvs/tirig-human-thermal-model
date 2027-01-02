@@ -9,6 +9,8 @@
 
 <p align="center">English · <a href="README.tr.md">Türkçe</a></p>
 
+<p align="center"><a href="https://github.com/hasanccvs/tirig-human-thermal-model/actions/workflows/tests.yml"><img src="https://github.com/hasanccvs/tirig-human-thermal-model/actions/workflows/tests.yml/badge.svg?branch=main" alt="Test status"></a></p>
+
 <h3 align="center">Which part of the body gets how warm, and when, with every coefficient traced to its source.</h3>
 
 <p align="center">TIRIG simulates human thermoregulation in men, women and children: how skin and core temperature, sweating, skin blood flow and shivering respond to the surroundings, clothing and activity. These are quantities that thermal comfort research works with, but TIRIG does not calculate a comfort score such as PMV. It is one desktop app, and everything is calculated on your own computer.</p>

@@ -18,7 +18,7 @@ dependencies = ["numpy", "scipy"]
 
 [project.optional-dependencies]
 ui = ["PySide6", "pyqtgraph", "matplotlib"]
-test = ["pytest"]
+test = ["pytest", "pytest-cov"]
 benchmark = ["jos3"]  # only for validation/jos3_comparison.py
 
 [tool.setuptools.packages.find]
@@ -33,3 +33,9 @@ tirig = "tirig.ui.app:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["tirig.core"]
+
+[tool.coverage.report]
+fail_under = 90
