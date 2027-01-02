@@ -135,20 +135,19 @@ Erkekler bir saat oturduktan sonra 90 dakika bisiklet sürdü. Isı üretimi (21
 |---|---:|---:|---:|
 | Çekirdek artışı, 90. dk (°C) | 0,2-0,8 | 0,18-0,76 | 0,09 / 0,07 / +0,02 |
 | Ortalama deri, 90. dk (°C) | 34,2-38,1 | 34,3-36,2 | 0,88 / 0,67 / −0,40 |
-| Ter, 30-90. dk, solunum dahil (g/dk) | 2,9-10,3 | 3,3-10,4 | 0,33 / 0,28 / +0,28 |
-| Ter, 30-90. dk, yalnızca deri (g/dk) | 2,9-10,3 | 2,9-9,8 | 0,45 / 0,38 / −0,38 |
+| Ter, 90 dk ortalaması, solunum dahil (g/dk) | 2,9-10,3 | 2,7-9,8 | 0,59 / 0,54 / −0,54 |
 | Buharlaşma, bisikletin başı (W) | 42-255 | 39-240 | 11 / 9 / −9 |
 | Buharlaşma, 10. dk (W) | 72-370 | 29-329 | 61 / 57 / −57 |
 | Buharlaşma, 30. dk (W) | 114-429 | 110-397 | 26 / 23 / −23 |
 | Buharlaşma, 60. dk (W) | 135-429 | 136-423 | 15 / 11 / −11 |
 | Buharlaşma, 90. dk (W) | 153-441 | 143-433 | 9 / 7 / −7 |
 
-Çekirdek sıcaklığı ve kararlı haldeki ter iyi uyuşuyor. İki sonuç kötü:
+Çekirdek sıcaklığı ve ilk saatten sonraki buharlaşma iyi uyuşuyor. İki sonuç kötü:
 
-- **Ter geç başlıyor.** İlk 10-15 dakikada buharlaşma, ölçümün yaklaşık 5-7 dakika gerisinden artıyor.
+- **Ter geç başlıyor.** İlk 10-15 dakikada buharlaşma, ölçümün yaklaşık 5-7 dakika gerisinden artıyor. TIRIG'in bütün sürüş boyunca teri yaklaşık %8 az hesaplamasının başlıca nedeni budur.
 - **Aşırı sıcakta deri fazla serin.** 45 °C'de ölçümün yaklaşık 2 °C altında kalıyor (38,1 yerine 36,2 °C). En ağır egzersizde ise 0,8 °C fazla sıcak.
 
-Hava hızı makalede yazmaz; 0,1 m/s varsayımdır, 58 W/m² dinlenme ısısı da öyle. 0,2 ve 0,3 m/s'de deri hatası 1,00 ve 0,98 °C, solunum dahil ter hatası 0,44 ve 0,56 g/dk olur. Ter ve buharlaşma grafikten okundu. Ter iki kez verildi; çünkü ölçülen ter, ölçülen buharlaşmayla ancak solunum çıkarılınca tutuyor. Bu yüzden "yalnızca deri" satırı daha doğru bir karşılaştırmadır. [Yöntem ve bütün koşullar →](docs/MODEL.md#test-12-gagnon-2013)
+Hava hızı makalede yazmaz; 0,1 m/s varsayımdır, 58 W/m² dinlenme ısısı da öyle. 0,2 ve 0,3 m/s'de deri hatası 1,00 ve 0,98 °C, ter hatası 0,61 ve 0,77 g/dk olur. Ter ve buharlaşma grafikten okundu. Ölçülen ter 90 dakikanın tamamının ortalamasıdır ve solunumu içerir: ölçülen buharlaşmanın 0-90 dakika ortalamasıyla 0,06 g/dk RMSE'de tutar, 30-90 dakika ortalamasıyla fark 0,56 g/dk olur. Makale de (s. 2932) solunumun dahil olduğunu yazar. [Yöntem ve bütün koşullar →](docs/MODEL.md#test-12-gagnon-2013)
 
 Dinlenme ısısını bisiklet dağılımı yerine baş dışındaki bölgelerin bazal ısı paylarıyla dağıtmak çekirdek sıcaklığını, titremeyi ve çocuğun kol ve bacaklarını ölçüme yaklaştırdı. Kötüleşen sonuçlar da var: sıcakta ortalama deri sıcaklığı ölçümden daha çok sapıyor (RMSE erkekte 0,38 yerine 0,48 °C, erkek çocukta 0,25 yerine 0,34 °C) ve soğukta çocuğun ayağı 0,1 yerine 0,4 °C fazla soğuk çıkıyor. [Önce ve sonra, bütün sayılar →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
 
@@ -170,7 +169,7 @@ Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, 
 
 Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
 
-317 otomatik test modeli, çıktıları ve arayüzü denetler.
+321 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 

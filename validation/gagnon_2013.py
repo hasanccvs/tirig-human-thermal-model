@@ -26,7 +26,6 @@ REST_HEAT = 58.0  # W/m², assumption
 VELOCITIES = (0.1, 0.2, 0.3)  # m/s, not reported; 0.1 is the assumption used
 REST, CYCLING = 60, 90  # min
 MINUTES = (0, 2, 5, 8, 10, 15, 30, 60, 90)  # of cycling, evaporation readings
-STEADY = (30, 90)  # min of cycling, sweat rate
 LATENT_HEAT = 2426.0  # J/g, as in the experiment
 SKIN_WEIGHTS = {"trunk": 0.6, "legs": 0.4}  # Ramanathan
 
@@ -37,7 +36,7 @@ class Condition(NamedTuple):
     vapour_pressure: float  # kPa
     core_rise: float        # °C, rectal
     skin: float             # °C, end
-    sweat: float            # g/min, mean of STEADY, read from Figure 2
+    sweat: float            # g/min, mean of the whole ride, breathing included, from Figure 2
     evaporation: tuple      # W at MINUTES, read from Figure 1, breathing included
 
 
@@ -57,7 +56,7 @@ class Point(NamedTuple):
     air: float       # °C
     heat: float      # W
     quantity: str
-    minute: int | None  # of cycling; None for the mean of STEADY
+    minute: int | None  # of cycling; None for the mean of the whole ride
     unit: str
     measured: float
     tirig: float
@@ -97,16 +96,14 @@ def compare(condition, velocity):
 
     trunk = SEGMENTS.index("trunk")
     skin = sum(w * end.tissue[SEGMENTS.index(s), SKIN] for s, w in SKIN_WEIGHTS.items())
-    a, b = ((REST + m) * MIN for m in STEADY)
-    late = (run.time >= a) & (run.time <= b)
-    steady = np.trapezoid(run.skin_evaporation[late], run.time[late]) / (b - a)
+    ride = run.time >= REST * MIN
+    evaporated = np.trapezoid(run.skin_evaporation[ride], run.time[ride]) / (CYCLING * MIN)
     points = [
         point("core rise", CYCLING, "°C", condition.core_rise,
               end.tissue[trunk, CORE] - start.tissue[trunk, CORE]),
         point("mean skin", CYCLING, "°C", condition.skin, skin),
-        point("sweat, breathing included", None, "g/min", condition.sweat,
-              grams_per_minute(steady + breath)),
-        point("sweat, skin only", None, "g/min", condition.sweat, grams_per_minute(steady)),
+        # Figure 2 is the mean of the whole ride: it matches the 0-90 min mean of Figure 1.
+        point("sweat", None, "g/min", condition.sweat, grams_per_minute(evaporated + breath)),
     ]
     for minute, measured in zip(MINUTES, condition.evaporation):
         on_skin = np.interp((REST + minute) * MIN, run.time, run.skin_evaporation)
@@ -135,7 +132,7 @@ def write_points(path, points):
         writer.writerow(("air_speed_m_s", "air_C", "heat_W", "quantity", "minute", "unit",
                          "measured", "tirig"))
         for p in points:
-            minute = "-".join(map(str, STEADY)) if p.minute is None else p.minute
+            minute = f"0-{CYCLING}" if p.minute is None else p.minute
             writer.writerow((*p[:4], minute, p.unit, p.measured, f"{p.tirig:.4f}"))
 
 
@@ -163,8 +160,7 @@ def main():
         print(f"{name:<33}{unit:<7}" + "".join(
             f"{f'{r:.{digits}f} / {m:.{digits}f} / {d:+.{digits}f}':>23}" for *_, (r, m, d) in group))
     print("\nNo mechanical work was given, so M - W replaces M in the breathing term (ASHRAE).")
-    print("The measured sweat matches the measured evaporation without breathing; 'skin only'\n"
-          "is therefore the like-for-like comparison.")
+    print("Sweat is the mean of the whole ride, breathing included, in the experiment and in TIRIG.")
 
 
 if __name__ == "__main__":

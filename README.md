@@ -135,20 +135,19 @@ Men cycled for 90 minutes after an hour of sitting, in seven combinations of hea
 |---|---:|---:|---:|
 | Core rise, 90 min (°C) | 0.2 to 0.8 | 0.18 to 0.76 | 0.09 / 0.07 / +0.02 |
 | Mean skin, 90 min (°C) | 34.2 to 38.1 | 34.3 to 36.2 | 0.88 / 0.67 / −0.40 |
-| Sweat, 30 to 90 min, with breathing (g/min) | 2.9 to 10.3 | 3.3 to 10.4 | 0.33 / 0.28 / +0.28 |
-| Sweat, 30 to 90 min, skin only (g/min) | 2.9 to 10.3 | 2.9 to 9.8 | 0.45 / 0.38 / −0.38 |
+| Sweat, mean of 90 min, with breathing (g/min) | 2.9 to 10.3 | 2.7 to 9.8 | 0.59 / 0.54 / −0.54 |
 | Evaporation, start of cycling (W) | 42 to 255 | 39 to 240 | 11 / 9 / −9 |
 | Evaporation, 10 min (W) | 72 to 370 | 29 to 329 | 61 / 57 / −57 |
 | Evaporation, 30 min (W) | 114 to 429 | 110 to 397 | 26 / 23 / −23 |
 | Evaporation, 60 min (W) | 135 to 429 | 136 to 423 | 15 / 11 / −11 |
 | Evaporation, 90 min (W) | 153 to 441 | 143 to 433 | 9 / 7 / −7 |
 
-Core temperature and steady sweating agree well. Two things do not:
+Core temperature agrees well, and so does evaporation from the first hour on. Two things do not:
 
-- **Sweating starts too late.** In the first 10 to 15 minutes evaporation rises about 5 to 7 minutes behind the measurement.
+- **Sweating starts too late.** In the first 10 to 15 minutes evaporation rises about 5 to 7 minutes behind the measurement. This is the main reason why TIRIG gives about 8% too little sweat over the whole ride.
 - **Skin is too cool in strong heat.** At 45 °C it comes out about 2 °C below the measurement (36.2 instead of 38.1 °C). In the hardest exercise it is 0.8 °C too warm.
 
-The air speed was not reported; 0.1 m/s is an assumption, and so is the resting heat of 58 W/m². At 0.2 and 0.3 m/s the skin error is 1.00 and 0.98 °C and the sweat error with breathing 0.44 and 0.56 g/min. Sweat and evaporation were read from graphs. Sweat is given twice because the measured sweat matches the measured evaporation only when breathing is left out, which makes "skin only" the closer like-for-like comparison. [Method and all conditions (Turkish) →](docs/MODEL.md#test-12-gagnon-2013)
+The air speed was not reported; 0.1 m/s is an assumption, and so is the resting heat of 58 W/m². At 0.2 and 0.3 m/s the skin error is 1.00 and 0.98 °C and the sweat error 0.61 and 0.77 g/min. Sweat and evaporation were read from graphs. The measured sweat is the mean of the whole 90 minutes and includes breathing: it matches the 0 to 90 minute mean of the measured evaporation within 0.06 g/min (RMSE), against 0.56 g/min for 30 to 90 minutes, and the paper (p. 2932) says that breathing is included. [Method and all conditions (Turkish) →](docs/MODEL.md#test-12-gagnon-2013)
 
 Spreading resting heat by the basal heat of the regions below the head, instead of the cycling pattern, brought core temperature, shivering and a child's arms and legs closer to the measurements. Some results got worse: mean skin temperature in the heat is now further off (RMS error 0.48 instead of 0.38 °C in men, 0.34 instead of 0.25 °C in boys), and a boy's feet in the cold are 0.4 °C too cool instead of 0.1 °C. [Before and after, in full (Turkish) →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
 
@@ -170,7 +169,7 @@ JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regi
 
 Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs with LThigh, feet with LFoot. Results at 0.5 and 2.5 m/s and the raw data are in [`validation/results`](validation/results).
 
-317 automated tests cover the model, the outputs and the interface.
+321 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 

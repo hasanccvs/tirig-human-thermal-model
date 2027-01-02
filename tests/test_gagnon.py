@@ -43,14 +43,14 @@ def test_rest_comes_first_and_only_cycling_uses_the_exercise_pattern():
 
 
 def test_every_measurement_is_compared(points):
-    # 7 conditions: rectal, skin, sweat with and without breathing, 9 evaporation readings
-    assert len(points) == 7 * (4 + 9)
+    # 7 conditions: rectal, skin, sweat, 9 evaporation readings
+    assert len(points) == 7 * (3 + 9)
 
 
 @pytest.mark.parametrize("quantity, minute, rmse, tolerance", [
     ("core rise", 90, 0.09, 0.01),
     ("mean skin", 90, 0.88, 0.02),
-    ("sweat, breathing included", None, 0.33, 0.01),
+    ("sweat", None, 0.59, 0.01),
     ("evaporation", 0, 11, 0.5),
     ("evaporation", 10, 61, 0.5),
     ("evaporation", 30, 26, 0.5),
@@ -62,17 +62,31 @@ def test_errors_are_the_expected_ones(points, quantity, minute, rmse, tolerance)
     assert found[quantity, minute][0] == pytest.approx(rmse, abs=tolerance)
 
 
-def test_measured_sweat_is_the_measured_evaporation_without_breathing():
-    """Why the sweat is also compared without breathing."""
-    with_breathing, without = [], []
-    for c in gagnon.CONDITIONS:
-        late = [c.evaporation[gagnon.MINUTES.index(m)] for m in (30, 60, 90)]
-        mean = np.trapezoid(late, (30, 60, 90)) / 60
-        breath = gagnon.respiratory_evaporation(c.heat, c.vapour_pressure)
-        with_breathing.append(gagnon.grams_per_minute(mean) - c.sweat)
-        without.append(gagnon.grams_per_minute(mean - breath) - c.sweat)
-    assert np.abs(without).max() < 0.3
-    assert np.min(with_breathing) > 0.35
+@pytest.mark.parametrize("velocity, expected", [
+    (0.1, (0.59, 0.54, -0.54)), (0.2, (0.61, 0.55, -0.49)), (0.3, (0.77, 0.70, -0.51))])
+def test_sweat_errors_at_every_air_speed(stored, velocity, expected):
+    rows = [r for r in stored if r["quantity"] == "sweat" and float(r["air_speed_m_s"]) == velocity]
+    assert {r["minute"] for r in rows} == {"0-90"}
+    found = gagnon.errors([float(r["tirig"]) for r in rows], [float(r["measured"]) for r in rows])
+    assert found == pytest.approx(expected, abs=0.006)
+
+
+def test_sweat_of_the_model_covers_the_whole_ride_with_breathing(points):
+    sweat = [p.tirig for p in points if p.quantity == "sweat"]
+    assert sweat == pytest.approx([2.72, 6.07, 8.34, 4.32, 6.15, 7.98, 9.75], abs=0.006)
+
+
+def test_measured_sweat_is_the_measured_evaporation_of_the_whole_ride():
+    """Figure 2 agrees with the 0-90 min mean of Figure 1, not with 30-90 min."""
+    def rmse(first):
+        k = gagnon.MINUTES.index(first)
+        means = [np.trapezoid(c.evaporation[k:], gagnon.MINUTES[k:]) / (90 - first)
+                 for c in gagnon.CONDITIONS]
+        return gagnon.errors([gagnon.grams_per_minute(m) for m in means],
+                             [c.sweat for c in gagnon.CONDITIONS])[0]
+
+    assert rmse(0) == pytest.approx(0.06, abs=0.005)
+    assert rmse(30) == pytest.approx(0.56, abs=0.005)
 
 
 def test_stored_values_are_those_of_the_current_model(points, stored):

@@ -407,17 +407,17 @@ Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar gen
 - Ölçülen buharlaşma solunumu içerir. Modelde deri buharlaşmasına 0,0173·M·(5,87 - pa) W eklenir (ASHRAE; M W, pa kPa). Dış iş verilmediği için M yerine M-W kullanıldı; solunum payı bu yüzden biraz düşüktür. g/dk için 2426 J/g.
 - Ter ve buharlaşma grafikten okundu (`grafik`, Şekil 2 ve Şekil 1).
 
-Ölçüm / TIRIG, 0,1 m/s. Ter 30-90. dakika ortalamasıdır ve burada solunumsuzdur:
+Ölçüm / TIRIG, 0,1 m/s. Ter 0-90. dakika ortalamasıdır ve solunumu içerir:
 
 | Hava °C | M-W, W | pa kPa | Rektal artış °C | Deri, son °C | Ter g/dk | Buharlaşma 0. dk W | 10. dk | 30. dk | 90. dk |
 |---|---|---|---|---|---|---|---|---|---|
-| 30,17 | 219 | 1,3 | 0,2 / 0,18 | 34,5 / 34,3 | 2,9 / 2,86 | 42 / 39 | 72 / 29 | 114 / 110 | 153 / 143 |
-| 30,17 | 377 | 1,3 | 0,5 / 0,47 | 34,2 / 34,4 | 6,5 / 6,37 | 42 / 39 | 197 / 123 | 271 / 258 | 296 / 298 |
-| 30,17 | 496 | 1,3 | 0,8 / 0,76 | 34,4 / 35,2 | 9,4 / 8,62 | 44 / 39 | 305 / 201 | 394 / 353 | 422 / 403 |
-| 30,33 | 292 | 0,8 | 0,4 / 0,31 | 34,4 / 34,3 | 4,75 / 4,49 | 50 / 41 | 115 / 75 | 203 / 181 | 225 / 218 |
-| 35,16 | 292 | 0,8 | 0,3 / 0,37 | 35,4 / 34,8 | 6,65 / 6,27 | 115 / 99 | 207 / 162 | 271 / 256 | 291 / 288 |
-| 40,12 | 292 | 0,8 | 0,3 / 0,40 | 36,3 / 35,4 | 8,6 / 8,03 | 183 / 166 | 297 / 245 | 363 / 332 | 362 / 359 |
-| 45,27 | 292 | 0,8 | 0,3 / 0,47 | 38,1 / 36,2 | 10,3 / 9,77 | 255 / 240 | 370 / 329 | 429 / 397 | 441 / 433 |
+| 30,17 | 219 | 1,3 | 0,2 / 0,18 | 34,5 / 34,3 | 2,9 / 2,72 | 42 / 39 | 72 / 29 | 114 / 110 | 153 / 143 |
+| 30,17 | 377 | 1,3 | 0,5 / 0,47 | 34,2 / 34,4 | 6,5 / 6,07 | 42 / 39 | 197 / 123 | 271 / 258 | 296 / 298 |
+| 30,17 | 496 | 1,3 | 0,8 / 0,76 | 34,4 / 35,2 | 9,4 / 8,34 | 44 / 39 | 305 / 201 | 394 / 353 | 422 / 403 |
+| 30,33 | 292 | 0,8 | 0,4 / 0,31 | 34,4 / 34,3 | 4,75 / 4,32 | 50 / 41 | 115 / 75 | 203 / 181 | 225 / 218 |
+| 35,16 | 292 | 0,8 | 0,3 / 0,37 | 35,4 / 34,8 | 6,65 / 6,15 | 115 / 99 | 207 / 162 | 271 / 256 | 291 / 288 |
+| 40,12 | 292 | 0,8 | 0,3 / 0,40 | 36,3 / 35,4 | 8,6 / 7,98 | 183 / 166 | 297 / 245 | 363 / 332 | 362 / 359 |
+| 45,27 | 292 | 0,8 | 0,3 / 0,47 | 38,1 / 36,2 | 10,3 / 9,75 | 255 / 240 | 370 / 329 | 429 / 397 | 441 / 433 |
 
 RMSE / ortalama mutlak hata / ortalama sapma (model - ölçüm), yedi koşul:
 
@@ -425,8 +425,7 @@ RMSE / ortalama mutlak hata / ortalama sapma (model - ölçüm), yedi koşul:
 |---|---|---|---|
 | Rektal artış, °C | 0,09 / 0,07 / +0,02 | 0,09 / 0,08 / -0,01 | 0,09 / 0,09 / -0,02 |
 | Ortalama deri, °C | 0,88 / 0,67 / -0,40 | 1,00 / 0,64 / -0,64 | 0,98 / 0,66 / -0,66 |
-| Ter, solunum dahil, g/dk | 0,33 / 0,28 / +0,28 | 0,44 / 0,36 / +0,36 | 0,56 / 0,37 / +0,33 |
-| Ter, yalnızca deri, g/dk | 0,45 / 0,38 / -0,38 | 0,41 / 0,39 / -0,31 | 0,59 / 0,53 / -0,33 |
+| Ter, g/dk | 0,59 / 0,54 / -0,54 | 0,61 / 0,55 / -0,49 | 0,77 / 0,70 / -0,51 |
 | Buharlaşma 0. dk, W | 11 / 9 / -9 | 12 / 11 / -9 | 17 / 15 / -9 |
 | Buharlaşma 2. dk, W | 49 / 46 / -46 | 43 / 42 / -42 | 40 / 38 / -38 |
 | Buharlaşma 5. dk, W | 68 / 65 / -65 | 68 / 63 / -63 | 69 / 61 / -61 |
@@ -437,7 +436,8 @@ RMSE / ortalama mutlak hata / ortalama sapma (model - ölçüm), yedi koşul:
 | Buharlaşma 60. dk, W | 15 / 11 / -11 | 17 / 15 / -8 | 24 / 21 / -9 |
 | Buharlaşma 90. dk, W | 9 / 7 / -7 | 15 / 14 / -5 | 24 / 22 / -5 |
 
-- **Ter tanımı:** Ölçülen ter, ölçülen buharlaşmanın 30-90. dakika ortalamasıyla ancak solunum çıkarılınca tutar (fark en çok 0,3 g/dk). Bu nedenle benzer büyüklükleri karşılaştıran satır "yalnızca deri"dir. Makalenin yöntem bölümüne erişilemediği için tanım metinden doğrulanmadı.
+- **Ter tanımı:** Şekil 2'deki ter 90 dakikanın tamamının ortalamasıdır ve solunumu içerir. Kanıt: Şekil 1 okumalarının 0-90 dakika yamuk ortalaması Şekil 2 ile 0,06 g/dk RMSE'de tutar; 30-90 dakika ortalamasında fark 0,56 g/dk'dır. Makale s. 2932'de de bildirilen terin solunum kaybını içerdiği yazar.
+- **Ter miktarı:** model teri yaklaşık %8 az hesaplar. Başlıca neden terin geç başlamasıdır: eksik buharlaşmanın yaklaşık üçte ikisi ilk 30 dakikada oluşur.
 - **Kötü sonuç, başlangıç:** ilk 10-15 dakikada ter geç artar. Ölçülen 5. ve 10. dakika buharlaşmasına model ortalama 6-7 dakika sonra ulaşır.
 - **Kötü sonuç, deri:** 45 °C'de deri yaklaşık 2 °C serindir; 496 W'ta 0,8 °C sıcaktır.
 - Katsayı ayarı yapılmadı.
