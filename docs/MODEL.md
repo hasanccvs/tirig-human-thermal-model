@@ -1,5 +1,7 @@
 # TIRIG: Model Tanımı
 
+Türkçe · [English](MODEL.en.md)
+
 Bu belge, makalelere bakmadan modeli kurmaya yetecek denklemleri ve sayıları içerir.
 
 **Birimler.** Kaynak tablolar kcal/h kullanır; tablolar kaynakla karşılaştırılabilsin diye çevrilmemiştir. Kodda yükleme sırasında SI birimlerine çevir: `1 kcal/h = 1,163 W`, `1 kcal/°C = 4186,8 J/K`. Kan için `1 L/h` akış, `1 kcal/h°C` ısı taşır.
