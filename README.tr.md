@@ -249,6 +249,7 @@ print(result.at(3600).mean_skin)
 | [`src/tirig/i18n`](src/tirig/i18n) | Türkçe ve İngilizce metinler |
 | [`validation`](validation) | Yayınlanmış ölçümlerle karşılaştırmalar |
 | [`docs/MODEL.md`](docs/MODEL.md) | Denklemler, tablolar ve testler |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md) | Katkı kuralları ve değişiklikler, İngilizce |
 
 Hesap arayüzden bağımsızdır ve Python'dan kullanılabilir.
 

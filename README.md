@@ -249,6 +249,7 @@ print(result.at(3600).mean_skin)
 | [`src/tirig/i18n`](src/tirig/i18n) | English and Turkish texts |
 | [`validation`](validation) | Comparisons with published measurements |
 | [`docs/MODEL.md`](docs/MODEL.md) | Equations, tables and tests, in Turkish |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md) | How to take part, and what changed |
 
 The calculation does not depend on the interface and can be used from Python.
 
