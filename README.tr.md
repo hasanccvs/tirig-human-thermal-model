@@ -285,16 +285,18 @@ Programdaki denklemler, katsayılar ve ölçümler bu kaynaklardan gelir. Her ka
 15. Shibasaki M, Inoue Y, Kondo N, Aoki K, Hirata K (1999). Relationship between skin blood flow and sweating rate in prepubertal boys and young men. *Acta Physiologica Scandinavica* 167:105-110. [doi:10.1046/j.1365-201x.1999.00597.x](https://doi.org/10.1046/j.1365-201x.1999.00597.x) Çocuklarda gövde damar genişlemesi.
 16. Notley SR, Akerman AP, Meade RD, McGarr GW, Kenny GP (2020). Exercise thermoregulation in prepubertal children: a brief methodological review. *Medicine and Science in Sports and Exercise* 52(11):2412-2422. [doi:10.1249/MSS.0000000000002391](https://doi.org/10.1249/MSS.0000000000002391) Çocuklar üzerine genel bilgi.
 17. Gagnon D, Jay O, Kenny GP (2013). The evaporative requirement for heat balance determines whole-body sweat rate during exercise under conditions permitting full evaporation. *Journal of Physiology* 591(11):2925-2935. [doi:10.1113/jphysiol.2012.248823](https://doi.org/10.1113/jphysiol.2012.248823) Bağımsız doğrulama, Test 12.
+18. Ramanathan NL (1964). A new weighting system for mean surface temperature of the human body. *Journal of Applied Physiology* 19(3):531-533. [doi:10.1152/jappl.1964.19.3.531](https://doi.org/10.1152/jappl.1964.19.3.531) Ortalama deri sıcaklığı ağırlıkları, Test 12.
+19. ASHRAE. *ASHRAE Handbook: Fundamentals*, ısıl konfor bölümü. Solunumla buharlaşma, Test 12.
 
 **Fizyolojik sınırlar, yalnızca uyarı için**
 
-18. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Çekirdek sıcaklığı.
-19. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Terleme.
-20. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Deri kan akışı.
+20. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Çekirdek sıcaklığı.
+21. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Terleme.
+22. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Deri kan akışı.
 
 **Yalnızca model karşılaştırması**
 
-21. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) TIRIG'de JOS-3 kodu veya katsayısı kullanılmaz.
+23. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) TIRIG'de JOS-3 kodu veya katsayısı kullanılmaz.
 
 ## Lisans
 

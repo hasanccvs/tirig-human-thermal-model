@@ -529,4 +529,6 @@ Test 9-12 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafik
 18. Du Bois D, Du Bois EF (1916). Arch Intern Med 17:863-871. Yüzey alanı denklemi.
 19. Bue G ve ark. (2015). ICES 2015, NASA 20150004602. Yalnızca suyun buharlaşma ısısı için.
 20. Takahashi Y ve ark. (2021). Energy Build 231:110575. DOI 10.1016/j.enbuild.2020.110575. Yalnızca model karşılaştırması için.
-21. Gagnon D, Jay O, Kenny GP (2013). J Physiol 591(11):2925-2935. DOI 10.1113/jphysiol.2012.248823 Bağımsız doğrulama, Test 12.
+21. Gagnon D, Jay O, Kenny GP (2013). J Physiol 591(11):2925-2935. DOI 10.1113/jphysiol.2012.248823. Bağımsız doğrulama, Test 12.
+22. Ramanathan NL (1964). J Appl Physiol 19(3):531-533. DOI 10.1152/jappl.1964.19.3.531. Ortalama deri sıcaklığı ağırlıkları, Test 12.
+23. ASHRAE Handbook: Fundamentals, ısıl konfor bölümü. Solunumla buharlaşma, Test 12.
