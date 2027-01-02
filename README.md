@@ -90,7 +90,7 @@ Q is the heat produced, E evaporation, BF blood flow, TC conductance to the neig
 
 Heat above basal goes to the muscles. In exercise it follows Stolwijk's cycling pattern, 60% in the legs. At rest it follows each region's share of basal heat, without the head: the head's basal heat comes from the brain, which does not produce the extra heat of sitting. This is an assumption.
 
-[Read all equations and coefficients (Turkish) →](docs/MODEL.md)
+[Read all equations and coefficients →](docs/MODEL.en.md)
 
 ## Checked, in numbers
 
@@ -149,9 +149,9 @@ Core temperature agrees well, and so does evaporation from the first hour on. Tw
 - **Sweating starts too late.** In the first 10 to 15 minutes evaporation rises about 5 to 7 minutes behind the measurement. This is the main reason why TIRIG gives about 8% too little sweat over the whole ride.
 - **Skin is too cool in strong heat.** At 45 °C it comes out about 2 °C below the measurement (36.2 instead of 38.1 °C). In the hardest exercise it is 0.8 °C too warm.
 
-The air speed was not reported; 0.1 m/s is an assumption, and so is the resting heat of 58 W/m². At 0.2 and 0.3 m/s the skin error is 1.00 and 0.98 °C and the sweat error 0.61 and 0.77 g/min. Sweat and evaporation were read from graphs. The measured sweat is the mean of the whole 90 minutes and includes breathing: it matches the 0 to 90 minute mean of the measured evaporation within 0.06 g/min (RMSE), against 0.56 g/min for 30 to 90 minutes, and the paper (p. 2932) says that breathing is included. [Method and all conditions (Turkish) →](docs/MODEL.md#test-12-gagnon-2013)
+The air speed was not reported; 0.1 m/s is an assumption, and so is the resting heat of 58 W/m². At 0.2 and 0.3 m/s the skin error is 1.00 and 0.98 °C and the sweat error 0.61 and 0.77 g/min. Sweat and evaporation were read from graphs. The measured sweat is the mean of the whole 90 minutes and includes breathing: it matches the 0 to 90 minute mean of the measured evaporation within 0.06 g/min (RMSE), against 0.56 g/min for 30 to 90 minutes, and the paper (p. 2932) says that breathing is included. [Method and all conditions →](docs/MODEL.en.md#test-12-gagnon-2013)
 
-Spreading resting heat by the basal heat of the regions below the head, instead of the cycling pattern, brought core temperature, shivering and a child's arms and legs closer to the measurements. Some results got worse: mean skin temperature in the heat is now further off (RMS error 0.48 instead of 0.38 °C in men, 0.34 instead of 0.25 °C in boys), and a boy's feet in the cold are 0.4 °C too cool instead of 0.1 °C. [Before and after, in full (Turkish) →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
+Spreading resting heat by the basal heat of the regions below the head, instead of the cycling pattern, brought core temperature, shivering and a child's arms and legs closer to the measurements. Some results got worse: mean skin temperature in the heat is now further off (RMS error 0.48 instead of 0.38 °C in men, 0.34 instead of 0.25 °C in boys), and a boy's feet in the cold are 0.4 °C too cool instead of 0.1 °C. [Before and after, in full →](docs/MODEL.en.md#change-of-the-resting-heat)
 
 ### Model comparison with JOS-3
 
@@ -171,7 +171,7 @@ JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regi
 
 Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs with LThigh, feet with LFoot. Results at 0.5 and 2.5 m/s and the raw data are in [`validation/results`](validation/results).
 
-321 automated tests cover the model, the outputs and the interface.
+324 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 
@@ -248,7 +248,7 @@ print(result.at(3600).mean_skin)
 | [`src/tirig/export.py`](src/tirig/export.py) | Figures and animations (matplotlib) |
 | [`src/tirig/i18n`](src/tirig/i18n) | English and Turkish texts |
 | [`validation`](validation) | Comparisons with published measurements |
-| [`docs/MODEL.md`](docs/MODEL.md) | Equations, tables and tests, in Turkish |
+| [`docs/MODEL.en.md`](docs/MODEL.en.md) | Equations, tables and tests; [Turkish original](docs/MODEL.md) |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md) | How to take part, and what changed |
 
 The calculation does not depend on the interface and can be used from Python.

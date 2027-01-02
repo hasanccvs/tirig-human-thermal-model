@@ -171,7 +171,7 @@ Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, 
 
 Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
 
-321 otomatik test modeli, çıktıları ve arayüzü denetler.
+324 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 

@@ -44,7 +44,7 @@ GitHub runs all tests on Ubuntu and Windows with Python 3.11 and 3.13. A change 
 These keep the results trustworthy, so they apply to every change.
 
 1. **Every coefficient names its source.** Add it in `src/tirig/core/parameters.py` with unit, source
-   and confidence, and to both [`docs/MODEL.md`](docs/MODEL.md) and its English version. A value
+   and confidence, and to both [`docs/MODEL.md`](docs/MODEL.md) and [`docs/MODEL.en.md`](docs/MODEL.en.md). A value
    without a source is marked as an assumption (`Confidence.ASSUMED`). Do not invent numbers.
 2. **Tuning data and validation data are separate.** An experiment that was used to choose or adjust
    something cannot be called validation of it. Say which of the two it is.

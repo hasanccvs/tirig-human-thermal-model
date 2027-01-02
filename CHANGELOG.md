@@ -21,6 +21,7 @@ will be part of that first release. Dates are the days of the commits.
   scenarios, study files and the interface (2027-01-01).
 - Model comparison with JOS-3 for the adult experiments. This is not a validation (2027-01-01).
 - Independent validation of exercise against Gagnon 2013 in seven conditions (2027-01-02).
+- English version of the model description, `docs/MODEL.en.md` (2027-01-02).
 - Tests on GitHub Actions, this changelog and a contributing guide (2027-01-02).
 
 ### Changed
