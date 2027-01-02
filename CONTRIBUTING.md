@@ -15,7 +15,8 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[ui,test]"
 ```
 
-On Linux and macOS the interpreter is `.venv/bin/python`.
+On Linux and macOS the interpreter is `.venv/bin/python`. The interface is drawn with Segoe UI or
+Inter; install Inter (`fonts-inter` on Ubuntu) where Segoe UI is missing, or long texts may be cut.
 
 ## Test
 
