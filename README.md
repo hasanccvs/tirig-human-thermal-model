@@ -21,7 +21,6 @@
 
 > **Status: early version, 0.1.0. Not for medical use.** Do not use TIRIG for medical or safety decisions. Results are model estimates for an average person.
 
-The name is Old Turkic: *tirig* means "alive".
 
 ## What it is for
 
