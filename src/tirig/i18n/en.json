@@ -95,7 +95,7 @@
     "medical_title": "Not for medical use",
     "medical": "This program must not be used for medical or safety decisions. Results are model estimates for an average person.",
     "limits_title": "Known limits",
-    "limits": "In long cold exposure the real core cools faster than the model. In the cold experiment the model makes a child's forearm and thigh skin about 1.6 °C too warm and a man's abdomen skin 2 °C too cold, and in the exercise experiment it gives about half the measured sweat.",
+    "limits": "In long cold exposure the real core cools faster than the model. In the cold experiment the model makes a child's forearm and thigh skin about 1.6 °C too warm and a man's abdomen skin 2 °C too cold. At the start of exercise sweating rises about 5 to 7 minutes late, and at 45 °C skin comes out about 2 °C too cool (Gagnon 2013). Sweat that drips off is not calculated; in the Leites 2016 experiment sweat is about half of the measured amount.",
     "citation_title": "Main source", "citation": "Stolwijk JAJ (1971). A mathematical model of physiological temperature regulation in man. NASA CR-1855.",
     "license_title": "License", "license": "MIT. Free to use, change and share, without any warranty."
   },

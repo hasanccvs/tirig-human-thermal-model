@@ -394,6 +394,54 @@ Ayarlanabilir katsayılar yalnızca çocuk terleme çarpanı ve gövde damar gen
 | Yetişkin, kiloya eşit | 22,9 y, 174,5 cm, 71,1 kg, %16,7 | 396,5 W | 0,7 ± 0,2 °C | 1122 mL |
 | Yetişkin, watta eşit | aynı | 233,6 W | 0,3 ± 0,2 °C | 710 mL |
 
+> **Ter yorumu:** Modelin teri bu deneyde ölçülenin yaklaşık yarısıdır. 35 °C'de kuru ısı kaybı sıfır sayılırsa buharlaşabilecek su = (üretilen ısı - depolanan ısı) / 2438 kJ/kg; depolanan ısı 3,47 kJ/(kg K) × kütle × rektal artış, aralarda üretim bazaldır. Sonuç yaklaşık 773 / 493 / 474 mL (kiloya eşit / watta eşit / çocuk), ölçülen ter 1122 / 710 / 500 mL. Yetişkindeki farkın bir kısmı muhtemelen damlayan terdir; model bunu hesaplamaz.
+
+### Test 12. Gagnon 2013
+
+**Egzersiz: bağımsız doğrulama.** Hiçbir ayarda veya seçimde kullanılmadı. `validation/gagnon_2013.py`; ham veri `validation/results/gagnon_2013_points.csv`.
+
+- Kişi: erkek, 28 y, 181 cm, 82,7 kg, %18 yağ. Şort ve sandalet, `nude` alındı.
+- Protokol: aynı odada 60 dk oturma (`rest`, 58 W/m², `varsayim`), sonra 90 dk bisiklet (`exercise`).
+- Hava hızı yazılmamış: 0,1 m/s (`varsayim`), 0,2 ve 0,3 m/s duyarlılık için.
+- Deri: Ramanathan, 0,6 gövde + 0,4 bacak. Çekirdek: gövde çekirdeği. Artış bisikletin başından 90. dakikaya kadardır.
+- Ölçülen buharlaşma solunumu içerir. Modelde deri buharlaşmasına 0,0173·M·(5,87 - pa) W eklenir (ASHRAE; M W, pa kPa). Dış iş verilmediği için M yerine M-W kullanıldı; solunum payı bu yüzden biraz düşüktür. g/dk için 2426 J/g.
+- Ter ve buharlaşma grafikten okundu (`grafik`, Şekil 2 ve Şekil 1).
+
+Ölçüm / TIRIG, 0,1 m/s. Ter 30-90. dakika ortalamasıdır ve burada solunumsuzdur:
+
+| Hava °C | M-W, W | pa kPa | Rektal artış °C | Deri, son °C | Ter g/dk | Buharlaşma 0. dk W | 10. dk | 30. dk | 90. dk |
+|---|---|---|---|---|---|---|---|---|---|
+| 30,17 | 219 | 1,3 | 0,2 / 0,18 | 34,5 / 34,3 | 2,9 / 2,86 | 42 / 39 | 72 / 29 | 114 / 110 | 153 / 143 |
+| 30,17 | 377 | 1,3 | 0,5 / 0,47 | 34,2 / 34,4 | 6,5 / 6,37 | 42 / 39 | 197 / 123 | 271 / 258 | 296 / 298 |
+| 30,17 | 496 | 1,3 | 0,8 / 0,76 | 34,4 / 35,2 | 9,4 / 8,62 | 44 / 39 | 305 / 201 | 394 / 353 | 422 / 403 |
+| 30,33 | 292 | 0,8 | 0,4 / 0,31 | 34,4 / 34,3 | 4,75 / 4,49 | 50 / 41 | 115 / 75 | 203 / 181 | 225 / 218 |
+| 35,16 | 292 | 0,8 | 0,3 / 0,37 | 35,4 / 34,8 | 6,65 / 6,27 | 115 / 99 | 207 / 162 | 271 / 256 | 291 / 288 |
+| 40,12 | 292 | 0,8 | 0,3 / 0,40 | 36,3 / 35,4 | 8,6 / 8,03 | 183 / 166 | 297 / 245 | 363 / 332 | 362 / 359 |
+| 45,27 | 292 | 0,8 | 0,3 / 0,47 | 38,1 / 36,2 | 10,3 / 9,77 | 255 / 240 | 370 / 329 | 429 / 397 | 441 / 433 |
+
+RMSE / ortalama mutlak hata / ortalama sapma (model - ölçüm), yedi koşul:
+
+| Büyüklük | 0,1 m/s | 0,2 m/s | 0,3 m/s |
+|---|---|---|---|
+| Rektal artış, °C | 0,09 / 0,07 / +0,02 | 0,09 / 0,08 / -0,01 | 0,09 / 0,09 / -0,02 |
+| Ortalama deri, °C | 0,88 / 0,67 / -0,40 | 1,00 / 0,64 / -0,64 | 0,98 / 0,66 / -0,66 |
+| Ter, solunum dahil, g/dk | 0,33 / 0,28 / +0,28 | 0,44 / 0,36 / +0,36 | 0,56 / 0,37 / +0,33 |
+| Ter, yalnızca deri, g/dk | 0,45 / 0,38 / -0,38 | 0,41 / 0,39 / -0,31 | 0,59 / 0,53 / -0,33 |
+| Buharlaşma 0. dk, W | 11 / 9 / -9 | 12 / 11 / -9 | 17 / 15 / -9 |
+| Buharlaşma 2. dk, W | 49 / 46 / -46 | 43 / 42 / -42 | 40 / 38 / -38 |
+| Buharlaşma 5. dk, W | 68 / 65 / -65 | 68 / 63 / -63 | 69 / 61 / -61 |
+| Buharlaşma 8. dk, W | 63 / 60 / -60 | 69 / 62 / -62 | 74 / 62 / -62 |
+| Buharlaşma 10. dk, W | 61 / 57 / -57 | 67 / 59 / -59 | 74 / 62 / -62 |
+| Buharlaşma 15. dk, W | 50 / 47 / -47 | 54 / 50 / -50 | 61 / 54 / -53 |
+| Buharlaşma 30. dk, W | 26 / 23 / -23 | 23 / 21 / -20 | 29 / 27 / -21 |
+| Buharlaşma 60. dk, W | 15 / 11 / -11 | 17 / 15 / -8 | 24 / 21 / -9 |
+| Buharlaşma 90. dk, W | 9 / 7 / -7 | 15 / 14 / -5 | 24 / 22 / -5 |
+
+- **Ter tanımı:** Ölçülen ter, ölçülen buharlaşmanın 30-90. dakika ortalamasıyla ancak solunum çıkarılınca tutar (fark en çok 0,3 g/dk). Bu nedenle benzer büyüklükleri karşılaştıran satır "yalnızca deri"dir. Makalenin yöntem bölümüne erişilemediği için tanım metinden doğrulanmadı.
+- **Kötü sonuç, başlangıç:** ilk 10-15 dakikada ter geç artar. Ölçülen 5. ve 10. dakika buharlaşmasına model ortalama 6-7 dakika sonra ulaşır.
+- **Kötü sonuç, deri:** 45 °C'de deri yaklaşık 2 °C serindir; 496 W'ta 0,8 °C sıcaktır.
+- Katsayı ayarı yapılmadı.
+
 ### Dinlenme ısısı değişikliği
 
 01.01.2027'ye kadar bazalın üstündeki ısı, kişi otururken de bisiklet dağılımıyla (%60 bacak) veriliyordu. Test 9 ve 10'da önce (`exercise`) ve sonra (`rest`):
@@ -457,7 +505,7 @@ RMSE, ortalama mutlak hata ve ortalama sapma betiğin çıktısında ve README'd
 | 4 | 20 | 38,9 | 46,7 | 0,22 |
 | 5 | 20 | 29,4 | 47,1 | 0,10 |
 
-Test 9-11 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafikle raporla, kullanıcı değerlendirir.
+Test 9-12 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafikle raporla, kullanıcı değerlendirir.
 
 ## 10. Kaynaklar
 
@@ -481,3 +529,4 @@ Test 9-11 için sabit bir geçti/kaldı sınırı yok: farkları tablo ve grafik
 18. Du Bois D, Du Bois EF (1916). Arch Intern Med 17:863-871. Yüzey alanı denklemi.
 19. Bue G ve ark. (2015). ICES 2015, NASA 20150004602. Yalnızca suyun buharlaşma ısısı için.
 20. Takahashi Y ve ark. (2021). Energy Build 231:110575. DOI 10.1016/j.enbuild.2020.110575. Yalnızca model karşılaştırması için.
+21. Gagnon D, Jay O, Kenny GP (2013). J Physiol 591(11):2925-2935. DOI 10.1113/jphysiol.2012.248823 Bağımsız doğrulama, Test 12.

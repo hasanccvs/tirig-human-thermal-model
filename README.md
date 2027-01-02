@@ -126,7 +126,30 @@ Heat above basal goes to the muscles. In exercise it follows Stolwijk's cycling 
 
 \* Not independent: these two experiments guided how resting heat is spread over the body, and the 2009 one was also used to check the child factors. In the Leites rows the air speed was not reported; it was worked out from that experiment's heat loss.
 
-Core temperature during exercise agrees well. Sweat is about half of what was measured.
+Core temperature during exercise agrees well. In the Leites experiment sweat is about half of what was measured. Part of that gap in men is probably sweat that dripped off, which the model does not calculate: at 35 °C almost no heat leaves the skin dry, and if that loss is taken as zero, the heat to be removed could evaporate only about 773 mL (same heat per kg), 493 mL (same watts) and 474 mL (boys), while 1122, 710 and 500 mL were measured.
+
+### Independent validation: Gagnon 2013
+
+Men cycled for 90 minutes after an hour of sitting, in seven combinations of heat production (219 to 496 W) and air temperature (30 to 45 °C). None of these data were used to tune or choose anything in TIRIG. Each error is RMSE / mean absolute error / mean deviation over the seven conditions.
+
+| Quantity | Measured | TIRIG | Error |
+|---|---:|---:|---:|
+| Core rise, 90 min (°C) | 0.2 to 0.8 | 0.18 to 0.76 | 0.09 / 0.07 / +0.02 |
+| Mean skin, 90 min (°C) | 34.2 to 38.1 | 34.3 to 36.2 | 0.88 / 0.67 / −0.40 |
+| Sweat, 30 to 90 min, with breathing (g/min) | 2.9 to 10.3 | 3.3 to 10.4 | 0.33 / 0.28 / +0.28 |
+| Sweat, 30 to 90 min, skin only (g/min) | 2.9 to 10.3 | 2.9 to 9.8 | 0.45 / 0.38 / −0.38 |
+| Evaporation, start of cycling (W) | 42 to 255 | 39 to 240 | 11 / 9 / −9 |
+| Evaporation, 10 min (W) | 72 to 370 | 29 to 329 | 61 / 57 / −57 |
+| Evaporation, 30 min (W) | 114 to 429 | 110 to 397 | 26 / 23 / −23 |
+| Evaporation, 60 min (W) | 135 to 429 | 136 to 423 | 15 / 11 / −11 |
+| Evaporation, 90 min (W) | 153 to 441 | 143 to 433 | 9 / 7 / −7 |
+
+Core temperature and steady sweating agree well. Two things do not:
+
+- **Sweating starts too late.** In the first 10 to 15 minutes evaporation rises about 5 to 7 minutes behind the measurement.
+- **Skin is too cool in strong heat.** At 45 °C it comes out about 2 °C below the measurement (36.2 instead of 38.1 °C). In the hardest exercise it is 0.8 °C too warm.
+
+The air speed was not reported; 0.1 m/s is an assumption, and so is the resting heat of 58 W/m². At 0.2 and 0.3 m/s the skin error is 1.00 and 0.98 °C and the sweat error with breathing 0.44 and 0.56 g/min. Sweat and evaporation were read from graphs. Sweat is given twice because the measured sweat matches the measured evaporation only when breathing is left out, which makes "skin only" the closer like-for-like comparison. [Method and all conditions (Turkish) →](docs/MODEL.md#test-12-gagnon-2013)
 
 Spreading resting heat by the basal heat of the regions below the head, instead of the cycling pattern, brought core temperature, shivering and a child's arms and legs closer to the measurements. Some results got worse: mean skin temperature in the heat is now further off (RMS error 0.48 instead of 0.38 °C in men, 0.34 instead of 0.25 °C in boys), and a boy's feet in the cold are 0.4 °C too cool instead of 0.1 °C. [Before and after, in full (Turkish) →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
 
@@ -144,11 +167,11 @@ The same adult male experiments, calculated by TIRIG and by [JOS-3](https://gith
 | Core rise, exercise at 1 m/s (°C) | 2 | 0.03 / 0.03 / +0.01 | 0.03 / 0.03 / −0.03 |
 | Sweat, exercise at 1 m/s (mL) | 2 | 481 / 475 / −475 | 534 / 529 / −529 (Esweat)<br>323 / 317 / −317 (Wle) |
 
-JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regions, shivering and core rise in the heat. Both give too little sweat. The three sweat values are different quantities: TIRIG counts secreted sweat, Esweat only what evaporates, and Wle the whole weight loss including breathing. With one to four points per row these differences are indications, not a ranking. One run takes 0.2 to 0.6 s in TIRIG and about 0.2 s in JOS-3.
+JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regions, shivering and core rise in the heat. Both give too little sweat in the Leites experiment. The three sweat values are different quantities: TIRIG counts secreted sweat, Esweat only what evaporates, and Wle the whole weight loss including breathing. With one to four points per row these differences are indications, not a ranking. One run takes 0.2 to 0.6 s in TIRIG and about 0.2 s in JOS-3.
 
 Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs with LThigh, feet with LFoot. Results at 0.5 and 2.5 m/s and the raw data are in [`validation/results`](validation/results).
 
-303 automated tests cover the model, the outputs and the interface.
+317 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 
@@ -156,7 +179,7 @@ Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs 
 |---|---|
 | Gradual phases | Surroundings that change steadily, for example from 28 to 40 °C in 50 minutes. The model can already do this; the interface cannot |
 | Resting people, measured independently | A check of the resting heat distribution with an experiment that did not guide it, including head skin |
-| Sweat | The cause of the low amount, about half of the measured one |
+| Onset of sweating | Sweating that rises as quickly as measured at the start of exercise; now it is about 5 to 7 minutes late |
 | Measured child proportions | Segment masses from measurements instead of an assumption |
 | Women and girls | Comparison with experiments, which is still missing |
 
@@ -195,6 +218,7 @@ print(result.at(3600).mean_skin)
 .venv\Scripts\python -m pytest
 .venv\Scripts\python validation\adult_male.py
 .venv\Scripts\python validation\child_report.py
+.venv\Scripts\python validation\gagnon_2013.py
 .venv\Scripts\python -m pip install -e ".[benchmark]"
 .venv\Scripts\python validation\jos3_comparison.py
 ```
@@ -209,7 +233,9 @@ print(result.at(3600).mean_skin)
 - How resting heat is spread is an assumption, including that the head gets none of it. No experiment used here measured head skin.
 - At rest in the heat, mean skin comes out about 0.5 °C too cool.
 - In the cold, a child's forearm and thigh come out about 1.6 °C too warm and the abdomen 1.2 °C too cold; a man's abdomen is 2 °C too cold. Core is about 0.4 °C too low in both. In long cold exposure the real core cools faster.
-- Sweat during exercise is about half of the measured amount.
+- At the start of exercise, sweating rises about 5 to 7 minutes late.
+- In exercise at 45 °C, mean skin comes out about 2 °C too cool.
+- Sweat that drips off is not calculated. In the Leites experiment sweat is about half of the measured amount.
 - In extreme heat the model can give impossible values, such as a core of 46 °C after an hour at 50 °C and 100% humidity. The program warns but does not change the result.
 - Thermal comfort is not predicted.
 
@@ -258,16 +284,17 @@ The equations, coefficients and measurements in the app come from these sources.
 14. Leites GT, Cunha GS, Obeid J, Wilk B, Meyer F, Timmons BW (2016). Thermoregulation in boys and men exercising at the same heat production per unit body mass. *European Journal of Applied Physiology* 116(7):1411-1419. [doi:10.1007/s00421-016-3400-4](https://doi.org/10.1007/s00421-016-3400-4) Exercise experiment, Test 11.
 15. Shibasaki M, Inoue Y, Kondo N, Aoki K, Hirata K (1999). Relationship between skin blood flow and sweating rate in prepubertal boys and young men. *Acta Physiologica Scandinavica* 167:105-110. [doi:10.1046/j.1365-201x.1999.00597.x](https://doi.org/10.1046/j.1365-201x.1999.00597.x) Trunk vasodilation in children.
 16. Notley SR, Akerman AP, Meade RD, McGarr GW, Kenny GP (2020). Exercise thermoregulation in prepubertal children: a brief methodological review. *Medicine and Science in Sports and Exercise* 52(11):2412-2422. [doi:10.1249/MSS.0000000000002391](https://doi.org/10.1249/MSS.0000000000002391) Background on children.
+17. Gagnon D, Jay O, Kenny GP (2013). The evaporative requirement for heat balance determines whole-body sweat rate during exercise under conditions permitting full evaporation. *Journal of Physiology* 591(11):2925-2935. [doi:10.1113/jphysiol.2012.248823](https://doi.org/10.1113/jphysiol.2012.248823) Independent validation, Test 12.
 
 **Physiological limits, for the warning only**
 
-17. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Core temperature.
-18. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Sweating.
-19. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Skin blood flow.
+18. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Core temperature.
+19. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Sweating.
+20. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Skin blood flow.
 
 **Model comparison only**
 
-20. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) No JOS-3 code or coefficient is used in TIRIG.
+21. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) No JOS-3 code or coefficient is used in TIRIG.
 
 ## Licence
 

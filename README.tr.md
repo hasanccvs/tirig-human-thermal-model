@@ -126,7 +126,30 @@ Bazalın üstündeki ısı kaslara verilir. Egzersizde Stolwijk'in bisiklet dağ
 
 \* Bağımsız değildir: bu iki deney, dinlenme ısısının bedene nasıl dağıtılacağına yön verdi; 2009 deneyi ayrıca çocuk çarpanlarını denetlemek için kullanıldı. Leites satırlarında hava hızı makalede yazmaz; aynı deneyin ısı kaybından hesaplandı.
 
-Egzersizde çekirdek sıcaklığı iyi uyuşuyor. Ter, ölçülenin yaklaşık yarısı.
+Egzersizde çekirdek sıcaklığı iyi uyuşuyor. Leites deneyinde ter, ölçülenin yaklaşık yarısı çıkıyor. Yetişkindeki farkın bir kısmı muhtemelen damlayan terdir; model bunu hesaplamaz. 35 °C'de deriden kuru ısı kaybı çok azdır. Bu kayıp sıfır sayılırsa atılması gereken ısı yaklaşık 773 mL (kiloya eşit), 493 mL (watta eşit) ve 474 mL (çocuk) su buharlaştırabilir; ölçülen ter ise 1122, 710 ve 500 mL'dir.
+
+### Bağımsız doğrulama: Gagnon 2013
+
+Erkekler bir saat oturduktan sonra 90 dakika bisiklet sürdü. Isı üretimi (219-496 W) ve hava sıcaklığı (30-45 °C) yedi koşulda değiştirildi. Bu veriler TIRIG'de hiçbir ayar veya seçim için kullanılmadı. Hata sütununda yedi koşulun RMSE / ortalama mutlak hata / ortalama sapma değerleri yazar.
+
+| Büyüklük | Ölçüm | TIRIG | Hata |
+|---|---:|---:|---:|
+| Çekirdek artışı, 90. dk (°C) | 0,2-0,8 | 0,18-0,76 | 0,09 / 0,07 / +0,02 |
+| Ortalama deri, 90. dk (°C) | 34,2-38,1 | 34,3-36,2 | 0,88 / 0,67 / −0,40 |
+| Ter, 30-90. dk, solunum dahil (g/dk) | 2,9-10,3 | 3,3-10,4 | 0,33 / 0,28 / +0,28 |
+| Ter, 30-90. dk, yalnızca deri (g/dk) | 2,9-10,3 | 2,9-9,8 | 0,45 / 0,38 / −0,38 |
+| Buharlaşma, bisikletin başı (W) | 42-255 | 39-240 | 11 / 9 / −9 |
+| Buharlaşma, 10. dk (W) | 72-370 | 29-329 | 61 / 57 / −57 |
+| Buharlaşma, 30. dk (W) | 114-429 | 110-397 | 26 / 23 / −23 |
+| Buharlaşma, 60. dk (W) | 135-429 | 136-423 | 15 / 11 / −11 |
+| Buharlaşma, 90. dk (W) | 153-441 | 143-433 | 9 / 7 / −7 |
+
+Çekirdek sıcaklığı ve kararlı haldeki ter iyi uyuşuyor. İki sonuç kötü:
+
+- **Ter geç başlıyor.** İlk 10-15 dakikada buharlaşma, ölçümün yaklaşık 5-7 dakika gerisinden artıyor.
+- **Aşırı sıcakta deri fazla serin.** 45 °C'de ölçümün yaklaşık 2 °C altında kalıyor (38,1 yerine 36,2 °C). En ağır egzersizde ise 0,8 °C fazla sıcak.
+
+Hava hızı makalede yazmaz; 0,1 m/s varsayımdır, 58 W/m² dinlenme ısısı da öyle. 0,2 ve 0,3 m/s'de deri hatası 1,00 ve 0,98 °C, solunum dahil ter hatası 0,44 ve 0,56 g/dk olur. Ter ve buharlaşma grafikten okundu. Ter iki kez verildi; çünkü ölçülen ter, ölçülen buharlaşmayla ancak solunum çıkarılınca tutuyor. Bu yüzden "yalnızca deri" satırı daha doğru bir karşılaştırmadır. [Yöntem ve bütün koşullar →](docs/MODEL.md#test-12-gagnon-2013)
 
 Dinlenme ısısını bisiklet dağılımı yerine baş dışındaki bölgelerin bazal ısı paylarıyla dağıtmak çekirdek sıcaklığını, titremeyi ve çocuğun kol ve bacaklarını ölçüme yaklaştırdı. Kötüleşen sonuçlar da var: sıcakta ortalama deri sıcaklığı ölçümden daha çok sapıyor (RMSE erkekte 0,38 yerine 0,48 °C, erkek çocukta 0,25 yerine 0,34 °C) ve soğukta çocuğun ayağı 0,1 yerine 0,4 °C fazla soğuk çıkıyor. [Önce ve sonra, bütün sayılar →](docs/MODEL.md#dinlenme-ısısı-değişikliği)
 
@@ -144,11 +167,11 @@ Aynı yetişkin erkek deneyleri TIRIG ve daha yeni, 17 bölgeli bir model olan [
 | Çekirdek artışı, 1 m/s'de egzersiz (°C) | 2 | 0,03 / 0,03 / +0,01 | 0,03 / 0,03 / −0,03 |
 | Ter, 1 m/s'de egzersiz (mL) | 2 | 481 / 475 / −475 | 534 / 529 / −529 (Esweat)<br>323 / 317 / −317 (Wle) |
 
-Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, titremede ve sıcakta çekirdek artışında TIRIG ölçüme daha yakındır. İkisi de teri az hesaplar. Üç ter değeri aynı büyüklük değildir: TIRIG salgılanan teri, Esweat yalnızca buharlaşan teri, Wle solunum dahil bütün ağırlık kaybını verir. Satır başına bir ile dört nokta olduğundan bu farklar bir sıralama değil, yalnızca işarettir. Bir hesap TIRIG'de 0,2-0,6 s, JOS-3'te yaklaşık 0,2 s sürer.
+Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, titremede ve sıcakta çekirdek artışında TIRIG ölçüme daha yakındır. Leites deneyinde ikisi de teri az hesaplar. Üç ter değeri aynı büyüklük değildir: TIRIG salgılanan teri, Esweat yalnızca buharlaşan teri, Wle solunum dahil bütün ağırlık kaybını verir. Satır başına bir ile dört nokta olduğundan bu farklar bir sıralama değil, yalnızca işarettir. Bir hesap TIRIG'de 0,2-0,6 s, JOS-3'te yaklaşık 0,2 s sürer.
 
 Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
 
-303 otomatik test modeli, çıktıları ve arayüzü denetler.
+317 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 
@@ -156,7 +179,7 @@ Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar 
 |---|---|
 | Doğrusal evreler | Yavaş yavaş değişen ortam, örneğin 50 dakikada 28 °C'den 40 °C'ye. Model bunu yapıyor, arayüzde henüz yok |
 | Bağımsız dinlenme ölçümü | Dinlenme ısısı dağılımının, ona yön vermemiş bir deneyle sınanması; baş derisi dahil |
-| Ter | Ölçülenin yaklaşık yarısı çıkan ter miktarının nedeni |
+| Terin başlama hızı | Egzersizin başında terin ölçülen hızla artması; şimdi yaklaşık 5-7 dakika geç kalıyor |
 | Ölçülmüş çocuk oranları | Bölge kütlelerinin varsayım yerine ölçümden gelmesi |
 | Kadın ve kız çocuk | Henüz yapılmamış olan deneylerle karşılaştırma |
 
@@ -195,6 +218,7 @@ print(result.at(3600).mean_skin)
 .venv\Scripts\python -m pytest
 .venv\Scripts\python validation\adult_male.py
 .venv\Scripts\python validation\child_report.py
+.venv\Scripts\python validation\gagnon_2013.py
 .venv\Scripts\python -m pip install -e ".[benchmark]"
 .venv\Scripts\python validation\jos3_comparison.py
 ```
@@ -209,7 +233,9 @@ print(result.at(3600).mean_skin)
 - Dinlenme ısısının dağılımı varsayımdır; başa pay verilmemesi de buna dahildir. Burada kullanılan hiçbir deneyde baş derisi ölçülmemiştir.
 - Sıcakta dinlenirken ortalama deri yaklaşık 0,5 °C fazla serin çıkar.
 - Soğukta çocuğun önkolu ve uyluğu yaklaşık 1,6 °C fazla sıcak, karnı 1,2 °C fazla soğuk; erkeğin karnı 2 °C fazla soğuk çıkar. Çekirdek ikisinde de yaklaşık 0,4 °C düşüktür. Uzun süreli soğukta çekirdek gerçekte daha hızlı soğur.
-- Egzersizde ter miktarı ölçümün yaklaşık yarısıdır.
+- Egzersizin başında ter yaklaşık 5-7 dakika geç artar.
+- 45 °C'de egzersizde ortalama deri yaklaşık 2 °C fazla serin çıkar.
+- Damlayan ter hesaplanmaz. Leites deneyinde ter, ölçülenin yaklaşık yarısı çıkar.
 - Aşırı sıcakta model olanaksız değerler verebilir; örneğin 50 °C ve %100 nemde bir saat sonra çekirdek 46 °C çıkar. Program uyarır, ama sonucu değiştirmez.
 - Isıl konfor tahmini yoktur.
 
@@ -258,16 +284,17 @@ Programdaki denklemler, katsayılar ve ölçümler bu kaynaklardan gelir. Her ka
 14. Leites GT, Cunha GS, Obeid J, Wilk B, Meyer F, Timmons BW (2016). Thermoregulation in boys and men exercising at the same heat production per unit body mass. *European Journal of Applied Physiology* 116(7):1411-1419. [doi:10.1007/s00421-016-3400-4](https://doi.org/10.1007/s00421-016-3400-4) Egzersiz deneyi, Test 11.
 15. Shibasaki M, Inoue Y, Kondo N, Aoki K, Hirata K (1999). Relationship between skin blood flow and sweating rate in prepubertal boys and young men. *Acta Physiologica Scandinavica* 167:105-110. [doi:10.1046/j.1365-201x.1999.00597.x](https://doi.org/10.1046/j.1365-201x.1999.00597.x) Çocuklarda gövde damar genişlemesi.
 16. Notley SR, Akerman AP, Meade RD, McGarr GW, Kenny GP (2020). Exercise thermoregulation in prepubertal children: a brief methodological review. *Medicine and Science in Sports and Exercise* 52(11):2412-2422. [doi:10.1249/MSS.0000000000002391](https://doi.org/10.1249/MSS.0000000000002391) Çocuklar üzerine genel bilgi.
+17. Gagnon D, Jay O, Kenny GP (2013). The evaporative requirement for heat balance determines whole-body sweat rate during exercise under conditions permitting full evaporation. *Journal of Physiology* 591(11):2925-2935. [doi:10.1113/jphysiol.2012.248823](https://doi.org/10.1113/jphysiol.2012.248823) Bağımsız doğrulama, Test 12.
 
 **Fizyolojik sınırlar, yalnızca uyarı için**
 
-17. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Çekirdek sıcaklığı.
-18. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Terleme.
-19. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Deri kan akışı.
+18. Bynum GD, Pandolf KB, Schuette WH, Goldman RF, Lees DE, Whang-Peng J, Atkinson ER, Bull JM (1978). Induced hyperthermia in sedated humans and the concept of critical thermal maximum. *American Journal of Physiology* 235(5):R228-R236. [doi:10.1152/ajpregu.1978.235.5.R228](https://doi.org/10.1152/ajpregu.1978.235.5.R228) Çekirdek sıcaklığı.
+19. Armstrong LE, Hubbard RW, Jones BH, Daniels JT (1986). Preparing Alberto Salazar for the heat of the 1984 Olympic Marathon. *The Physician and Sportsmedicine* 14(3):73-81. [doi:10.1080/00913847.1986.11709011](https://doi.org/10.1080/00913847.1986.11709011) Terleme.
+20. Charkoudian N (2010). Mechanisms and modifiers of reflex induced cutaneous vasodilation and vasoconstriction in humans. *Journal of Applied Physiology* 109(4):1221-1228. [doi:10.1152/japplphysiol.00298.2010](https://doi.org/10.1152/japplphysiol.00298.2010) Deri kan akışı.
 
 **Yalnızca model karşılaştırması**
 
-20. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) TIRIG'de JOS-3 kodu veya katsayısı kullanılmaz.
+21. Takahashi Y, Nomoto A, Yoda S, Hisayama R, Ogata M, Ozeki Y, Tanabe S (2021). Thermoregulation model JOS-3 with new open source code. *Energy and Buildings* 231:110575. [doi:10.1016/j.enbuild.2020.110575](https://doi.org/10.1016/j.enbuild.2020.110575) TIRIG'de JOS-3 kodu veya katsayısı kullanılmaz.
 
 ## Lisans
 
