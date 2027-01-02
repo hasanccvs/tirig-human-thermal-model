@@ -171,7 +171,7 @@ JOS-3 is closer for mean skin and core temperature, TIRIG for the cold skin regi
 
 Positions compared: trunk core and trunk skin with Pelvis, arms with LArm, legs with LThigh, feet with LFoot. Results at 0.5 and 2.5 m/s and the raw data are in [`validation/results`](validation/results).
 
-329 automated tests cover the model, the outputs and the interface.
+The numerical error of the solver is below 0.0001 °C at its default tolerance, tested from 1e-4 to 1e-9 ([convergence](docs/MODEL.en.md#convergence)). 333 automated tests cover the model, the outputs and the interface.
 
 ## Where it can go
 
@@ -204,6 +204,7 @@ python -m venv .venv
 .venv\Scripts\python validation\adult_male.py
 .venv\Scripts\python validation\child_report.py
 .venv\Scripts\python validation\gagnon_2013.py
+.venv\Scripts\python validation\convergence.py
 .venv\Scripts\python -m pip install -e ".[benchmark]"
 .venv\Scripts\python validation\jos3_comparison.py
 ```

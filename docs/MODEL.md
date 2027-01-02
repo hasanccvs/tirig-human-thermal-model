@@ -317,6 +317,20 @@ Terleme ve kan akışı sınırları `alan / 1,8877` ile kişiye ölçeklenir (`
 - Enerji dengesini her çalışmada denetle: depolanan ısı ile giren-çıkan farkı, toplam metabolik ısının %0,5'ini geçmesin.
 - Başlangıç: set noktaları veya kullanıcının seçtiği ortamda denge.
 
+### Yakınsama
+
+Çözücü adımını kendisi seçtiği için küçültülecek sabit bir adım yoktur. Bunun yerine `rtol` ve `atol` birlikte 1e-4'ten 1e-9'a değiştirildi ve her sonuç 1e-9 ile karşılaştırıldı (`validation/convergence.py`, ham veri `validation/results/convergence.csv`). Tablodaki değerler bütün dakikalar ve 25 düğüm içindeki en büyük sıcaklık farkıdır, °C:
+
+| Tolerans | Sıcak, erkek (Test 9) | Soğuk, erkek çocuk (Test 10) | Egzersiz, erkek (Test 11) |
+|---|---|---|---|
+| 1e-4 | 0,0016 | 0,0043 | 0,0026 |
+| 1e-5 | 0,00089 | 0,00042 | 0,00041 |
+| **1e-6 (varsayılan)** | 0,00009 | 0,00007 | 0,00008 |
+| 1e-7 | 0,00001 | 0,00001 | 0,00002 |
+| 1e-8 | 0,000003 | 0,0000006 | 0,0000009 |
+
+Varsayılan toleransta sayısal hata 0,0001 °C'nin altındadır; modelin ölçümlerden sapmasının yanında önemsizdir. Varsayılan değiştirilmedi.
+
 ## 9. Testler
 
 **Referans** sütunları, bu tarifin bağımsız bir deneme koduyla hesaplanmış sonuçlarıdır; yeni kod bunları 0,05 °C içinde vermelidir. **Tablo** sütunları Stolwijk'in yayınladığı değerlerdir.

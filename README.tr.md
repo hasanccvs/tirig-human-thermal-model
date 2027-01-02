@@ -171,7 +171,7 @@ Ortalama deri ve çekirdek sıcaklığında JOS-3, soğukta bölge derilerinde, 
 
 Karşılaştırılan yerler: gövde çekirdeği ve gövde derisi Pelvis, kollar LArm, bacaklar LThigh, ayaklar LFoot. 0,5 ve 2,5 m/s sonuçları ile ham veri [`validation/results`](validation/results) klasöründedir.
 
-329 otomatik test modeli, çıktıları ve arayüzü denetler.
+Çözücünün sayısal hatası varsayılan toleransta 0,0001 °C'nin altındadır; 1e-4 ile 1e-9 arasında sınandı ([yakınsama](docs/MODEL.md#yakınsama)). 333 otomatik test modeli, çıktıları ve arayüzü denetler.
 
 ## Sırada ne var
 
@@ -204,6 +204,7 @@ python -m venv .venv
 .venv\Scripts\python validation\adult_male.py
 .venv\Scripts\python validation\child_report.py
 .venv\Scripts\python validation\gagnon_2013.py
+.venv\Scripts\python validation\convergence.py
 .venv\Scripts\python -m pip install -e ".[benchmark]"
 .venv\Scripts\python validation\jos3_comparison.py
 ```

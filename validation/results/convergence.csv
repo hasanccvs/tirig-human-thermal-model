@@ -1,0 +1,19 @@
+case,tolerance,max_difference_any_node_C,max_difference_trunk_core_C,max_difference_mean_skin_C
+"heat, man",1e-04,1.61e-03,1.15e-04,5.75e-04
+"heat, man",1e-05,8.86e-04,9.13e-05,1.60e-04
+"heat, man",1e-06,9.35e-05,7.15e-06,2.53e-05
+"heat, man",1e-07,1.35e-05,1.26e-06,2.93e-06
+"heat, man",1e-08,2.76e-06,1.63e-07,5.40e-07
+"heat, man",1e-09,0.00e+00,0.00e+00,0.00e+00
+"cold, boy",1e-04,4.29e-03,1.19e-03,2.86e-03
+"cold, boy",1e-05,4.21e-04,1.22e-04,2.73e-04
+"cold, boy",1e-06,6.72e-05,1.66e-05,2.86e-05
+"cold, boy",1e-07,1.11e-05,3.24e-06,4.31e-06
+"cold, boy",1e-08,6.33e-07,1.81e-07,4.87e-07
+"cold, boy",1e-09,0.00e+00,0.00e+00,0.00e+00
+"exercise, man",1e-04,2.59e-03,6.30e-04,1.43e-03
+"exercise, man",1e-05,4.07e-04,2.88e-04,2.11e-04
+"exercise, man",1e-06,8.12e-05,5.74e-05,3.39e-05
+"exercise, man",1e-07,2.40e-05,3.09e-06,1.68e-05
+"exercise, man",1e-08,8.77e-07,4.83e-07,4.00e-07
+"exercise, man",1e-09,0.00e+00,0.00e+00,0.00e+00

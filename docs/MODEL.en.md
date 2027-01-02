@@ -317,6 +317,20 @@ The limits of sweating and blood flow are scaled to the person with `area / 1.88
 - Check the energy balance in every run: the difference between stored heat and heat in minus heat out must not exceed 0.5% of the total metabolic heat.
 - Start: the set points, or equilibrium in surroundings chosen by the user.
 
+### Convergence
+
+The solver chooses its own steps, so there is no fixed step to refine. Instead `rtol` and `atol` were changed together from 1e-4 to 1e-9, and every result was compared with 1e-9 (`validation/convergence.py`, raw data `validation/results/convergence.csv`). The table gives the largest temperature difference over all minutes and 25 nodes, °C:
+
+| Tolerance | Heat, man (Test 9) | Cold, boy (Test 10) | Exercise, man (Test 11) |
+|---|---|---|---|
+| 1e-4 | 0.0016 | 0.0043 | 0.0026 |
+| 1e-5 | 0.00089 | 0.00042 | 0.00041 |
+| **1e-6 (default)** | 0.00009 | 0.00007 | 0.00008 |
+| 1e-7 | 0.00001 | 0.00001 | 0.00002 |
+| 1e-8 | 0.000003 | 0.0000006 | 0.0000009 |
+
+At the default tolerance the numerical error is below 0.0001 °C, which is negligible next to the model's deviation from measurements. The default was not changed.
+
 ## 9. Tests
 
 The **Reference** columns are results calculated with an independent trial code of this recipe; new code must reproduce them within 0.05 °C. The **Table** columns are the values published by Stolwijk.

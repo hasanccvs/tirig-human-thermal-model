@@ -24,6 +24,8 @@ will be part of that first release. Dates are the days of the commits.
 - English version of the model description, `docs/MODEL.en.md` (2027-01-02).
 - Description of the Python interface in both READMEs (2027-01-02).
 - Two example notebooks in `examples/notebooks` (2027-01-02).
+- Largest absolute error in the JOS-3 comparison (2027-01-02).
+- Convergence study of the solver tolerance (2027-01-02).
 - Tests on GitHub Actions, this changelog and a contributing guide (2027-01-02).
 
 ### Changed
